@@ -28,7 +28,9 @@ def _unchanged(a: list[Shape], b: list[Shape], tolerance: float = 0.01) -> bool:
         return False
     for frame in left:
         x, y = left[frame], right[frame]
-        if x.label != y.label or x.kind != y.kind or x.attributes != y.attributes or len(x.points) != len(y.points):
+        attrs_x = {k: v for k, v in x.attributes.items() if v}
+        attrs_y = {k: v for k, v in y.attributes.items() if v}
+        if x.label != y.label or x.kind != y.kind or attrs_x != attrs_y or len(x.points) != len(y.points):
             return False
         if any(abs(px - qx) > tolerance or abs(py - qy) > tolerance
                for (px, py), (qx, qy) in zip(x.points, y.points)):
