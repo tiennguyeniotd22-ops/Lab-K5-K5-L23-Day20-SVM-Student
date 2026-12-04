@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='utf-8'?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <id>14</id>
+      <name>08_teamA_c08_round2_team_gold</name>
+      <size>20</size>
+      <mode>annotation</mode>
+      <overlap>0</overlap>
+      <bugtracker />
+      <created>2026-12-04 09:13:32.033160+00:00</created>
+      <updated>2026-12-04 13:33:15.924181+00:00</updated>
+      <subset>default</subset>
+      <start_frame>0</start_frame>
+      <stop_frame>19</stop_frame>
+      <frame_filter />
+      <segments>
+        <segment>
+          <id>14</id>
+          <start>0</start>
+          <stop>19</stop>
+          <url>http://cvat.local/api/tasks/14/dataset/export/api/jobs/14</url>
+        </segment>
+      </segments>
+      <owner>
+        <username>admin</username>
+        <email />
+      </owner>
+      <assignee>
+        <username>luonghoangbaotran</username>
+        <email />
+      </assignee>
+      <labels>
+        <label>
+          <name>lane</name>
+          <color>#b8e2ef</color>
+          <type>polyline</type>
+          <attributes>
+            <attribute>
+              <name>style</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value />
+              <values>đơn
+đôi</values>
+            </attribute>
+            <attribute>
+              <name>color</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value />
+              <values>trắng
+vàng</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>road_curb</name>
+          <color>#00a36c</color>
+          <type>polyline</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>crosswalk</name>
+          <color>#f6bd16</color>
+          <type>polygon</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>traffic_light</name>
+          <color>#d0a000</color>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>color</name>
+              <mutable>True</mutable>
+              <input_type>select</input_type>
+              <default_value />
+              <values>xanh
+vàng
+đỏ</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>traffic_sign</name>
+          <color>#502080</color>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>group</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value />
+              <values>biển báo cấm
+biển hiệu lệnh
+biển báo nguy hiểm và cảnh báo
+biển chỉ dẫn
+biển phụ, biển viết bằng chữ</values>
+            </attribute>
+          </attributes>
+        </label>
+      </labels>
+    </task>
+    <dumped>2026-12-04 14:28:21.443037+00:00</dumped>
+  </meta>
+  <track id="0" label="traffic_light" source="manual">
+    <box frame="0" keyframe="1" outside="0" occluded="0" z_order="0" xtl="848.22" ytl="293.10" xbr="872.12" ybr="369.76">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="19" keyframe="1" outside="0" occluded="0" z_order="0" xtl="848.22" ytl="293.10" xbr="872.12" ybr="369.76">
+      <attribute name="color">đỏ</attribute>
+    </box>
+  </track>
+  <track id="1" label="traffic_light" source="manual">
+    <box frame="0" keyframe="1" outside="0" occluded="1" z_order="0" xtl="859.35" ytl="407.90" xbr="867.60" ybr="428.60">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="19" keyframe="1" outside="0" occluded="1" z_order="0" xtl="859.35" ytl="407.90" xbr="867.60" ybr="428.60">
+      <attribute name="color">đỏ</attribute>
+    </box>
+  </track>
+  <track id="2" label="traffic_sign" source="manual">
+    <box frame="0" keyframe="1" outside="0" occluded="0" z_order="0" xtl="688.80" ytl="397.05" xbr="700.55" ybr="408.40">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+    <box frame="19" keyframe="1" outside="0" occluded="0" z_order="0" xtl="688.80" ytl="397.05" xbr="700.55" ybr="408.40">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+  </track>
+  <track id="3" label="traffic_sign" source="manual">
+    <box frame="0" keyframe="1" outside="0" occluded="0" z_order="0" xtl="685.50" ytl="414.05" xbr="704.50" ybr="425.00">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+    <box frame="19" keyframe="1" outside="0" occluded="0" z_order="0" xtl="685.50" ytl="414.05" xbr="704.50" ybr="425.00">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+  </track>
+  <track id="4" label="road_curb" source="manual">
+    <polyline frame="0" keyframe="1" outside="0" occluded="0" z_order="0" points="2.05,632.98;70.00,626.70;132.14,615.14;194.00,605.40;237.48,593.84;342.65,551.36" />
+    <polyline frame="5" keyframe="1" outside="0" occluded="0" z_order="0" points="2.05,632.98;70.00,626.70;132.14,615.14;194.00,605.40;237.48,593.84;342.65,551.36" />
+    <polyline frame="10" keyframe="1" outside="0" occluded="0" z_order="0" points="2.05,632.98;70.00,626.70;132.14,615.14;194.00,605.40;237.48,593.84;342.65,551.36" />
+    <polyline frame="15" keyframe="1" outside="0" occluded="0" z_order="0" points="2.05,632.98;70.00,626.70;132.14,615.14;194.00,605.40;237.48,593.84;342.65,551.36" />
+    <polyline frame="19" keyframe="1" outside="0" occluded="0" z_order="0" points="2.05,632.98;70.00,626.70;132.14,615.14;194.00,605.40;237.48,593.84;342.65,551.36" />
+  </track>
+  <track id="5" label="road_curb" source="manual">
+    <polyline frame="0" keyframe="1" outside="0" occluded="0" z_order="0" points="1088.16,628.89;1108.46,637.58;1129.11,645.72;1190.02,672.01;1219.42,683.10;1239.83,691.95;1255.56,697.95;1279.70,708.65" />
+    <polyline frame="5" keyframe="1" outside="0" occluded="0" z_order="0" points="1023.60,603.30;1108.46,637.58;1129.11,645.72;1190.02,672.01;1219.42,683.10;1239.83,691.95;1255.56,697.95;1279.70,708.65" />
+    <polyline frame="10" keyframe="1" outside="0" occluded="0" z_order="0" points="1023.60,603.30;1108.46,637.58;1129.11,645.72;1190.02,672.01;1219.42,683.10;1239.83,691.95;1255.56,697.95;1279.70,708.65" />
+    <polyline frame="15" keyframe="1" outside="0" occluded="0" z_order="0" points="1023.60,603.30;1108.46,637.58;1129.11,645.72;1190.02,672.01;1219.42,683.10;1239.83,691.95;1255.56,697.95;1279.70,708.65" />
+    <polyline frame="19" keyframe="1" outside="0" occluded="0" z_order="0" points="1023.60,603.30;1108.46,637.58;1129.11,645.72;1190.02,672.01;1219.42,683.10;1239.83,691.95;1255.56,697.95;1279.70,708.65" />
+  </track>
+</annotations>

@@ -1,0 +1,58 @@
+{
+  "frames_compared": 20,
+  "annotation_modes": [
+    "annotation",
+    "annotation"
+  ],
+  "has_tracks": [
+    true,
+    true
+  ],
+  "iou_threshold": 0.5,
+  "overall": {
+    "expected": 120,
+    "actual": 120,
+    "matched": 120,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "per_label": {
+    "traffic_light": {
+      "expected": 40,
+      "actual": 40,
+      "matched": 40,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "traffic_sign": {
+      "expected": 40,
+      "actual": 40,
+      "matched": 40,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "road_curb": {
+      "expected": 40,
+      "actual": 40,
+      "matched": 40,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "attribute_kappa": {
+    "traffic_light.color": 1.0,
+    "traffic_sign.group": 1.0
+  },
+  "mean_polyline_deviation_px": 0.6274248545684727,
+  "id_switches": 0,
+  "reference_flicker": {
+    "attribute_transitions": 0,
+    "reversal_events": 0,
+    "suspicious_transitions": 0,
+    "populated_attribute_values": 80
+  }
+}

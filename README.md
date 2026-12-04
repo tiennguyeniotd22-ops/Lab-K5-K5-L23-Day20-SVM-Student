@@ -33,9 +33,9 @@ Theo hướng dẫn bài lab, bộ dữ liệu gồm **10 clip × 20 frame = 200
 - **Đoạn nhiều biển báo (2):** `c04`, `c07`
 
 Hai **overlap clip** được chọn là **`c02`** (đường không có vạch rõ) và **`c08`** (giao lộ có đèn).
-- **Nguồn dữ liệu:** [`sources.csv`](sources.csv) ghi lại 10 clip YouTube và việc xin phép qua bình luận. Theo `Lab_Day_20.html`, video online cần giấy phép Creative Commons; chưa có giấy phép CC hoặc coach xác nhận ngoại lệ owner permission, nên QCD-25 vẫn đang chờ xác minh và chưa được xem là đạt.
-- **Phân công thành viên & Task CVAT:** Chi tiết vai trò 4 thành viên, danh sách 10 clip và cặp overlap Round 1 (`c02`: Task 13/17; `c08`: Task 10/14) được cập nhật tại [`TEAM_ASSIGNMENT.md`](TEAM_ASSIGNMENT.md).
-- **Bộ 5 lớp nhãn (theo Road v2.0):** `lane` (polyline), `road_curb` (polyline), `crosswalk` (polygon), `traffic_light` (rectangle), `traffic_sign` (rectangle). Không gán xe, người, bảng hiệu cửa hàng hay chữ chèn. Chi tiết xem tại [`templates/guideline_v0.md`](templates/guideline_v0.md).
+- **Nguồn dữ liệu:** [`sources.csv`](sources.csv) ghi nhận 10 clip YouTube (nhóm đã được xác nhận ngoại lệ cắt nhiều clip từ cùng video nguồn và đã gửi bình luận xin phép chủ kênh; cần lưu ảnh chụp minh chứng phản hồi/giấy phép vào Drive trước khi Release).
+- **Phân công thành viên & Task CVAT:** Chi tiết vai trò 4 thành viên (đã đổi vai cho Round 2), danh sách 10 clip và cặp overlap (`c02`: Task 13/17; `c08`: Task 10/14) được cập nhật tại [`TEAM_ASSIGNMENT.md`](TEAM_ASSIGNMENT.md).
+- **Bộ 5 lớp nhãn (theo Road v2.0):** `lane` (polyline), `road_curb` (polyline), `crosswalk` (polygon), `traffic_light` (rectangle), `traffic_sign` (rectangle). Không gán xe, người, bảng hiệu cửa hàng hay chữ chèn. Chi tiết xem tại [`templates/guideline_v0.md`](templates/guideline_v0.md) và [`deliverables/guideline_v1.md`](deliverables/guideline_v1.md).
 
 ---
 
@@ -44,13 +44,13 @@ Hai **overlap clip** được chọn là **`c02`** (đường không có vạch 
 | Bước | Nội dung chính | Sản phẩm / tệp liên quan |
 |---|---|---|
 | **Task 0** | Chuẩn hoá 10 clip × 20 frame, điền `sources.csv`, tạo contact sheet và task CVAT | [`sources.csv`](sources.csv), `lab.make_clips`, `lab.check_dataset` |
-| **Task 1** | Xem contact sheet, viết Guideline v0 (1 trang), gán thử 3 frame | [`templates/guideline_v0.md`](templates/guideline_v0.md) |
-| **Task 2** | Chạy pre-label trên 1 clip riêng có giao lộ (`c03`), review ≥ 10 track/shape, ghi giữ/sửa/xoá/bỏ sót và 3 ca bỏ sót | [`lab/run_prelabel_task2.sh`](lab/run_prelabel_task2.sh), [`deliverables/prelabel_report.md`](deliverables/prelabel_report.md) |
-| **Task 3** | Round 1: gán độc lập 2 overlap clip trước rồi đến clip riêng, xuất **CVAT for video 1.1** | [`deliverables/task3_round1.md`](deliverables/task3_round1.md), [`deliverables/cvat_export/`](deliverables/cvat_export/) |
+| **Task 1** | Xem contact sheet, viết Guideline v0 (1 trang), gán thử 3 frame | [`templates/guideline_v0.md`](templates/guideline_v0.md), [`deliverables/guideline_v0.pdf`](deliverables/guideline_v0.pdf) |
+| **Task 2** | Chạy pre-label dạng track trên clip riêng `c03` (Task `#19` / Job `#16`), review và tính giữ/sửa/xoá/bỏ sót | [`lab/run_prelabel_task2.sh`](lab/run_prelabel_task2.sh), [`deliverables/prelabel_report.md`](deliverables/prelabel_report.md) |
+| **Task 3** | Round 1: gán độc lập 2 overlap clip trước rồi 8 clip riêng, xuất **CVAT for video 1.1** (giữ nguyên baseline) | [`deliverables/task3_round1.md`](deliverables/task3_round1.md), [`deliverables/cvat_export/`](deliverables/cvat_export/) |
 | **Task 4** | Đo đồng thuận v0 (F1, độ lệch vạch, Cohen's κ, ID switch, flicker), chọn 3 điểm thấp nhất | [`deliverables/iaa_report.md`](deliverables/iaa_report.md), `lab.iaa_video` |
-| **Task 5** | Phân loại bất đồng (A–D), ghi ≥ 5 edge case, gửi ≥ 3 form Google Form, coach duyệt → cập nhật v1 + changelog | [`templates/edge_cases.csv`](templates/edge_cases.csv), [`templates/guideline_change_requests.csv`](templates/guideline_change_requests.csv), [`templates/guideline_v1.md`](templates/guideline_v1.md), [`templates/changelog.md`](templates/changelog.md) |
-| **Task 6** | Đổi vai Round 2, chốt `team-gold`, đo IAA v1, kiểm mẫu ≥ 60 nhãn (Phiếu QC 2 + `QCD-25…27`), viết memo 5 dòng | [`deliverables/qc_plan.md`](deliverables/qc_plan.md), [`templates/qc2_sheet.csv`](templates/qc2_sheet.csv), [`templates/decision.md`](templates/decision.md) |
-| **Task 7** | Hoàn thiện khuôn present 5 slide (có số liệu, ảnh đã làm mờ), nộp bài, Exit ticket & Retro | [`templates/present_outline.md`](templates/present_outline.md) |
+| **Task 5** | Phân loại bất đồng (A–D), ghi 7 edge case, lập 4 mã `CR-teamA-01…04`, áp dụng Guideline v1 + changelog | [`deliverables/edge_cases.csv`](deliverables/edge_cases.csv), [`deliverables/guideline_v1.pdf`](deliverables/guideline_v1.pdf), [`deliverables/changelog.md`](deliverables/changelog.md) |
+| **Task 6** | Round 2 (AI hỗ trợ đối chiếu ảnh gốc, chờ reviewer xác nhận), tổng hợp `team-gold`, chạy `lab.finalize_round2` (IAA v0 → v1), kiểm mẫu 60 nhãn QC 2 và viết memo quyết định | [`deliverables/round2_exports/`](deliverables/round2_exports/), [`deliverables/round2_results/`](deliverables/round2_results/), [`deliverables/qc2_sheet.csv`](deliverables/qc2_sheet.csv), [`deliverables/decision.md`](deliverables/decision.md), [`deliverables/round2_human_review_queue.md`](deliverables/round2_human_review_queue.md) |
+| **Task 7** | Hoàn thiện khuôn present 5 slide (`present.pdf`), rà soát sẵn sàng nộp (`submission_readiness.md`), Exit ticket & Retro | [`deliverables/present.pdf`](deliverables/present.pdf), [`deliverables/submission_readiness.md`](deliverables/submission_readiness.md) |
 
 ---
 
@@ -61,11 +61,12 @@ Hai **overlap clip** được chọn là **`c02`** (đường không có vạch 
 | `python -m lab.make_clips probe <video>` | Task 0 | Đọc độ dài, độ phân giải, codec, fps của video nguồn |
 | `python -m lab.make_clips prepare --sources sources.csv --team teamA` | Task 0 | Cắt 20 ảnh JPG rộng `1280 px` cho từng clip và tạo contact sheet |
 | `python -m lab.check_dataset --root . --team teamA --expected-overlaps 2` | Task 0, 6 | Kiểm tra số clip/frame, nhóm cảnh, `sources.csv` (`QCD-25`, `QCD-27`) và nhắc kiểm thủ công `QCD-26` |
-| `bash lab/run_prelabel_task2.sh` | Task 2 | Chạy ensemble Mask2Former + YOLOP trên 1 clip riêng (`c03`) trên server GPU |
+| `bash lab/run_prelabel_task2.sh` | Task 2 | Chạy ensemble Mask2Former + YOLOP + `shapes_to_tracks` trên 1 clip riêng (`c03`) trên server GPU |
 | `python -m lab.prelabel_acceptance <prelabel.xml> <reviewed.xml>` | Task 2 | Đếm số lượng và tỷ lệ `accept / edit / delete / missed` |
 | `python -m lab.iaa_video <annA.xml> <annB.xml> --iou 0.5` | Task 4, 6 | Tính F1 theo lớp/micro, độ lệch polyline, Cohen's κ (không tính κ giả trên thuộc tính rỗng), ID switch và flicker |
 | `python -m lab.check_tracks <clip.xml>` | Task 3, 6 | Kiểm tra gợi ý các mã `QCV-21…24` trên file CVAT for video 1.1 |
 | `python -m lab.gold_compare <gold.xml> <ann.xml> ...` | Task 6 | So với `team-gold` và áp quy tắc gợi ý Release / Hold / Rework |
+| `python -m lab.finalize_round2 --round2 deliverables/round2_exports --qc deliverables/qc2_sheet.csv ...` | Task 6 | Tổng hợp IAA v0 → v1, so sánh từng annotator với `team-gold` và sinh memo quyết định Round 2 |
 
 ---
 

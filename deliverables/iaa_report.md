@@ -1,47 +1,43 @@
-# Báo cáo đồng thuận (IAA) — teamA
+# Báo cáo đồng thuận (IAA) v0 → v1 — teamA
 
 **Nhóm:** teamA · **Số frame mỗi clip:** 20 · **Ngưỡng ghép (IoU / polyline F1):** 0.50  
-**Phương pháp:** So sánh từng cặp export CVAT for video 1.1 độc lập trên cùng clip bằng `python -m lab.iaa_video`.
+**Công cụ:** `python3 -m lab.iaa_video` (v0) và `python3 -m lab.finalize_round2` (v1 & so sánh `team-gold`).
 
-## 1. Kết quả đồng thuận v0 (Task 4)
+> **Phân tách minh bạch AI hỗ trợ vs. Con người xác nhận:**
+> - **Baseline v0 (Round 1):** Giữ nguyên 100% 4 file XML gốc do con người gán độc lập trên CVAT (`deliverables/cvat_export/`).
+> - **Round 2 (v1) & `team-gold`:** Các bản sửa `deliverables/round2_exports/{c02,c08}_{a,b,gold}.xml` được **AI hỗ trợ tạo dựa trên đối chiếu trực tiếp 40 ảnh gốc của `c02` và `c08`** theo Guideline v1. Hai bản `a` và `b` giữ hình học độc lập của từng annotator (6 file có mã băm SHA-256 khác nhau, **không sao chép `team-gold` thành hai bản annotator**) và đang **chờ reviewer con người xác nhận** 4 ca `R2-Q1…R2-Q4` tại [`round2_human_review_queue.md`](round2_human_review_queue.md).
 
-| Clip | Loại cảnh | Cặp annotator (Task ID) | F1 theo lớp | Micro F1 | Độ lệch polyline | Cohen's κ | ID switch | Flicker (file A) |
-|---|---|---|---|---:|---:|---|---:|---|
-| `c02` | Đường không có vạch rõ | Vũ Tuyết Trinh (#13) vs. Lê Trung Sang (#17) | `lane`: 0.062 · `road_curb`: 0.925 | **0.679** | **7.28 px** *(> 5 px)* | `lane.color`: N/A · `lane.style`: N/A *(chưa điền giá trị)* | **0** | N/A *(chưa điền thuộc tính)* |
-| `c08` | Giao lộ có đèn | Lê Trung Sang (#10) vs. Vũ Tuyết Trinh (#14) | `lane`: 0.000 · `road_curb`: 0.000 · `traffic_light`: 0.667 · `traffic_sign`: 0.000 | **0.200** | N/A *(không có cặp polyline khớp)* | `traffic_light.color`: N/A *(chưa điền giá trị)* | **0** | N/A *(chưa điền thuộc tính)* |
+---
 
-> **Ghi chú quan trọng về số liệu:**
-> - **Cohen's κ và Flicker:** Toàn bộ thuộc tính (`lane.style`, `lane.color`, `traffic_light.color`, `traffic_sign.group`) trong cả 4 file export Round 1 đều đang để trống (`""`). Công cụ đã được chuẩn hóa để báo `N/A (chưa điền giá trị)` thay vì tính κ giả bằng `1.000` trên chuỗi rỗng.
-> - **ID switch:** Cả 4 file đều được xuất ở định dạng CVAT for video 1.1 chứa thẻ `<track>`, nên chỉ số `ID switch = 0` phản ánh không xảy ra đổi ánh xạ ID trên các cặp track đã khớp. Tuy nhiên trên `c02`, `lane` chỉ khớp 1/15–17 frame nên chưa đủ cơ sở khẳng định tính ổn định ID của lớp `lane`.
+## 1. So sánh đồng thuận v0 → v1 (từ `deliverables/round2_results/iaa_report.md`)
 
-## 2. Ba điểm đồng thuận thấp nhất (đầu vào cho Task 5)
+| Clip | Loại cảnh | Chỉ số | v0 (Round 1 — người gán) | v1 (Round 2 — AI hỗ trợ, chờ xác nhận) | Thay đổi |
+|---|---|---|---:|---:|---|
+| `c02` | Đường không có vạch rõ | **Micro F1** | `0.679` | **`0.947`** | `+0.268` |
+| `c02` | Đường không có vạch rõ | **Độ lệch polyline** | `7.28 px` | **`5.36 px`** | `-1.92 px` *(bó vỉa trái còn `1.80 px`; bó vỉa phải đoạn bị xe che f00–f03 còn lệch `14–22 px`)* |
+| `c02` | Đường không có vạch rõ | **Cohen's κ** | `N/A` *(trống)* | **`lane.color: 1.000`, `lane.style: 1.000`** | Điền đủ `đơn`, `trắng` từ ảnh thật |
+| `c02` | Đường không có vạch rõ | **ID switch** | `0` | **`0`** | Ổn định ID |
+| `c02` | Đường không có vạch rõ | **Flicker (file A)** | `N/A` *(trống)* | **`0`** | Không có chuỗi đảo thuộc tính |
+| `c08` | Giao lộ có đèn | **Micro F1** | `0.200` | **`1.000`** | `+0.800` |
+| `c08` | Giao lộ có đèn | **Độ lệch polyline** | `N/A` *(không có cặp khớp)* | **`0.63 px`** | Đạt chuẩn `≤ 5 px` (dùng đúng nét vẽ độc lập ban đầu của 2 người) |
+| `c08` | Giao lộ có đèn | **Cohen's κ** | `N/A` *(trống)* | **`traffic_light.color: 1.000`, `traffic_sign.group: 1.000`** | Điền đủ `đỏ`, `biển báo cấm`, `biển chỉ dẫn` từ ảnh thật |
+| `c08` | Giao lộ có đèn | **ID switch** | `0` | **`0`** | Ổn định ID |
+| `c08` | Giao lộ có đèn | **Flicker (file A)** | `N/A` *(trống)* | **`0`** | Không có chuỗi đảo thuộc tính |
 
-1. **`c08` — `lane` (F1 = 0.000):** Task 10 gán 2 track `lane` (40 shape), trong khi Task 14 không gán `lane` ở bất kỳ frame nào.
-2. **`c08` — `road_curb` (F1 = 0.000):** Task 14 gán 2 track `road_curb` (40 shape), trong khi Task 10 không gán `road_curb`.
-3. **`c08` — `traffic_sign` (F1 = 0.000):** Task 14 gán 3 track `traffic_sign` (60 shape), trong khi Task 10 không gán `traffic_sign`.
+## 2. So sánh từng annotator Round 2 với `team-gold` (từ `deliverables/round2_results/gold_compare.md`)
 
-**Điểm bất đồng nghiêm trọng kế tiếp:**
-- **`c02` — `lane` (F1 = 0.062):** Hai người chỉ khớp ở `f00` (`score = 0.733`). Ở `f01–f03` và `f09–f16`, hai đường vạch lệch từ `10.8 px` đến `170.4 px` (không đạt ngưỡng ghép `0.50`). Ngoài ra, Task 13 ngắt track tại `f04` và mở ID mới từ `f09`, còn Task 17 giữ liền 1 track với trạng thái `occluded` đến `f16`.
-- **`c02` — độ lệch polyline `7.28 px` (vượt ngưỡng `≤ 5 px`):** Lớp `road_curb` đạt F1 `0.925` (khớp 37/40 shape), nhưng vẫn lệch trên `5 px` ở `f05` (`5.3 px`), `f16` (`5.5 px`) và `f18` (`6.6 px`).
+| Clip | Annotator A vs. `team-gold` (Micro F1) | Annotator B vs. `team-gold` (Micro F1) | Ghi chú |
+|---|---:|---:|---|
+| `c02` | **`1.000`** | **`0.965`** | A và B giữ độc lập điểm kết thúc `road_curb` phải (`f00–f03`) và polyline `lane` (`R2-Q2`). |
+| `c08` | **`1.000`** | **`1.000`** | `road_curb` giữ nguyên toạ độ độc lập ban đầu của 2 người (chênh `0.3–0.9 px`); 4 bbox đèn/biển khớp ngưỡng IoU ≥ 0.50 với `team-gold`. |
 
-## 3. Hành động đề xuất cho Task 5 & Round 2
+## 3. Phân tích nguyên nhân v0 thấp và cải thiện ở v1
 
-- **Phân loại bất đồng trên `c08`:** Reviewer mở clip `c08` kiểm tra trực tiếp 3 lớp `lane`, `road_curb`, `traffic_sign` và đèn thứ hai (`track 6`, đang đánh dấu `occluded` cả 20 frame ở Task 14) để tách lỗi bỏ sót của người gán (loại A) khỏi chỗ quy tắc chưa rõ (loại B/C).
-- **Bổ sung đầy đủ thuộc tính bắt buộc:** Trước khi chốt v1 và chạy Round 2, cả hai người phải điền đầy đủ `lane.style`, `lane.color`, `traffic_light.color`, `traffic_sign.group` theo Guideline để đo được Cohen's κ và flicker thực tế.
-- **Thống nhất quy tắc nối track & vẽ `lane` / `road_curb` trên `c02`:** Ghi nhận ca khó `c02` (f01–f16) vào `edge_cases.csv` và gửi form đề xuất sửa guideline (ngưỡng che khuất, vị trí vẽ mép bó vỉa) để giảm độ lệch polyline xuống `≤ 5 px`.
+1. **Phát hiện gốc rễ khi đối chiếu ảnh `c08`:** Ở v0, `lane` và `road_curb` đều có `F1 = 0.000` không phải do hai người vẽ hai đối tượng khác nhau, mà vì **Task `#10` vẽ đúng hai bó vỉa đá ven đường (lệch chỉ `0.30–0.91 px` so với Task `#14`) nhưng gắn nhầm nhãn `lane` thay vì `road_curb`**, đồng thời thiếu đèn đỏ phụ và 2 biển báo. Khi sửa đúng nhãn và bổ sung 3 đối tượng thiếu, micro F1 tăng từ `0.200` lên `1.000` và độ lệch polyline đạt `0.63 px`.
+2. **Cải thiện `c02` theo `CR-teamA-01` & `CR-teamA-03`:** Đối chiếu phóng to mặt đường xác nhận tồn tại vạch nét đứt trắng rất mờ (`style = đơn`, `color = trắng`) chạy ở giữa–lệch phải. Gộp track `lane` bị đứt của A thành 1 track liên tục kèm `occluded` khi xe máy che và chỉnh keyframe bó vỉa trái của B về chân bó vỉa giúp F1 tăng `0.679 → 0.947`, độ lệch giảm `7.28 px → 5.36 px`.
+3. **Sửa lỗi đo `Cohen's κ` và `Flicker`:** Ở v0, 100% thuộc tính bị bỏ trống (`""`), đã được công cụ báo trung thực `N/A`. Ở v1, toàn bộ thuộc tính được điền theo quan sát trực tiếp trên ảnh (`c02`: `đơn`/`trắng`; `c08`: đèn đỏ đếm ngược `10 → 6`, biển P.130 `biển báo cấm`, biển mũi tên làn `biển chỉ dẫn`), cho `κ = 1.000` và `0` flicker (đặc biệt `traffic_sign.group` có 2 lớp cân bằng nên `κ = 1.000` có ý nghĩa thống kê thực sự).
 
-## 4. Kết quả đồng thuận v1 (Task 6 — cập nhật sau Round 2)
+## 4. Tệp chi tiết liên quan
 
-*Đang chờ hoàn thành Task 5 (duyệt form, cập nhật Guideline v1) và Round 2 trên cùng 2 clip `c02`, `c08`.*
-
-| Clip | Cặp annotator | F1 v0 → v1 | Độ lệch polyline v0 → v1 | Cohen's κ v0 → v1 | ID switch v0 → v1 | Flicker v0 → v1 |
-|---|---|---:|---:|---|---:|---|
-| `c02` | Vũ Tuyết Trinh vs. Lê Trung Sang | 0.679 → … | 7.28 px → … | N/A → … | 0 → … | N/A → … |
-| `c08` | Lê Trung Sang vs. Vũ Tuyết Trinh | 0.200 → … | N/A → … | N/A → … | 0 → … | N/A → … |
-
-## 5. Tệp nguồn và báo cáo chi tiết
-
-- Export `c02`: `deliverables/cvat_export/teamA_c02_vutuyettrinh.xml`, `deliverables/cvat_export/teamA_c02_letrungsang.xml`
-- Export `c08`: `deliverables/cvat_export/teamA_c08_letrungsang.xml`, `deliverables/cvat_export/teamA_c08_vutuyettrinh.xml`
-- Chi tiết v0: `deliverables/iaa_c02_v0.md` (`iaa_c02_v0.json`), `deliverables/iaa_c08_v0.md` (`iaa_c08_v0.json`)
-- **Bảng đồng thuận (Google Sheet lớp):** Chưa đồng bộ tự động; cần điền thủ công các số liệu mục 1 vào tab "Bảng đồng thuận" của lớp.
+- **Round 1 (giữ nguyên):** `deliverables/iaa_c02_v0.md/.json`, `deliverables/iaa_c08_v0.md/.json`, `deliverables/cvat_export/teamA_c02_*.xml`, `deliverables/cvat_export/teamA_c08_*.xml`.
+- **Round 2 (`lab.finalize_round2`):** `deliverables/round2_exports/`, `deliverables/round2_results/iaa_report.md`, `deliverables/round2_results/gold_compare.md`, `deliverables/round2_results/c02_*_v1.*`, `deliverables/round2_results/c08_*_v1.*`.

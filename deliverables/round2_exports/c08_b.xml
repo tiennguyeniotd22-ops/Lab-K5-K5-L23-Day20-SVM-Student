@@ -1,0 +1,442 @@
+<?xml version='1.0' encoding='utf-8'?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <id>14</id>
+      <name>08_teamA_c08_round2_annB</name>
+      <size>20</size>
+      <mode>annotation</mode>
+      <overlap>0</overlap>
+      <bugtracker />
+      <created>2026-12-04 09:13:32.033160+00:00</created>
+      <updated>2026-12-04 13:33:15.924181+00:00</updated>
+      <subset>default</subset>
+      <start_frame>0</start_frame>
+      <stop_frame>19</stop_frame>
+      <frame_filter />
+      <segments>
+        <segment>
+          <id>14</id>
+          <start>0</start>
+          <stop>19</stop>
+          <url>http://cvat.local/api/tasks/14/dataset/export/api/jobs/14</url>
+        </segment>
+      </segments>
+      <owner>
+        <username>admin</username>
+        <email />
+      </owner>
+      <assignee>
+        <username>luonghoangbaotran</username>
+        <email />
+      </assignee>
+      <labels>
+        <label>
+          <name>lane</name>
+          <color>#b8e2ef</color>
+          <type>polyline</type>
+          <attributes>
+            <attribute>
+              <name>style</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value />
+              <values>đơn
+đôi</values>
+            </attribute>
+            <attribute>
+              <name>color</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value />
+              <values>trắng
+vàng</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>road_curb</name>
+          <color>#00a36c</color>
+          <type>polyline</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>crosswalk</name>
+          <color>#f6bd16</color>
+          <type>polygon</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>traffic_light</name>
+          <color>#d0a000</color>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>color</name>
+              <mutable>True</mutable>
+              <input_type>select</input_type>
+              <default_value />
+              <values>xanh
+vàng
+đỏ</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>traffic_sign</name>
+          <color>#502080</color>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>group</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value />
+              <values>biển báo cấm
+biển hiệu lệnh
+biển báo nguy hiểm và cảnh báo
+biển chỉ dẫn
+biển phụ, biển viết bằng chữ</values>
+            </attribute>
+          </attributes>
+        </label>
+      </labels>
+    </task>
+    <dumped>2026-12-04 14:28:21.443037+00:00</dumped>
+  </meta>
+  <track id="0" label="traffic_light" source="manual">
+    <box frame="0" keyframe="1" outside="0" occluded="0" xtl="848.16" ytl="292.52" xbr="874.04" ybr="368.48" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="1" keyframe="0" outside="0" occluded="0" xtl="848.16" ytl="292.52" xbr="874.04" ybr="368.48" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="2" keyframe="0" outside="0" occluded="0" xtl="848.16" ytl="292.52" xbr="874.04" ybr="368.48" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="3" keyframe="0" outside="0" occluded="0" xtl="848.16" ytl="292.52" xbr="874.04" ybr="368.48" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="4" keyframe="0" outside="0" occluded="0" xtl="848.16" ytl="292.52" xbr="874.04" ybr="368.48" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="5" keyframe="0" outside="0" occluded="0" xtl="848.16" ytl="292.52" xbr="874.04" ybr="368.48" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="6" keyframe="0" outside="0" occluded="0" xtl="848.16" ytl="292.52" xbr="874.04" ybr="368.48" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="7" keyframe="0" outside="0" occluded="0" xtl="848.16" ytl="292.52" xbr="874.04" ybr="368.48" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="8" keyframe="0" outside="0" occluded="0" xtl="848.16" ytl="292.52" xbr="874.04" ybr="368.48" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="9" keyframe="0" outside="0" occluded="0" xtl="848.16" ytl="292.52" xbr="874.04" ybr="368.48" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="10" keyframe="0" outside="0" occluded="0" xtl="848.16" ytl="292.52" xbr="874.04" ybr="368.48" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="11" keyframe="0" outside="0" occluded="0" xtl="848.16" ytl="292.52" xbr="874.04" ybr="368.48" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="12" keyframe="0" outside="0" occluded="0" xtl="848.16" ytl="292.52" xbr="874.04" ybr="368.48" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="13" keyframe="0" outside="0" occluded="0" xtl="848.16" ytl="292.52" xbr="874.04" ybr="368.48" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="14" keyframe="0" outside="0" occluded="0" xtl="848.16" ytl="292.52" xbr="874.04" ybr="368.48" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="15" keyframe="0" outside="0" occluded="0" xtl="848.16" ytl="292.52" xbr="874.04" ybr="368.48" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="16" keyframe="0" outside="0" occluded="0" xtl="848.16" ytl="292.52" xbr="874.04" ybr="368.48" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="17" keyframe="0" outside="0" occluded="0" xtl="848.16" ytl="292.52" xbr="874.04" ybr="368.48" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="18" keyframe="0" outside="0" occluded="0" xtl="848.16" ytl="292.52" xbr="874.04" ybr="368.48" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="19" keyframe="0" outside="0" occluded="0" xtl="848.16" ytl="292.52" xbr="874.04" ybr="368.48" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+  </track>
+  <track id="1" label="traffic_sign" source="manual">
+    <box frame="0" keyframe="1" outside="0" occluded="0" xtl="689.10" ytl="397.30" xbr="700.30" ybr="408.20" z_order="0">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+    <box frame="1" keyframe="0" outside="0" occluded="0" xtl="689.10" ytl="397.30" xbr="700.30" ybr="408.20" z_order="0">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+    <box frame="2" keyframe="0" outside="0" occluded="0" xtl="689.10" ytl="397.30" xbr="700.30" ybr="408.20" z_order="0">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+    <box frame="3" keyframe="0" outside="0" occluded="0" xtl="689.10" ytl="397.30" xbr="700.30" ybr="408.20" z_order="0">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+    <box frame="4" keyframe="0" outside="0" occluded="0" xtl="689.10" ytl="397.30" xbr="700.30" ybr="408.20" z_order="0">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+    <box frame="5" keyframe="0" outside="0" occluded="0" xtl="689.10" ytl="397.30" xbr="700.30" ybr="408.20" z_order="0">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+    <box frame="6" keyframe="0" outside="0" occluded="0" xtl="689.10" ytl="397.30" xbr="700.30" ybr="408.20" z_order="0">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+    <box frame="7" keyframe="0" outside="0" occluded="0" xtl="689.10" ytl="397.30" xbr="700.30" ybr="408.20" z_order="0">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+    <box frame="8" keyframe="0" outside="0" occluded="0" xtl="689.10" ytl="397.30" xbr="700.30" ybr="408.20" z_order="0">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+    <box frame="9" keyframe="0" outside="0" occluded="0" xtl="689.10" ytl="397.30" xbr="700.30" ybr="408.20" z_order="0">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+    <box frame="10" keyframe="0" outside="0" occluded="0" xtl="689.10" ytl="397.30" xbr="700.30" ybr="408.20" z_order="0">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+    <box frame="11" keyframe="0" outside="0" occluded="0" xtl="689.10" ytl="397.30" xbr="700.30" ybr="408.20" z_order="0">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+    <box frame="12" keyframe="0" outside="0" occluded="0" xtl="689.10" ytl="397.30" xbr="700.30" ybr="408.20" z_order="0">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+    <box frame="13" keyframe="0" outside="0" occluded="0" xtl="689.10" ytl="397.30" xbr="700.30" ybr="408.20" z_order="0">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+    <box frame="14" keyframe="0" outside="0" occluded="0" xtl="689.10" ytl="397.30" xbr="700.30" ybr="408.20" z_order="0">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+    <box frame="15" keyframe="0" outside="0" occluded="0" xtl="689.10" ytl="397.30" xbr="700.30" ybr="408.20" z_order="0">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+    <box frame="16" keyframe="0" outside="0" occluded="0" xtl="689.10" ytl="397.30" xbr="700.30" ybr="408.20" z_order="0">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+    <box frame="17" keyframe="0" outside="0" occluded="0" xtl="689.10" ytl="397.30" xbr="700.30" ybr="408.20" z_order="0">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+    <box frame="18" keyframe="0" outside="0" occluded="0" xtl="689.10" ytl="397.30" xbr="700.30" ybr="408.20" z_order="0">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+    <box frame="19" keyframe="0" outside="0" occluded="0" xtl="689.10" ytl="397.30" xbr="700.30" ybr="408.20" z_order="0">
+      <attribute name="group">biển báo cấm</attribute>
+    </box>
+  </track>
+  <track id="3" label="traffic_sign" source="manual">
+    <box frame="0" keyframe="1" outside="0" occluded="0" xtl="685.80" ytl="414.30" xbr="704.20" ybr="424.80" z_order="0">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+    <box frame="1" keyframe="1" outside="0" occluded="0" xtl="685.83" ytl="414.27" xbr="704.23" ybr="424.77" z_order="0">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+    <box frame="2" keyframe="0" outside="0" occluded="0" xtl="685.86" ytl="414.24" xbr="704.26" ybr="424.74" z_order="0">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+    <box frame="3" keyframe="0" outside="0" occluded="0" xtl="685.89" ytl="414.21" xbr="704.29" ybr="424.71" z_order="0">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+    <box frame="4" keyframe="0" outside="0" occluded="0" xtl="685.92" ytl="414.18" xbr="704.32" ybr="424.68" z_order="0">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+    <box frame="5" keyframe="0" outside="0" occluded="0" xtl="685.95" ytl="414.15" xbr="704.35" ybr="424.65" z_order="0">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+    <box frame="6" keyframe="1" outside="0" occluded="0" xtl="685.98" ytl="414.12" xbr="704.38" ybr="424.62" z_order="0">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+    <box frame="7" keyframe="0" outside="0" occluded="0" xtl="685.98" ytl="414.12" xbr="704.38" ybr="424.62" z_order="0">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+    <box frame="8" keyframe="0" outside="0" occluded="0" xtl="685.98" ytl="414.12" xbr="704.38" ybr="424.62" z_order="0">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+    <box frame="9" keyframe="0" outside="0" occluded="0" xtl="685.98" ytl="414.12" xbr="704.38" ybr="424.62" z_order="0">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+    <box frame="10" keyframe="0" outside="0" occluded="0" xtl="685.98" ytl="414.12" xbr="704.38" ybr="424.62" z_order="0">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+    <box frame="11" keyframe="0" outside="0" occluded="0" xtl="685.98" ytl="414.12" xbr="704.38" ybr="424.62" z_order="0">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+    <box frame="12" keyframe="0" outside="0" occluded="0" xtl="685.98" ytl="414.12" xbr="704.38" ybr="424.62" z_order="0">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+    <box frame="13" keyframe="0" outside="0" occluded="0" xtl="685.98" ytl="414.12" xbr="704.38" ybr="424.62" z_order="0">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+    <box frame="14" keyframe="0" outside="0" occluded="0" xtl="685.98" ytl="414.12" xbr="704.38" ybr="424.62" z_order="0">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+    <box frame="15" keyframe="0" outside="0" occluded="0" xtl="685.98" ytl="414.12" xbr="704.38" ybr="424.62" z_order="0">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+    <box frame="16" keyframe="0" outside="0" occluded="0" xtl="685.98" ytl="414.12" xbr="704.38" ybr="424.62" z_order="0">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+    <box frame="17" keyframe="0" outside="0" occluded="0" xtl="685.98" ytl="414.12" xbr="704.38" ybr="424.62" z_order="0">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+    <box frame="18" keyframe="0" outside="0" occluded="0" xtl="685.98" ytl="414.12" xbr="704.38" ybr="424.62" z_order="0">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+    <box frame="19" keyframe="0" outside="0" occluded="0" xtl="685.98" ytl="414.12" xbr="704.38" ybr="424.62" z_order="0">
+      <attribute name="group">biển chỉ dẫn</attribute>
+    </box>
+  </track>
+  <track id="4" label="road_curb" source="manual">
+    <polyline frame="0" keyframe="1" outside="0" occluded="0" points="1.75,632.98;69.70,626.70;131.84,615.14;193.70,605.40;237.18,593.84;342.35,551.36" z_order="0">
+    </polyline>
+    <polyline frame="1" keyframe="0" outside="0" occluded="0" points="1.75,632.98;69.70,626.70;131.84,615.14;193.70,605.40;237.18,593.84;342.35,551.36" z_order="0">
+    </polyline>
+    <polyline frame="2" keyframe="0" outside="0" occluded="0" points="1.75,632.98;69.70,626.70;131.84,615.14;193.70,605.40;237.18,593.84;342.35,551.36" z_order="0">
+    </polyline>
+    <polyline frame="3" keyframe="0" outside="0" occluded="0" points="1.75,632.98;69.70,626.70;131.84,615.14;193.70,605.40;237.18,593.84;342.35,551.36" z_order="0">
+    </polyline>
+    <polyline frame="4" keyframe="0" outside="0" occluded="0" points="1.75,632.98;69.70,626.70;131.84,615.14;193.70,605.40;237.18,593.84;342.35,551.36" z_order="0">
+    </polyline>
+    <polyline frame="5" keyframe="0" outside="0" occluded="0" points="1.75,632.98;69.70,626.70;131.84,615.14;193.70,605.40;237.18,593.84;342.35,551.36" z_order="0">
+    </polyline>
+    <polyline frame="6" keyframe="0" outside="0" occluded="0" points="1.75,632.98;69.70,626.70;131.84,615.14;193.70,605.40;237.18,593.84;342.35,551.36" z_order="0">
+    </polyline>
+    <polyline frame="7" keyframe="0" outside="0" occluded="0" points="1.75,632.98;69.70,626.70;131.84,615.14;193.70,605.40;237.18,593.84;342.35,551.36" z_order="0">
+    </polyline>
+    <polyline frame="8" keyframe="0" outside="0" occluded="0" points="1.75,632.98;69.70,626.70;131.84,615.14;193.70,605.40;237.18,593.84;342.35,551.36" z_order="0">
+    </polyline>
+    <polyline frame="9" keyframe="0" outside="0" occluded="0" points="1.75,632.98;69.70,626.70;131.84,615.14;193.70,605.40;237.18,593.84;342.35,551.36" z_order="0">
+    </polyline>
+    <polyline frame="10" keyframe="0" outside="0" occluded="0" points="1.75,632.98;69.70,626.70;131.84,615.14;193.70,605.40;237.18,593.84;342.35,551.36" z_order="0">
+    </polyline>
+    <polyline frame="11" keyframe="0" outside="0" occluded="0" points="1.75,632.98;69.70,626.70;131.84,615.14;193.70,605.40;237.18,593.84;342.35,551.36" z_order="0">
+    </polyline>
+    <polyline frame="12" keyframe="0" outside="0" occluded="0" points="1.75,632.98;69.70,626.70;131.84,615.14;193.70,605.40;237.18,593.84;342.35,551.36" z_order="0">
+    </polyline>
+    <polyline frame="13" keyframe="0" outside="0" occluded="0" points="1.75,632.98;69.70,626.70;131.84,615.14;193.70,605.40;237.18,593.84;342.35,551.36" z_order="0">
+    </polyline>
+    <polyline frame="14" keyframe="0" outside="0" occluded="0" points="1.75,632.98;69.70,626.70;131.84,615.14;193.70,605.40;237.18,593.84;342.35,551.36" z_order="0">
+    </polyline>
+    <polyline frame="15" keyframe="0" outside="0" occluded="0" points="1.75,632.98;69.70,626.70;131.84,615.14;193.70,605.40;237.18,593.84;342.35,551.36" z_order="0">
+    </polyline>
+    <polyline frame="16" keyframe="0" outside="0" occluded="0" points="1.75,632.98;69.70,626.70;131.84,615.14;193.70,605.40;237.18,593.84;342.35,551.36" z_order="0">
+    </polyline>
+    <polyline frame="17" keyframe="0" outside="0" occluded="0" points="1.75,632.98;69.70,626.70;131.84,615.14;193.70,605.40;237.18,593.84;342.35,551.36" z_order="0">
+    </polyline>
+    <polyline frame="18" keyframe="1" outside="0" occluded="1" points="1.75,632.98;69.70,626.70;131.84,615.14;193.70,605.40;237.18,593.84;342.35,551.36" z_order="0">
+    </polyline>
+    <polyline frame="19" keyframe="1" outside="0" occluded="1" points="1.75,632.98;69.70,626.70;131.84,615.14;193.70,605.40;237.18,593.84;342.35,551.36" z_order="0">
+    </polyline>
+  </track>
+  <track id="5" label="road_curb" source="manual">
+    <polyline frame="0" keyframe="1" outside="0" occluded="0" points="1279.80,708.33;1086.27,627.79" z_order="0">
+    </polyline>
+    <polyline frame="1" keyframe="0" outside="0" occluded="0" points="1279.80,708.33;1070.25,621.56" z_order="0">
+    </polyline>
+    <polyline frame="2" keyframe="0" outside="0" occluded="0" points="1279.80,708.33;1054.22,615.33" z_order="0">
+    </polyline>
+    <polyline frame="3" keyframe="1" outside="0" occluded="0" points="1279.80,708.33;1038.20,609.10" z_order="0">
+    </polyline>
+    <polyline frame="4" keyframe="0" outside="0" occluded="0" points="1279.80,708.33;1034.10,607.50" z_order="0">
+    </polyline>
+    <polyline frame="5" keyframe="0" outside="0" occluded="0" points="1279.80,708.33;1030.00,605.90" z_order="0">
+    </polyline>
+    <polyline frame="6" keyframe="1" outside="0" occluded="0" points="1279.80,708.33;1025.90,604.30" z_order="0">
+    </polyline>
+    <polyline frame="7" keyframe="0" outside="0" occluded="0" points="1279.80,708.33;1026.20,604.36" z_order="0">
+    </polyline>
+    <polyline frame="8" keyframe="0" outside="0" occluded="0" points="1279.80,708.33;1026.50,604.42" z_order="0">
+    </polyline>
+    <polyline frame="9" keyframe="0" outside="0" occluded="0" points="1279.80,708.33;1026.80,604.48" z_order="0">
+    </polyline>
+    <polyline frame="10" keyframe="0" outside="0" occluded="0" points="1279.80,708.33;1027.10,604.54" z_order="0">
+    </polyline>
+    <polyline frame="11" keyframe="1" outside="0" occluded="0" points="1279.80,708.33;1027.40,604.60" z_order="0">
+    </polyline>
+    <polyline frame="12" keyframe="0" outside="0" occluded="0" points="1279.80,708.33;1027.51,604.49" z_order="0">
+    </polyline>
+    <polyline frame="13" keyframe="0" outside="0" occluded="0" points="1279.80,708.33;1027.63,604.38" z_order="0">
+    </polyline>
+    <polyline frame="14" keyframe="0" outside="0" occluded="0" points="1279.80,708.33;1027.74,604.26" z_order="0">
+    </polyline>
+    <polyline frame="15" keyframe="0" outside="0" occluded="0" points="1279.80,708.33;1027.85,604.15" z_order="0">
+    </polyline>
+    <polyline frame="16" keyframe="0" outside="0" occluded="0" points="1279.80,708.33;1027.96,604.04" z_order="0">
+    </polyline>
+    <polyline frame="17" keyframe="0" outside="0" occluded="0" points="1279.80,708.33;1028.08,603.93" z_order="0">
+    </polyline>
+    <polyline frame="18" keyframe="0" outside="0" occluded="0" points="1279.80,708.33;1028.19,603.81" z_order="0">
+    </polyline>
+    <polyline frame="19" keyframe="1" outside="0" occluded="0" points="1279.80,708.33;1028.30,603.70" z_order="0">
+    </polyline>
+  </track>
+  <track id="6" label="traffic_light" source="manual">
+    <box frame="0" keyframe="1" outside="0" occluded="1" xtl="859.70" ytl="408.30" xbr="867.20" ybr="428.20" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="1" keyframe="0" outside="0" occluded="1" xtl="859.70" ytl="408.30" xbr="867.20" ybr="428.20" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="2" keyframe="0" outside="0" occluded="1" xtl="859.70" ytl="408.30" xbr="867.20" ybr="428.20" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="3" keyframe="0" outside="0" occluded="1" xtl="859.70" ytl="408.30" xbr="867.20" ybr="428.20" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="4" keyframe="0" outside="0" occluded="1" xtl="859.70" ytl="408.30" xbr="867.20" ybr="428.20" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="5" keyframe="0" outside="0" occluded="1" xtl="859.70" ytl="408.30" xbr="867.20" ybr="428.20" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="6" keyframe="0" outside="0" occluded="1" xtl="859.70" ytl="408.30" xbr="867.20" ybr="428.20" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="7" keyframe="0" outside="0" occluded="1" xtl="859.70" ytl="408.30" xbr="867.20" ybr="428.20" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="8" keyframe="0" outside="0" occluded="1" xtl="859.70" ytl="408.30" xbr="867.20" ybr="428.20" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="9" keyframe="0" outside="0" occluded="1" xtl="859.70" ytl="408.30" xbr="867.20" ybr="428.20" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="10" keyframe="0" outside="0" occluded="1" xtl="859.70" ytl="408.30" xbr="867.20" ybr="428.20" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="11" keyframe="0" outside="0" occluded="1" xtl="859.70" ytl="408.30" xbr="867.20" ybr="428.20" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="12" keyframe="0" outside="0" occluded="1" xtl="859.70" ytl="408.30" xbr="867.20" ybr="428.20" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="13" keyframe="0" outside="0" occluded="1" xtl="859.70" ytl="408.30" xbr="867.20" ybr="428.20" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="14" keyframe="0" outside="0" occluded="1" xtl="859.70" ytl="408.30" xbr="867.20" ybr="428.20" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="15" keyframe="0" outside="0" occluded="1" xtl="859.70" ytl="408.30" xbr="867.20" ybr="428.20" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="16" keyframe="0" outside="0" occluded="1" xtl="859.70" ytl="408.30" xbr="867.20" ybr="428.20" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="17" keyframe="0" outside="0" occluded="1" xtl="859.70" ytl="408.30" xbr="867.20" ybr="428.20" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="18" keyframe="0" outside="0" occluded="1" xtl="859.70" ytl="408.30" xbr="867.20" ybr="428.20" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+    <box frame="19" keyframe="0" outside="0" occluded="1" xtl="859.70" ytl="408.30" xbr="867.20" ybr="428.20" z_order="0">
+      <attribute name="color">đỏ</attribute>
+    </box>
+  </track>
+</annotations>

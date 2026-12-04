@@ -1,0 +1,19 @@
+{
+  "sample_size": 60,
+  "qc": {
+    "critical": 0,
+    "major": 49,
+    "minor": 2,
+    "pass": 9
+  },
+  "major_rate": 0.8166666666666667,
+  "flags": {
+    "source_missing": 0,
+    "source_invalid": 0,
+    "privacy_errors": 0,
+    "format_errors": 0,
+    "ambiguous_cases": 4
+  },
+  "decision": "Rework",
+  "reason": "Lỗi chính chiếm 81.7%, vượt 5%."
+}

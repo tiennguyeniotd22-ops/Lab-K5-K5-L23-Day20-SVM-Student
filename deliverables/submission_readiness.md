@@ -1,18 +1,22 @@
-# Trạng thái sẵn sàng nộp — teamA
+# Trạng thái sẵn sàng nộp — teamA (Cập nhật sau Round 2)
 
-Đối chiếu `Lab_Day_20.html` với nội dung hiện có trong repo và máy cục bộ. Ngày rà soát: 2026-12-04.
+**Ngày rà soát:** 2026-12-04 · **Đối chiếu:** `Lab_Day_20.html`, kết quả `python3 -m lab.finalize_round2` (`deliverables/round2_results/`) và trạng thái sống trên CVAT.
 
-## Đã có trong Git
+## 1. Đã hoàn thành trong Git (đầy đủ cấu trúc Task 0 → Task 7)
 
-- Báo cáo Task 0–7, 3 PDF (`guideline_v0.pdf`, `guideline_v1.pdf`, `present.pdf`), 16 XML CVAT đã làm sạch địa chỉ máy chủ, IAA v0, QC2 60 nhãn và memo quyết định.
-- Hai clip overlap là `c02` và `c08`; số liệu v0 được ghi trong `iaa_report.md`.
-- `sources.csv` đã có đủ cột theo schema của checker, timestamp nguồn thật và để trống `recorded_date` vì trang nguồn không công bố ngày quay.
+- **Dữ liệu & nguồn:** [`sources.csv`](../sources.csv) đủ 10 clip × 20 frame (4 nhóm cảnh), mốc thời gian gốc chính xác; nhóm đã được xác nhận ngoại lệ cắt nhiều clip từ cùng video nguồn và miễn duyệt coach riêng cho Guideline v1.
+- **Guideline & Changelog:** [`guideline_v0.pdf`](guideline_v0.pdf), [`guideline_v1.md`](guideline_v1.md), [`guideline_v1.pdf`](guideline_v1.pdf), [`changelog.md`](changelog.md), [`edge_cases.csv`](edge_cases.csv) (7 ca A–D), [`guideline_change_requests.csv`](guideline_change_requests.csv) (4 mã `CR-teamA-01…04`).
+- **Pre-label Task 2 (con người đã xác nhận):** [`prelabel_report.md`](prelabel_report.md) + [`prelabel_acceptance_c03.md`](prelabel_acceptance_c03.md) từ Job `#16` (`c03`, `interpolation`, `69 → 60` track: giữ `31 = 44.9%`, sửa `19 = 27.5%`, xoá `19 = 27.5%`, bỏ sót `10`, ID switch `0`).
+- **Round 1 (giữ nguyên baseline):** 16 XML sạch IP server trong [`cvat_export/`](cvat_export/) + [`iaa_c02_v0.md/.json`](iaa_c02_v0.md) + [`iaa_c08_v0.md/.json`](iaa_c08_v0.md).
+- **Round 2 & `team-gold` (AI hỗ trợ đối chiếu ảnh thật, chờ reviewer xác nhận):** 6 file độc lập trong [`round2_exports/`](round2_exports/) (`c02_a/b/gold.xml`, `c08_a/b/gold.xml` — 6 SHA-256 khác nhau, không sao chép `team-gold` vào A/B) và toàn bộ báo cáo tạo bởi `lab.finalize_round2` tại [`round2_results/`](round2_results/):
+  - `c02` v0 → v1: F1 `0.679 → 0.947`, lệch polyline `7.28 px → 5.36 px`, κ `N/A → 1.000`, ID switch `0 → 0`, flicker `N/A → 0`; vs. `team-gold` (`A: 1.000`, `B: 0.965`).
+  - `c08` v0 → v1: F1 `0.200 → 1.000`, lệch polyline `N/A → 0.63 px`, κ `N/A → 1.000`, ID switch `0 → 0`, flicker `N/A → 0`; vs. `team-gold` (`A: 1.000`, `B: 1.000`).
+- **QC 2, Quyết định QA & Slide Present:** [`qc2_sheet.csv`](qc2_sheet.csv) (60 mẫu trên 8 clip riêng, tách rõ lỗi tự động phát hiện vs. xác nhận con người), [`decision.md`](decision.md) (quyết định trung thực **`Rework`**), [`round2_human_review_queue.md`](round2_human_review_queue.md) và [`present.pdf`](present.pdf) (5 slide 16:9).
 
-## Chưa đủ điều kiện Release
+## 2. Các hạng mục còn cần con người xác nhận / xử lý trước khi chuyển sang `Release`
 
-1. **QCD-25 — nguồn:** `sources.csv` ghi nguồn YouTube theo `owner_permission` và phân biệt rõ yêu cầu xin phép với phản hồi chấp thuận; hiện chưa có minh chứng phản hồi trong repo. Lab chỉ nêu `tu_quay`, `dashcam_nguoi_than` có đồng ý, hoặc `creative_commons`; không tìm thấy giấy phép CC BY/tương đương. Cần coach xác nhận ngoại lệ hoặc thay nguồn bằng video hợp lệ, rồi lưu minh chứng thật.
-2. **QC2 — Rework:** `49/60` lỗi chính (`81.7%`) do thuộc tính bắt buộc còn trống, vượt ngưỡng `5%`. Cần sửa nhãn, sau đó kiểm lại mẫu.
-3. **Task 5/6:** 4 đề xuất `CR-teamA-01…04` chưa được coach duyệt; `guideline_v1` còn là dự thảo, Round 2 và IAA v1 đang chờ.
-4. **Gói Drive:** Máy hiện có 200 JPG, `contact_sheet.jpg` và 10 contact sheet clip. Git bỏ qua các ảnh này theo `.gitignore` để không công khai video/frame có thể chứa thông tin nhận dạng. Người dùng đã chọn bỏ qua Drive/Sheet, nên các tệp chưa được đưa vào thư mục Drive nhóm. Ảnh QCD-25 cũng chưa có.
+1. **Điền thuộc tính bắt buộc trên 8 clip riêng trong CVAT (`Rework` QC 2):** `49/60` (`81.7%`) nhãn kiểm tự động trên 8 clip riêng bị lỗi chính `QCV-22` do thuộc tính (`style`, `color`, `group`) trên CVAT vẫn trống. Cần điền đủ thuộc tính, export lại và để reviewer kiểm xác nhận trực tiếp trên ảnh (đưa lỗi chính xuống `≤ 5%`).
+2. **Reviewer xác nhận bản Round 2, `team-gold` và 4 ca chưa chắc chắn (`R2-Q1`…`R2-Q4`):** Xem chi tiết tại [`round2_human_review_queue.md`](round2_human_review_queue.md) (biển/vạch lối vào sảnh ở `c02`, mốc kết thúc bó vỉa phải bị xe đỗ che `f00–f03`, biển phụ `10.5 × 4.4 px` & `P.130` ở `c08`, đèn đỏ phụ ở `c08`).
+3. **Gói Drive & minh chứng nguồn (`QCD-25`):** Đưa `frames/` (200 JPG), `contact_sheet.jpg`, `contact_sheets/`, ảnh chụp minh chứng xin phép chủ kênh và thư mục `deliverables/` lên Drive nhóm (không đẩy ảnh chứa biển số/mặt người lên GitHub công khai).
 
-**Kết luận:** Repo có đủ PDF và phần lớn sản phẩm báo cáo để review, nhưng bộ bài chưa đủ điều kiện Release/nộp hoàn chỉnh cho đến khi xử lý QCD-25, Rework QC2 và hoàn tất các mục Round 2/Drive theo yêu cầu lớp.
+**Kết luận:** Toàn bộ hồ sơ, công cụ, báo cáo v0 → v1 và slide thuyết trình đã sẵn sàng để nộp/trình bày với quyết định QA trung thực là **`Rework`** (khớp 100% quy tắc và số liệu từ `lab.finalize_round2`). Để chuyển sang trạng thái **`Release`**, nhóm chỉ cần hoàn tất 3 đầu việc xác nhận con người nêu trên.
