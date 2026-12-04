@@ -2,7 +2,7 @@
 
 Repository này chứa bộ công cụ, biểu mẫu, hướng dẫn gán nhãn và các sản phẩm báo cáo của **nhóm teamA** cho buổi thực hành **Lab Ngày 20: Xưởng nhãn video Road/SVM** (AI20K K5 · L2–L3), bám sát quy trình và tiêu chí chấm điểm trong tài liệu hướng dẫn bài lab (`Lab_Day_20.html`).
 
-> **Nguyên tắc dữ liệu và quyền riêng tư:** Không đưa video gốc (`raw/`), ảnh frame chứa biển số/mặt người/toạ độ GPS (`frames/`), địa chỉ máy chủ, mật khẩu hay token CVAT lên repository công khai. Toàn bộ gói dữ liệu và bài nộp cuối được lưu trong **thư mục Drive của nhóm**.
+> **Nguyên tắc dữ liệu và quyền riêng tư:** Không đưa video gốc (`raw/`), ảnh frame chứa biển số/mặt người/toạ độ GPS (`frames/`), địa chỉ máy chủ, mật khẩu hay token CVAT lên repository công khai. Ảnh không nằm trong Git; trạng thái upload Drive cần được xác nhận riêng.
 
 ---
 
@@ -33,7 +33,7 @@ Theo hướng dẫn bài lab, bộ dữ liệu gồm **10 clip × 20 frame = 200
 - **Đoạn nhiều biển báo (2):** `c04`, `c07`
 
 Hai **overlap clip** được chọn là **`c02`** (đường không có vạch rõ) và **`c08`** (giao lộ có đèn).
-- **Nguồn dữ liệu:** [`sources.csv`](sources.csv) ghi nhận 10 clip YouTube (nhóm đã được xác nhận ngoại lệ cắt nhiều clip từ cùng video nguồn và đã gửi bình luận xin phép chủ kênh; cần lưu ảnh chụp minh chứng phản hồi/giấy phép vào Drive trước khi Release).
+- **Nguồn dữ liệu:** [`sources.csv`](sources.csv) ghi nhận 10 clip YouTube. Chưa có giấy phép hoặc phản hồi chấp thuận được đính kèm; QCD-25 còn mở và cần giải quyết trước khi chia sẻ/nộp.
 - **Phân công thành viên & Task CVAT:** Chi tiết vai trò 4 thành viên (đã đổi vai cho Round 2), danh sách 10 clip và cặp overlap (`c02`: Task 13/17; `c08`: Task 10/14) được cập nhật tại [`TEAM_ASSIGNMENT.md`](TEAM_ASSIGNMENT.md).
 - **Bộ 5 lớp nhãn (theo Road v2.0):** `lane` (polyline), `road_curb` (polyline), `crosswalk` (polygon), `traffic_light` (rectangle), `traffic_sign` (rectangle). Không gán xe, người, bảng hiệu cửa hàng hay chữ chèn. Chi tiết xem tại [`templates/guideline_v0.md`](templates/guideline_v0.md) và [`deliverables/guideline_v1.md`](deliverables/guideline_v1.md).
 
@@ -49,7 +49,7 @@ Hai **overlap clip** được chọn là **`c02`** (đường không có vạch 
 | **Task 3** | Round 1: gán độc lập 2 overlap clip trước rồi 8 clip riêng, xuất **CVAT for video 1.1** (giữ nguyên baseline) | [`deliverables/task3_round1.md`](deliverables/task3_round1.md), [`deliverables/cvat_export/`](deliverables/cvat_export/) |
 | **Task 4** | Đo đồng thuận v0 (F1, độ lệch vạch, Cohen's κ, ID switch, flicker), chọn 3 điểm thấp nhất | [`deliverables/iaa_report.md`](deliverables/iaa_report.md), `lab.iaa_video` |
 | **Task 5** | Phân loại bất đồng (A–D), ghi 7 edge case, lập 4 mã `CR-teamA-01…04`, áp dụng Guideline v1 + changelog | [`deliverables/edge_cases.csv`](deliverables/edge_cases.csv), [`deliverables/guideline_v1.pdf`](deliverables/guideline_v1.pdf), [`deliverables/changelog.md`](deliverables/changelog.md) |
-| **Task 6** | Round 2 (AI hỗ trợ đối chiếu ảnh gốc, chờ reviewer xác nhận), tổng hợp `team-gold`, chạy `lab.finalize_round2` (IAA v0 → v1), kiểm mẫu 60 nhãn QC 2 và viết memo quyết định | [`deliverables/round2_exports/`](deliverables/round2_exports/), [`deliverables/round2_results/`](deliverables/round2_results/), [`deliverables/qc2_sheet.csv`](deliverables/qc2_sheet.csv), [`deliverables/decision.md`](deliverables/decision.md), [`deliverables/round2_human_review_queue.md`](deliverables/round2_human_review_queue.md) |
+| **Task 6** | Bộ XML Round 2 trong bundle; IAA được tính bằng `lab.finalize_round2`; reviewer chưa chốt 4 ca và chưa xác nhận mẫu QC2 trên ảnh | [`deliverables/round2_exports/`](deliverables/round2_exports/), [`deliverables/round2_results/`](deliverables/round2_results/), [`deliverables/qc2_sheet.csv`](deliverables/qc2_sheet.csv), [`deliverables/decision.md`](deliverables/decision.md), [`deliverables/round2_human_review_queue.md`](deliverables/round2_human_review_queue.md) |
 | **Task 7** | Hoàn thiện khuôn present 5 slide (`present.pdf`), rà soát sẵn sàng nộp (`submission_readiness.md`), Exit ticket & Retro | [`deliverables/present.pdf`](deliverables/present.pdf), [`deliverables/submission_readiness.md`](deliverables/submission_readiness.md) |
 
 ---

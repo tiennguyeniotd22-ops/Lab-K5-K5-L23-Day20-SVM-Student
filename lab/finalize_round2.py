@@ -39,8 +39,10 @@ def qc_counts(path):
         item = tuple(row[k].strip() for k in ("clip_id", "frame", "shape_or_track_id"))
         if not sid or sid in ids or item in items or not all(item) or item[0] not in clips:
             raise ValueError(f"Invalid or duplicate QC sample: {sid} {item}")
-        if not row["checked_by"].strip():
-            raise ValueError(f"Missing reviewer: {sid}")
+        reviewer = row["checked_by"].strip()
+        if (not reviewer or reviewer.lower().startswith(("chờ ", "pending", "not reviewed"))
+                or "chờ xác nhận" in reviewer.lower()):
+            raise ValueError(f"QC sample has no reviewer confirmation: {sid}")
         ids.add(sid)
         items.add(item)
         result, severity = row["result"].strip().upper(), row["severity"].strip().lower()

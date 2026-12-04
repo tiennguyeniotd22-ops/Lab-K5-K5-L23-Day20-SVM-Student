@@ -8,12 +8,13 @@
   },
   "major_rate": 0.8166666666666667,
   "flags": {
-    "source_missing": 0,
-    "source_invalid": 0,
-    "privacy_errors": 0,
+    "source_missing": 10,
+    "source_invalid": null,
+    "privacy_errors": null,
     "format_errors": 0,
     "ambiguous_cases": 4
   },
-  "decision": "Rework",
-  "reason": "Lỗi chính chiếm 81.7%, vượt 5%."
+  "decision": "Hold",
+  "reason": "QCD-25 chưa có giấy phép/chấp thuận cho 10/10 clip; QC nhãn riêng cũng cần Rework do lỗi chính chiếm 81.7%, vượt 5%.",
+  "review_status": "Pending reviewer confirmation on images; QC2 counts are structural XML flags, not human sign-off."
 }

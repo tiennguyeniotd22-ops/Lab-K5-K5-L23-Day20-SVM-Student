@@ -1,7 +1,7 @@
 # Guideline v1 — teamA (Áp dụng cho Round 2)
 
 **Ngày ban hành:** 2026-12-04 · **Cơ sở:** Cập nhật từ [`guideline_v0.md`](../templates/guideline_v0.md) sau IAA v0 (`c02`, `c08`), đối chiếu trực tiếp ảnh gốc và review pre-label Task 2 (`c03`).  
-**Trạng thái áp dụng:** Nhóm đã được xác nhận không cần chờ coach duyệt form riêng, có thể sử dụng nhiều clip từ cùng một video nguồn và đã đổi vai cho Round 2. Toàn bộ 4 thay đổi vẫn được lưu vết đầy đủ bằng mã `CR-teamA-01`…`CR-teamA-04` trong [`guideline_change_requests.csv`](guideline_change_requests.csv) và [`changelog.md`](changelog.md).
+**Trạng thái:** Bản đề xuất áp dụng thử cho phân tích Round 2. Google Form chưa được gửi và chưa có coach approval trong hồ sơ; cần được duyệt trước khi coi các thay đổi là chính thức. Bốn đề xuất được lưu tại [`guideline_change_requests.csv`](guideline_change_requests.csv) và [`changelog.md`](changelog.md).
 
 ## 1. Năm lớp nhãn chính (giữ nguyên từ v0)
 
