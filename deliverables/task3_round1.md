@@ -1,26 +1,33 @@
-# Báo cáo kiểm kê Round 1 — Task 3
+# Báo cáo kiểm kê Round 1 — Task 3 (đủ 10 clip)
 
-**Nhóm:** teamA · **Ngày tổng hợp:** 2026-12-04 · **Định dạng export:** CVAT for video 1.1 (`<track>`)
+**Nhóm:** teamA · **Ngày tổng hợp:** 2026-12-04 · **Định dạng export:** CVAT for video 1.1 (`<track>`)  
+Toàn bộ 10 clip (2 cặp overlap + 8 clip riêng) cùng 2 bản pre-label Task `#19` và 2 bản `team-gold` baseline đã được xuất, ẩn địa chỉ máy chủ nội bộ trong thẻ `<url>` và lưu tại [`deliverables/cvat_export/`](cvat_export/).
 
-## 1. Danh mục file export hiện có
+## 1. Hai cặp overlap độc lập (`c02`, `c08`)
 
-Bốn bản gán độc lập của hai overlap clip (`c02`, `c08`) đã được xuất từ CVAT và lưu tại `deliverables/cvat_export/` (đã ẩn địa chỉ máy chủ nội bộ trong thẻ `<url>` trước khi đưa vào kho mã nguồn):
+| Clip | Loại cảnh | Task ID | Người gán | File XML | Track / shape |
+|---|---|---:|---|---|---|
+| `c02` | Đường không có vạch rõ | 13 | Vũ Tuyết Trinh | `teamA_c02_vutuyettrinh.xml` | 4 track (`lane`: 2, `road_curb`: 2) · 55 shape visible |
+| `c02` | Đường không có vạch rõ | 17 | Lê Trung Sang | `teamA_c02_letrungsang.xml` | 3 track (`lane`: 1, `road_curb`: 2) · 57 shape visible |
+| `c08` | Giao lộ có đèn | 10 | Lê Trung Sang | `teamA_c08_letrungsang.xml` | 3 track (`lane`: 2, `traffic_light`: 1) · 60 shape visible |
+| `c08` | Giao lộ có đèn | 14 | Vũ Tuyết Trinh | `teamA_c08_vutuyettrinh.xml` | 7 track (`road_curb`: 2, `traffic_light`: 2, `traffic_sign`: 3) · 140 shape visible |
 
-| Clip | Loại cảnh | Task ID | Tên task trên CVAT | Người gán | File XML | Track / shape theo lớp |
-|---|---|---:|---|---|---|---|
-| `c02` | Đường không có vạch rõ | 13 | `02b_teamA_c02__vutuyettrinh` | Vũ Tuyết Trinh | `teamA_c02_vutuyettrinh.xml` | `lane`: 2 track (15 shape visible; 1 `outside` ở f04) · `road_curb`: 2 track (40 shape) · **Tổng:** 4 track |
-| `c02` | Đường không có vạch rõ | 17 | `02c_teamA_c02_letrungsang_overlap` | Lê Trung Sang | `teamA_c02_letrungsang.xml` | `lane`: 1 track (17 shape visible; 1 `outside` ở f17) · `road_curb`: 2 track (40 shape) · **Tổng:** 3 track |
-| `c08` | Giao lộ có đèn | 10 | `08_teamA_c08_letrungsang` | Lê Trung Sang | `teamA_c08_letrungsang.xml` | `lane`: 2 track (40 shape) · `traffic_light`: 1 track (20 shape) · **Tổng:** 3 track |
-| `c08` | Giao lộ có đèn | 14 | `08b_teamA_c08__vutuyettrinh_overlap` | Vũ Tuyết Trinh | `teamA_c08_vutuyettrinh.xml` | `road_curb`: 2 track (40 shape) · `traffic_light`: 2 track (40 shape) · `traffic_sign`: 3 track (60 shape) · **Tổng:** 7 track |
+## 2. Tám clip riêng (`c01`, `c03`–`c07`, `c09`, `c10`)
 
-*Lưu ý kỹ thuật:* Cả 4 file đều chứa đối tượng `<track>` có `keyframe`, `occluded` và `outside` theo chuẩn CVAT for video 1.1. Thẻ `<meta><task><mode>` hiển thị `annotation` do task CVAT được tạo từ chuỗi 20 ảnh JPG rời thay vì tệp `.mp4`.
+| Clip | Loại cảnh | Task ID | Người gán | File XML | Track | Track-frame shape | Lớp có mặt |
+|---|---|---:|---|---|---:|---:|---|
+| `c01` | Đường có vạch rõ (ban đêm) | 1 | Vũ Tuyết Trinh | `teamA_c01_vutuyettrinh.xml` | 7 | 120 | `lane` (4), `traffic_sign` (3) |
+| `c03` | Giao lộ có đèn | 4 | Vũ Tuyết Trinh | `teamA_c03_vutuyettrinh.xml` | 13 | 134 | `road_curb` (4), `crosswalk` (2), `traffic_sign` (6), `lane` (1) |
+| `c04` | Đoạn nhiều biển | 5 | Vũ Tuyết Trinh | `teamA_c04_vutuyettrinh.xml` | 21 | 320 | `lane` (6), `traffic_sign` (8), `traffic_light` (7) |
+| `c05` | Hẻm nhỏ Hà Nội | 6 | Lê Trung Sang | `teamA_c05_letrungsang.xml` | 3 | 51 | `lane` (2), `road_curb` (1) |
+| `c06` | Đường có vạch rõ | 7 | Lê Trung Sang | `teamA_c06_letrungsang.xml` | 5 | 100 | `lane` (3), `road_curb` (2) |
+| `c07` | Đoạn nhiều biển | 8 | Lê Trung Sang | `teamA_c07_letrungsang.xml` | 11 | 133 | `traffic_sign` (7), `road_curb` (2), `lane` (1), `traffic_light` (1) |
+| `c09` | Giao lộ có đèn | 11 | Lương Hoàng Bảo Trân | `teamA_c09_luonghoangbaotran.xml` | 5 | 93 | `traffic_light` (3), `lane` (1), `traffic_sign` (1) |
+| `c10` | Đường có vạch rõ | 12 | Nguyễn Anh Tiến | `teamA_c10_nguyenanhtien.xml` | 4 | 80 | `lane` (2), `road_curb` (2) |
+| **Tổng (8 clip riêng)** | | | | | **69** | **1.031** | |
 
-## 2. Phát hiện cần ưu tiên xử lý trước Task 5
+## 3. Phát hiện nổi bật đưa sang Task 5 & Task 6
 
-1. **Chưa điền giá trị thuộc tính trên cả 4 file export:** Các trường `lane.style`, `lane.color`, `traffic_light.color` và `traffic_sign.group` đều đang để trống (`""`) trong toàn bộ track. Vì vậy chưa thể tính Cohen's κ và chưa đánh giá được flicker thuộc tính.
-2. **Khác phạm vi lớp hoàn toàn trên clip `c08`:** Task 10 chỉ gán `lane` và `traffic_light`, trong khi Task 14 chỉ gán `road_curb`, `traffic_light` và `traffic_sign`. Cần reviewer đối chiếu trực tiếp clip `c08` với Guideline v0 để xác định lỗi sót lớp (loại A) hay bất đồng về phạm vi gán (loại B).
-3. **Khác cách xử lý track `lane` khi bị che trên clip `c02`:** Task 13 tách thành 2 track (`id=2` ở f00–f03, `outside` ở f04, mở `id=3` từ f09–f19), trong khi Task 17 giữ liền 1 track (`id=2` ở f00–f16 với 8 frame đánh dấu `occluded=1`, `outside` ở f17).
-4. **Cần kiểm tra giật hình học (`QCV-23`) và số keyframe:**
-   - Trên `c02`, `lab.check_tracks` gắn cờ bước nhảy điểm `> 10 px` giữa các frame liền kề trên `road_curb` và `lane` ở Task 17 (tối đa tới `71.4 px` ở `track 1` f01→f02) — cần đối chiếu video để phân biệt chuyển động xe với lỗi đặt keyframe.
-   - Trên `c08`, các track `traffic_light` (Task 10 `id=0`, Task 14 `id=0` và `id=6`) và 2 track `traffic_sign` (Task 14 `id=1`, `id=2`) chỉ có 1 keyframe ở `f00`, cần kiểm tra có bị trôi khung khi xe di chuyển hay không.
-5. **Chưa có bản export của 8 clip riêng (`c01`, `c03`–`c07`, `c09`, `c10`) và `team-gold`:** Cần hoàn thiện gán độc lập các clip riêng và chốt `team-gold` sau Task 5 để phục vụ kiểm tra mẫu QC2 ở Task 6.
+1. **Bỏ trống thuộc tính bắt buộc (`QCV-22`):** `56/69` track thuộc các lớp có thuộc tính (`lane`, `traffic_light`, `traffic_sign`) ở 8 clip riêng và 100% track ở 2 cặp overlap chưa điền giá trị thuộc tính → là nguyên nhân chính dẫn tới quyết định **Rework** ở Task 6 (`49/60 = 81.7%` lỗi chính trong mẫu QC 2).
+2. **Lệch phạm vi lớp ở `c08` và nối track `lane` ở `c02`:** Đã được ghi nhận thành `EC-01`…`EC-04` trong [`edge_cases.csv`](edge_cases.csv) và 4 đề xuất `CR-teamA-01`…`CR-teamA-04` trong [`guideline_change_requests.csv`](guideline_change_requests.csv).
+3. **Không có lỗi đứt/gộp ID (`QCV-21 = 0`) hay tái xuất hiện sau `outside` (`QCV-24 re-entry = 0`)** trên toàn bộ 8 clip riêng khi kiểm tra bằng `lab.check_tracks`.

@@ -49,7 +49,7 @@ def main() -> None:
     gold = read_cvat(args.gold)
     annotator = read_cvat(args.annotator)
     result = compare(gold, annotator, threshold=args.iou)
-    temporal = gold.annotation_mode == annotator.annotation_mode == "interpolation"
+    temporal = gold.has_tracks and annotator.has_tracks
     decision, reason = decide(args.sample_size, args.critical_errors, args.major_errors, args.ambiguous_cases,
                               source_missing=args.source_missing, source_invalid=args.source_invalid,
                               privacy_errors=args.privacy_errors, format_errors=args.format_errors)

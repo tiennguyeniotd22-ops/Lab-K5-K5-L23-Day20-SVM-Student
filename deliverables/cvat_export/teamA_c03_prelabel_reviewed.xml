@@ -10,7 +10,7 @@
       <overlap>0</overlap>
       <bugtracker></bugtracker>
       <created>2026-12-04 13:28:18.769988+00:00</created>
-      <updated>2026-12-04 13:45:25.011377+00:00</updated>
+      <updated>2026-12-04 13:46:38.578460+00:00</updated>
       <subset>default</subset>
       <start_frame>0</start_frame>
       <stop_frame>19</stop_frame>
@@ -110,7 +110,7 @@ biển phụ, biển viết bằng chữ</values>
       </original_size>
       <source>teamA_c03_5fps.mp4</source>
     </task>
-    <dumped>2026-12-04 13:46:30.757190+00:00</dumped>
+    <dumped>2026-12-04 14:28:14.042215+00:00</dumped>
   </meta>
   <track id="0" label="crosswalk" source="file">
     <polygon frame="0" keyframe="1" outside="0" occluded="0" points="1279.00,550.00;1216.00,546.00;1137.00,546.00;1093.00,543.00;913.00,543.00;676.00,550.00;627.00,549.00;595.00,552.00;458.00,553.00;438.00,556.00;387.00,557.00;343.00,561.00;291.00,561.00;270.00,564.00;0.00,571.00;0.00,623.00;99.00,620.00;197.00,614.00;265.00,613.00;341.00,607.00;455.00,604.00;939.00,603.00;970.00,601.00;1007.00,601.00;1014.00,603.00;1058.00,601.00;1159.00,603.00;1279.00,599.00" z_order="0">
@@ -751,11 +751,6 @@ biển phụ, biển viết bằng chữ</values>
     </box>
   </track>
   <track id="59" label="traffic_sign" source="file">
-    <box frame="19" keyframe="1" outside="0" occluded="0" xtl="1205.00" ytl="360.00" xbr="1214.00" ybr="382.00" z_order="0">
-      <attribute name="group"></attribute>
-    </box>
-  </track>
-  <track id="60" label="traffic_sign" source="file">
     <box frame="19" keyframe="1" outside="0" occluded="0" xtl="671.00" ytl="407.00" xbr="692.00" ybr="419.00" z_order="0">
       <attribute name="group"></attribute>
     </box>

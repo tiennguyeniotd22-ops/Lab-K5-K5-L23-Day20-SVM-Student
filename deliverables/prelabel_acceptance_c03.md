@@ -7,9 +7,9 @@
 
 | Hành động | Số track | Tỷ lệ trên track pre-label |
 | --- | --- | --- |
-| accept | 32 | 46.4% |
+| accept | 31 | 44.9% |
 | edit | 19 | 27.5% |
-| delete | 18 | 26.1% |
+| delete | 19 | 27.5% |
 
 - Track pre-label được review: **69**.
 - **Missed:** 10 track mới được người gán thêm vì model bỏ sót; tỷ lệ này tính trên số phần tử mới, không chia cho tổng pre-label.
@@ -69,7 +69,6 @@
 | 57 | lane | 49 | accept | 3 | 3 |
 | 64 | road_curb | 56 | accept | 2 | 2 |
 | 65 | road_curb | 57 | accept | 1 | 1 |
-| 68 | traffic_sign | 60 | accept | 1 | 1 |
 | 18 | traffic_light | — | delete | 1 | 0 |
 | 23 | crosswalk | — | delete | 1 | 0 |
 | 25 | traffic_sign | — | delete | 1 | 0 |
@@ -88,6 +87,7 @@
 | 63 | traffic_sign | — | delete | 1 | 0 |
 | 66 | traffic_sign | — | delete | 1 | 0 |
 | 67 | traffic_sign | — | delete | 1 | 0 |
+| 68 | traffic_sign | — | delete | 1 | 0 |
 | — | crosswalk | 22 | missed | 0 | 1 |
 | — | lane | 24 | missed | 0 | 1 |
 | — | lane | 25 | missed | 0 | 5 |

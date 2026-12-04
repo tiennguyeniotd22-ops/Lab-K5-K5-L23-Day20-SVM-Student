@@ -1,34 +1,16 @@
 # Thư mục sản phẩm nộp — teamA
 
-Tài liệu này đối chiếu danh mục sản phẩm nộp theo mục **7. Sản phẩm nộp & mẫu** của hướng dẫn bài lab (`Lab_Day_20.html`). Gói nộp chính thức được đặt trên **thư mục Drive của nhóm**; repository GitHub chỉ lưu mã nguồn, báo cáo, biểu mẫu và các file XML đã ẩn thông tin máy chủ (không đẩy video gốc hay ảnh có biển số, mặt người, toạ độ GPS).
+Danh mục đầy đủ các sản phẩm đã hoàn thiện từ **Task 0 đến Task 7** đối chiếu theo mục **7. Sản phẩm nộp & mẫu** của [`Lab_Day_20.html`](../README.md). Toàn bộ file XML trong `deliverables/cvat_export/` đã được ẩn địa chỉ IP máy chủ trước khi đưa vào Git; riêng video gốc (`raw/`), ảnh frame (`frames/`), `contact_sheet.jpg` và ảnh chụp minh chứng bình luận xin phép nguồn lưu trên **thư mục Drive của nhóm**.
 
-## 1. Cấu trúc gói nộp trên Drive nhóm
+## Danh mục sản phẩm đã hoàn thiện trong `deliverables/`
 
-```text
-teamA/
-├── sources.csv                  # Đủ 10 clip, ghi nhận nguồn và việc xin phép chủ kênh
-├── contact_sheet.jpg            # Ảnh tổng quan 10 clip
-├── contact_sheets/              # Contact sheet 20 frame cho từng clip (c01…c10)
-├── frames/                      # 10 clip × 20 ảnh JPG rộng 1280 px
-├── guideline_v0.pdf             # Xuất từ templates/guideline_v0.md
-├── guideline_v1.pdf             # Cập nhật sau khi coach duyệt form ở Task 5
-├── changelog.md                 # Nhật ký thay đổi v0 → v1 kèm mã form
-├── cvat_export/                 # File CVAT for video 1.1 của từng clip + team-gold
-├── iaa_report.md                # Đồng thuận v0 → v1 (đã có số liệu v0)
-├── prelabel_report.md           # Model, thống kê giữ/sửa/xoá/bỏ sót và 3 ca bỏ sót
-├── edge_cases.csv               # Ít nhất 5 ca khó (phân loại A–D)
-├── qc2_sheet.csv                # Phiếu QC 2 (≥ 60 nhãn thực tế đã kiểm)
-├── decision.md                  # Memo 5 dòng quyết định Release / Hold / Rework
-└── present.pdf                  # Khuôn 5 slide (ảnh đã làm mờ biển số, mặt người, che GPS)
-```
-
-## 2. Trạng thái hiện có trong `deliverables/`
-
-| Tệp / thư mục | Trạng thái | Ghi chú |
-|---|---|---|
-| [`guideline_v0.md`](guideline_v0.md) | Trỏ về [`templates/guideline_v0.md`](../templates/guideline_v0.md) | Đủ 1 trang, 5 class, 5 quy tắc track; cần xuất `guideline_v0.pdf` khi nộp Drive. |
-| [`prelabel_report.md`](prelabel_report.md) + [`prelabel_acceptance_c03.md`](prelabel_acceptance_c03.md) | **Hoàn thành (Task 2)** | Đã review Job `#16` (`c03`, `interpolation`, 69 track): giữ `32` (`46.4%`), sửa `19` (`27.5%`), xoá `18` (`26.1%`), bỏ sót `10`, ID switch `0`. |
-| [`task3_round1.md`](task3_round1.md) | Hoàn thiện cho 2 overlap clip | Kiểm kê 4 bản export độc lập `c02` (#13/#17) và `c08` (#10/#14). |
-| [`cvat_export/`](cvat_export/) | Đã có 4 XML overlap + 2 XML Task `#19` (`prelabel_tracks` & `prelabel_reviewed`) | Cần bổ sung 8 clip riêng, Round 2 và `team-gold` sau Task 5–6. |
-| [`iaa_report.md`](iaa_report.md) + `iaa_c02_v0.*`, `iaa_c08_v0.*` | Hoàn thiện phần v0 | Đã sửa lỗi `κ = 1.000` giả trên thuộc tính rỗng và ghi nhận `ID switch = 0` từ thẻ `<track>`; chờ bổ sung IAA v1 sau Round 2. |
-| [`qc_plan.md`](qc_plan.md) | Sẵn sàng cho Task 6 | Quy trình lấy mẫu ≥ 60 nhãn, mã lỗi `QCV-21…24`, `QCD-25…27` và quy tắc quyết định QA. |
+| STT | Yêu cầu (`#san-pham`) | Tệp trong `deliverables/` | Trạng thái | Tóm tắt số liệu thực tế |
+|---:|---|---|---|---|
+| 1 | `sources.csv` | [`../sources.csv`](../sources.csv) | Hoàn thiện | 10 clip × 20 frame, đủ 4 nhóm cảnh, đã ghi nhận xin phép chủ kênh qua bình luận + like + theo dõi kênh. |
+| 2 | `guideline_v0.pdf`, `guideline_v1.pdf`, `changelog.md` | [`guideline_v0.pdf`](guideline_v0.pdf), [`guideline_v1.pdf`](guideline_v1.pdf), [`guideline_v1.md`](guideline_v1.md), [`changelog.md`](changelog.md) | Hoàn thiện *(v1 dự thảo)* | Đủ 1 trang v0 & v1; 4 quy tắc cập nhật gắn mã `CR-teamA-01…04` (chờ coach duyệt form). |
+| 3 | `cvat_export/` (CVAT for video 1.1) | [`cvat_export/`](cvat_export/) (16 file XML) | Hoàn thiện | Đủ 8 clip riêng (`c01, c03–c07, c09, c10`), 4 bản overlap (`c02`, `c08`), 2 bản `team-gold` baseline, 2 bản Task `#19` (`prelabel_tracks` & `prelabel_reviewed`). Xem kiểm kê tại [`task3_round1.md`](task3_round1.md). |
+| 4 | `iaa_report.md` | [`iaa_report.md`](iaa_report.md) + `iaa_c02_v0.*`, `iaa_c08_v0.*` | Hoàn thiện phần v0 | `c02`: micro F1 `0.679`, lệch polyline `7.28 px`, ID switch `0`; `c08`: micro F1 `0.200`, ID switch `0`; κ/flicker `N/A` (thuộc tính trống). Chờ Round 2 đo v1. |
+| 5 | `prelabel_report.md` | [`prelabel_report.md`](prelabel_report.md) + [`prelabel_acceptance_c03.md`](prelabel_acceptance_c03.md) | **Hoàn thiện (Task 2)** | Task `#19` / Job `#16` (`c03`, `interpolation`, 69 track → 60 track): giữ `31` (`44.9%`), sửa `19` (`27.5%`), xoá `19` (`27.5%`), bỏ sót `10`, ID switch `0`. |
+| 6 | `edge_cases.csv` & mã form | [`edge_cases.csv`](edge_cases.csv), [`guideline_change_requests.csv`](guideline_change_requests.csv) | Hoàn thiện *(chưa gửi form)* | 7 edge case thật (`EC-01`…`EC-07`, đủ loại A–D) và 4 bản nháp đề xuất (`CR-teamA-01`…`CR-teamA-04`). |
+| 7 | `qc2_sheet.csv`, `gold_compare`, `decision.md` | [`qc2_sheet.csv`](qc2_sheet.csv), [`gold_compare_c02.md`](gold_compare_c02.md), [`gold_compare_c08.md`](gold_compare_c08.md), [`decision.md`](decision.md) | **Hoàn thiện (Task 6)** | Mẫu 60 nhãn thực tế trên 8 clip riêng: `0` lỗi nặng, `49/60` (`81.7%`) lỗi chính (`QCV-22` thiếu thuộc tính), `2/60` (`3.3%`) lỗi nhẹ (`QCV-23`) → Quyết định **Rework** khớp quy tắc. |
+| 8 | `present.pdf` (5 slide) | [`present.pdf`](present.pdf) | **Hoàn thiện (Task 7)** | 5 slide 16:9 đầy đủ số liệu, biểu đồ giữ/sửa/xoá, bảng IAA, 2 edge case, kết quả QC2 & bài học (không chứa ảnh PII chưa làm mờ). |

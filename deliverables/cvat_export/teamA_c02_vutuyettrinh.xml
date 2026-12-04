@@ -10,7 +10,7 @@
       <overlap>0</overlap>
       <bugtracker></bugtracker>
       <created>2026-12-04 09:12:34.322166+00:00</created>
-      <updated>2026-12-04 11:43:12.888995+00:00</updated>
+      <updated>2026-12-04 13:26:46.942863+00:00</updated>
       <subset>default</subset>
       <start_frame>0</start_frame>
       <stop_frame>19</stop_frame>
@@ -28,7 +28,7 @@
         <email></email>
       </owner>
       <assignee>
-        <username>admin</username>
+        <username>luonghoangbaotran</username>
         <email></email>
       </assignee>
       <labels>
@@ -105,7 +105,7 @@ biển phụ, biển viết bằng chữ</values>
         </label>
       </labels>
     </task>
-    <dumped>2026-12-04 11:56:30.047957+00:00</dumped>
+    <dumped>2026-12-04 14:28:10.344174+00:00</dumped>
   </meta>
   <track id="0" label="road_curb" source="manual">
     <polyline frame="0" keyframe="1" outside="0" occluded="0" points="402.80,718.67;486.13,624.58;511.47,596.49;528.54,573.64;550.21,543.73;557.91,534.22;566.04,521.35;581.13,499.20;586.94,488.22;586.94,476.62;586.17,470.98;580.66,465.40;573.87,460.90" z_order="0">

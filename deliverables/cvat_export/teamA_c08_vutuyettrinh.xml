@@ -10,7 +10,7 @@
       <overlap>0</overlap>
       <bugtracker></bugtracker>
       <created>2026-12-04 09:13:32.033160+00:00</created>
-      <updated>2026-12-04 11:36:07.253326+00:00</updated>
+      <updated>2026-12-04 13:33:15.924181+00:00</updated>
       <subset>default</subset>
       <start_frame>0</start_frame>
       <stop_frame>19</stop_frame>
@@ -28,7 +28,7 @@
         <email></email>
       </owner>
       <assignee>
-        <username>nguyenanhtien</username>
+        <username>luonghoangbaotran</username>
         <email></email>
       </assignee>
       <labels>
@@ -105,7 +105,7 @@ biển phụ, biển viết bằng chữ</values>
         </label>
       </labels>
     </task>
-    <dumped>2026-12-04 11:55:12.378285+00:00</dumped>
+    <dumped>2026-12-04 14:28:21.443037+00:00</dumped>
   </meta>
   <track id="0" label="traffic_light" source="manual">
     <box frame="0" keyframe="1" outside="0" occluded="0" xtl="848.16" ytl="292.52" xbr="874.04" ybr="368.48" z_order="0">
