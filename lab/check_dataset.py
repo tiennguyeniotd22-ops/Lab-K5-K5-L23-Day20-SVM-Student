@@ -6,6 +6,7 @@ import argparse
 import csv
 import hashlib
 import re
+import sys
 import unicodedata
 from pathlib import Path
 
@@ -17,7 +18,7 @@ SOURCE_COLUMNS = {
     "clip_id", "video_file", "source_type", "url_or_owner", "licence_or_consent",
     "recorded_date", "location", "start_time", "scene", "conditions", "overlap", "note",
 }
-SOURCE_TYPES = {"tu_quay", "dashcam_nguoi_than", "creative_commons"}
+SOURCE_TYPES = {"tu_quay", "dashcam_nguoi_than", "creative_commons", "owner_permission"}
 SCENE_GROUPS = {
     "giao lộ có đèn": ("giao lo co den", "giao lo den", "den giao thong"),
     "đường có vạch rõ": ("vach ro", "duong co vach", "lanes clear"),
@@ -66,13 +67,13 @@ def _jpg_size(path: Path) -> tuple[int, int] | None:
 
 
 def check_dataset(root: str | Path = ".", *, team: str, expected_clips: int = 10,
-                  expected_frames: int = 20) -> dict:
+                  expected_frames: int = 20, expected_overlaps: int = 2) -> dict:
     root = Path(root)
     findings: list[tuple[str, str, str]] = []
     sources_path = root / "sources.csv"
     if not sources_path.is_file():
         return {"errors": [("QCD-25", "sources.csv", "Không tìm thấy sources.csv.")], "warnings": [],
-                "clip_count": 0, "frame_count": 0, "source_rows": []}
+                "clip_count": 0, "frame_count": 0, "overlap_count": 0, "source_rows": []}
     with sources_path.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
         columns = set(reader.fieldnames or [])
@@ -81,13 +82,16 @@ def check_dataset(root: str | Path = ".", *, team: str, expected_clips: int = 10
             findings.append(("QCD-25", "sources.csv", f"Thiếu cột bắt buộc `{column}`."))
         rows = list(reader)
     if len(rows) != expected_clips:
-        findings.append(("QCD-27", "sources.csv", f"Có {len(rows)} dòng video; yêu cầu {expected_clips}."))
+        findings.append(("QCD-27", "sources.csv", f"Có {len(rows)} dòng clip; yêu cầu {expected_clips}."))
     clip_ids = [row.get("clip_id", "").strip() for row in rows]
     if len(set(clip_ids)) != len(clip_ids):
         findings.append(("QCD-27", "sources.csv", "clip_id bị trùng."))
-    source_paths = [row.get("video_file", "").strip().lower() for row in rows]
-    if len(set(source_paths)) != len(source_paths):
-        findings.append(("QCD-27", "sources.csv", "Một video gốc được dùng cho nhiều clip; mỗi video chỉ lấy một đoạn."))
+    source_starts = [
+        (row.get("video_file", "").strip().casefold(), row.get("start_time", "").strip())
+        for row in rows
+    ]
+    if len(set(source_starts)) != len(rows):
+        findings.append(("QCD-27", "sources.csv", "Trùng video_file và start_time; các clip từ cùng video cần mốc bắt đầu khác nhau."))
 
     scene_counts = {group: 0 for group in SCENE_GROUPS}
     overlap_count = 0
@@ -107,8 +111,8 @@ def check_dataset(root: str | Path = ".", *, team: str, expected_clips: int = 10
             findings.append(("QCD-25", clip_id, f"source_type `{source_type or '(trống)'}` không hợp lệ."))
         if not owner:
             findings.append(("QCD-25", clip_id, "Thiếu URL video hoặc tên viết tắt người quay/chủ xe."))
-        if source_type == "creative_commons" and owner and not owner.lower().startswith(("http://", "https://")):
-            findings.append(("QCD-25", clip_id, "Nguồn Creative Commons cần URL trang video để kiểm tra giấy phép."))
+        if source_type in {"creative_commons", "owner_permission"} and owner and not owner.lower().startswith(("http://", "https://")):
+            findings.append(("QCD-25", clip_id, "Nguồn video online cần URL trang video để kiểm tra giấy phép/đồng ý."))
         if not row.get("start_time", "").strip():
             findings.append(("QCD-27", clip_id, "Thiếu start_time trong video gốc."))
         if not row.get("location", "").strip():
@@ -119,6 +123,18 @@ def check_dataset(root: str | Path = ".", *, team: str, expected_clips: int = 10
             findings.append(("QCD-25", clip_id, "Giấy phép online chưa ghi rõ Creative Commons CC BY hoặc giấy phép tương đương."))
         elif source_type == "dashcam_nguoi_than" and "dong y" not in _plain(licence):
             findings.append(("QCD-25", clip_id, "Nguồn camera hành trình người quen cần ghi rõ chủ xe đồng ý dùng nội bộ."))
+        elif source_type == "owner_permission":
+            normalized_licence = _plain(licence)
+            permission_pending = any(marker in normalized_licence for marker in (
+                "pending", "not confirmed", "not verified", "not recorded",
+                "chua xac nhan", "chua xac minh", "chua duoc xac nhan",
+            ))
+            permission_confirmed = any(marker in normalized_licence for marker in (
+                "permission confirmed", "permission granted", "permission received",
+            ))
+            if permission_pending or not permission_confirmed:
+                findings.append(("QCD-25", clip_id,
+                                 "Quyền chủ kênh chưa được xác nhận rõ trong `licence_or_consent`; cần xác minh trước khi chia sẻ/nộp."))
         elif source_type == "tu_quay" and "tu quay" not in _plain(licence):
             findings.append(("QCD-25", clip_id, "Nguồn tự quay cần ghi rõ nhóm tự quay."))
         video_value = row.get("video_file", "").strip()
@@ -166,33 +182,37 @@ def check_dataset(root: str | Path = ".", *, team: str, expected_clips: int = 10
     for group, count in scene_counts.items():
         if count < 2:
             findings.append(("QCD-27", "scene", f"Nhóm cảnh `{group}` có {count} clip; yêu cầu ít nhất 2."))
-    if overlap_count != 2:
-        findings.append(("QCD-27", "overlap", f"Có {overlap_count} overlap clip; yêu cầu đúng 2."))
+    if overlap_count != expected_overlaps:
+        findings.append(("QCD-27", "overlap", f"Có {overlap_count} overlap clip; cấu hình yêu cầu {expected_overlaps}."))
     if not (root / "contact_sheet.jpg").is_file():
         findings.append(("QCD-27", "contact_sheet.jpg", "Thiếu contact sheet tổng quan cần nộp."))
     errors = [(code, item, message) for code, item, message in findings]
     warnings = [("QCD-26", "review thủ công", "Kiểm tra ảnh dùng ngoài thư mục nhóm: làm mờ biển số/mặt người và che toạ độ GPS. Script không nhận diện được thông tin cá nhân trong ảnh.")]
     frame_total = sum(len(list((root / "frames" / clip_id).glob("*.jpg"))) for clip_id in clip_ids if clip_id)
     return {"errors": errors, "warnings": warnings, "clip_count": len(rows), "frame_count": frame_total,
-            "scene_counts": scene_counts, "source_rows": rows}
+            "overlap_count": overlap_count, "scene_counts": scene_counts, "source_rows": rows}
 
 
 def main() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default=".", help="Thư mục nhóm có sources.csv, raw/ và frames/")
     parser.add_argument("--team", required=True, help="Mã nhóm trong tên frame, ví dụ teamA")
     parser.add_argument("--expected-clips", type=int, default=10)
     parser.add_argument("--expected-frames", type=int, default=20)
+    parser.add_argument("--expected-overlaps", type=int, default=2,
+                        help="Số clip overlap theo cấu hình dự án; mặc định 2 theo quy trình lớp.")
     parser.add_argument("--output", default="dataset_check.md")
     args = parser.parse_args()
     result = check_dataset(args.root, team=args.team, expected_clips=args.expected_clips,
-                           expected_frames=args.expected_frames)
+                           expected_frames=args.expected_frames, expected_overlaps=args.expected_overlaps)
     rows = [(code, item, message) for code, item, message in result["errors"]]
     warning_rows = [(code, item, message) for code, item, message in result["warnings"]]
     scene_rows = [(group, count, "đạt" if count >= 2 else "thiếu") for group, count in result.get("scene_counts", {}).items()]
     report = f"""# Kiểm tra nguồn và gói frame
 
-**Clip:** {result['clip_count']} / {args.expected_clips} · **Ảnh JPG:** {result['frame_count']} · **Lỗi tự động:** {len(rows)}
+**Clip:** {result['clip_count']} / {args.expected_clips} · **Ảnh JPG:** {result['frame_count']} · **Overlap:** {result['overlap_count']} / {args.expected_overlaps} · **Lỗi tự động:** {len(rows)}
 
 ## Loại cảnh
 

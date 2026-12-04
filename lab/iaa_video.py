@@ -1,4 +1,4 @@
-"""Compare two CVAT video 1.1 exports and write an IAA Markdown report."""
+"""Compare two CVAT image or video exports and write an IAA Markdown report."""
 
 from __future__ import annotations
 
@@ -10,6 +10,8 @@ from .cvat_video import compare, markdown_table, read_cvat
 
 
 def render_report(reference_name: str, candidate_name: str, result: dict) -> str:
+    reference_mode, candidate_mode = result["annotation_modes"]
+    has_tracks = reference_mode == candidate_mode == "interpolation"
     overall = result["overall"]
     rows = []
     for label, values in sorted(result["per_label"].items()):
@@ -19,11 +21,18 @@ def render_report(reference_name: str, candidate_name: str, result: dict) -> str
              for name, value in sorted(result["attribute_kappa"].items())]
     deviation = result["mean_polyline_deviation_px"]
     flicker = result["reference_flicker"]
+    if has_tracks:
+        id_switch_summary = str(result["id_switches"])
+        flicker_text = (f"{flicker['reversal_events']} chuỗi nghi vấn, "
+                        f"{flicker['suspicious_transitions']} chuyển tiếp")
+    else:
+        id_switch_summary = "N/A (shape theo frame, không có track thời gian)"
+        flicker_text = "N/A (shape theo frame, không có track thời gian)"
     return f"""# Báo cáo đồng thuận IAA
 
 **File A (chuẩn so sánh):** `{reference_name}`  
 **File B:** `{candidate_name}`  
-**Khung đã so:** {result['frames_compared']} · **Ngưỡng IoU/độ khớp:** {result['iou_threshold']:.2f}
+**Khung đã so:** {result['frames_compared']} · **Ngưỡng IoU/độ khớp:** {result['iou_threshold']:.2f} · **Mode:** {reference_mode} / {candidate_mode}
 
 ## F1 theo lớp
 
@@ -36,8 +45,8 @@ def render_report(reference_name: str, candidate_name: str, result: dict) -> str
 {markdown_table(["Thuộc tính", "Cohen's κ"], attrs) if attrs else "Không có thuộc tính chung để tính kappa."}
 
 - Độ lệch polyline trung bình đối xứng: {f'{deviation:.2f} px' if deviation is not None else 'không có cặp polyline khớp'}.
-- ID switch giữa A và B theo track của A: **{result['id_switches']}**.
-- Flicker trên file A (heuristic đảo giá trị A → B → A): {flicker['reversal_events']} chuỗi nghi vấn, tương ứng {flicker['suspicious_transitions']} chuyển tiếp; có {flicker['attribute_transitions']} chuyển tiếp thuộc tính tổng cộng.
+- ID switch giữa A và B: **{id_switch_summary}**.
+- Flicker trên file A: {flicker_text}.
 
 > Flicker chỉ được gắn cờ khi thuộc tính đổi rồi quay lại giá trị cũ ở chuỗi kế tiếp. Công cụ không xem video nên không thể xác nhận thay đổi đó là thật; reviewer cần đối chiếu hình ảnh.
 

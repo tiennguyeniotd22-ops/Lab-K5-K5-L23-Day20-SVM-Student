@@ -1,97 +1,70 @@
-# Phân công nhiệm vụ — nhóm 4 người
+# Phân công thành viên và CVAT — teamA
 
-Phân công này dùng các vai trong ảnh nhóm gửi: **Nguyễn Anh Tiến (lead), Bảo Trân (review), bạn và Lê Trung Sang (annotator)**. Theo lab, nhóm 4 người cần hai annotator, một Reviewer, một Guideline owner; một annotator kiêm Data Lead. Vai Data Lead dưới đây giao cho bạn để đủ phần chuẩn bị dữ liệu.
+**Cập nhật:** 2026-12-04. Đối chiếu với CVAT live của teamA. Danh sách Task/Job, nhãn và trạng thái dưới đây là cấu hình hiện tại; nếu CVAT đổi, cập nhật bảng này cùng deliverables/guideline_v0.md. Thông tin kết nối server không lưu trong repository.
 
-## Vai trò chính
+## Thành viên và nhiệm vụ
 
-| Thành viên | Vai trò | Trách nhiệm chính |v
-|---|---|---|
-| **Nguyễn Anh Tiến** | Nhóm trưởng + Guideline owner | Chốt tiến độ; chủ trì guideline v0/v1; quản lý form đề xuất, coach decisions và changelog; tổng hợp kết luận, điều phối nộp bài. |
-| **Bảo Trân** | Reviewer / QA | Kiểm chéo clip được giao; ghi mã QC; hỗ trợ adjudicate overlap thành team-gold; điều phối mẫu QC2 ≥60 nhãn và rà QCD-25…27. |
-| **Bạn** | Annotator 1 + Data Lead | Cùng annotator với Sang; gom/chuẩn hóa `sources.csv`; chạy FFmpeg tạo frame/contact sheet; tạo task CVAT; lưu nguồn và export đúng tên. |
-| **Lê Trung Sang** | Annotator 2 | Mang nguồn video hợp lệ; gán độc lập trên overlap và clip riêng; ghi edge case, thay đổi pre-label và hỗ trợ tổng hợp chỉ số. |
+| Thành viên | Username CVAT | Vai trò | Nhiệm vụ |
+|---|---|---|---|
+| Nguyễn Anh Tiến | nguyenanhtien | Nhóm trưởng, Guideline Owner | Theo dõi tiến độ; giữ Guideline v0/v1, form thay đổi và changelog; xin coach duyệt thay đổi; điều phối nộp bài; gán nhãn c10. |
+| Lương Hoàng Bảo Trân | luonghoangbaotran | Reviewer / QA | Review ít nhất 10 shape pre-label trên các clip, ghi accept/edit/delete/missed sau khi đối chiếu bản đã sửa; rà QCD-25…27, quyền riêng tư, edge case và QC2; gán nhãn c09. |
+| Vũ Tuyết Trinh | vutuyettrinh | Annotator + Data Lead | Gán nhãn c01–c04; quản lý sources.csv, nguồn/bằng chứng, frame/contact sheet và registry Task; kiểm tên/thứ tự frame, theo dõi import pre-label và lưu log. |
+| Lê Trung Sang | letrungsang | Annotator | Gán nhãn c05–c08; ghi edge case; rà kỹ c05 để loại chữ/logo chèn và bảng hiệu cửa hàng khỏi traffic_sign. |
 
-Data Lead vẫn là một trong hai annotator. Nếu bạn không tiện chạy lệnh FFmpeg, Sang có thể thao tác cắt frame; bạn giữ đầu mối `sources.csv` và kiểm lại kết quả cùng Trân.
+Data Lead là Vũ Tuyết Trinh (tương ứng vai “bạn” trong phân công ban đầu). Bốn tài khoản CVAT đã được tạo; không đưa mật khẩu hoặc token vào Git.
 
-## Chia clip dự kiến
+## Danh sách 10 Task/Job hiện hành
 
-Mỗi người mang ít nhất 2 video hoặc link CC hợp lệ. Nhóm chọn 10 video khác nhau, đủ tối thiểu 2 clip cho mỗi loại cảnh. Chọn `c01` và `c02` làm hai overlap clip khó nhất (ít nhất một giao lộ có đèn và một đoạn hẻm/vạch mờ). Đổi mã clip nếu thứ tự chọn thực tế khác.
+Thứ tự 01–10 nằm trong tên Task để sắp xếp dễ nhìn. ID CVAT gốc được giữ nguyên sau khi xóa hai bản gán độc lập trùng clip; vì vậy có khoảng trống ở ID 3 và 9. Task ID và Job ID hiện trùng nhau trong cấu hình 1 Task = 1 Job.
 
-| Clip | Phụ trách chính | Ghi chú |
-|---|---|---|
-| `c01`, `c02` | Bạn + Sang | Cả hai cùng gán độc lập từng clip; không trao đổi trước Task 5. Reviewer không xem lựa chọn của hai annotator trước khi họ export. |
-| `c03`–`c05` | Bạn | Ba clip riêng; export CVAT từng clip. |
-| `c06`–`c08` | Sang | Ba clip riêng; export CVAT từng clip. |
-| `c09` | Bảo Trân | Một clip riêng; đồng thời giữ vai Reviewer cho các clip người khác. |
-| `c10` | Nguyễn Anh Tiến | Một clip riêng; đồng thời giữ vai Guideline owner. |
+| STT | Job ID | Task ID | Tên Task CVAT | Clip / loại cảnh | Người được giao |
+|---:|---:|---:|---|---|---|
+| 01 | 1 | 1 | 01_teamA_c01_vutuyettrinh | c01 — đường có vạch rõ, ban đêm | Vũ Tuyết Trinh |
+| 02 | 2 | 2 | 02_teamA_c02_vutuyettrinh | c02 — đường dưới cầu bộ hành, không có vạch rõ | Vũ Tuyết Trinh |
+| 03 | 4 | 4 | 03_teamA_c03_vutuyettrinh | c03 — giao lộ có đèn | Vũ Tuyết Trinh |
+| 04 | 5 | 5 | 04_teamA_c04_vutuyettrinh | c04 — đoạn nhiều biển | Vũ Tuyết Trinh |
+| 05 | 6 | 6 | 05_teamA_c05_letrungsang | c05 — hẻm nhỏ ở Hà Nội, clip thay thế | Lê Trung Sang |
+| 06 | 7 | 7 | 06_teamA_c06_letrungsang | c06 — đường có vạch rõ | Lê Trung Sang |
+| 07 | 8 | 8 | 07_teamA_c07_letrungsang | c07 — đoạn nhiều biển | Lê Trung Sang |
+| 08 | 10 | 10 | 08_teamA_c08_letrungsang | c08 — giao lộ có đèn | Lê Trung Sang |
+| 09 | 11 | 11 | 09_teamA_c09_luonghoangbaotran | c09 — giao lộ có đèn | Lương Hoàng Bảo Trân |
+| 10 | 12 | 12 | 10_teamA_c10_nguyenanhtien | c10 — đường có vạch rõ | Nguyễn Anh Tiến |
 
-Đây là phân bổ theo yêu cầu nhóm 4 người: hai annotator làm mỗi người 3 clip riêng; Reviewer và Guideline owner quản lý một clip riêng mỗi người. Trên hai overlap clip, mỗi annotator cần có task CVAT độc lập và một file export riêng.
+Job 3 (bản c02 của Sang) và Job 9 (bản c08 của Trinh) đã được xóa theo yêu cầu gộp. c02 và c08 từng được chọn làm clip overlap; hiện mỗi clip chỉ còn một Task/người gán nên **không còn overlap độc lập và không tính IAA**. Assignee được cấu hình ở cấp Task; trường assignee cấp Job hiện để trống.
 
-## Việc theo từng mốc
+## Tải công việc và dữ liệu
 
-### Trước buổi học
+- Tổng dữ liệu: 10 clip × 20 frame = 200 ảnh; mỗi ảnh 1280×720.
+- Phân công: Vũ Tuyết Trinh 4 clip / 80 frame; Lê Trung Sang 4 clip / 80 frame; Lương Hoàng Bảo Trân 1 clip / 20 frame; Nguyễn Anh Tiến 1 clip / 20 frame.
+- Phủ cảnh sau khi xem frame: giao lộ có đèn c03/c08/c09; đường có vạch rõ c01/c06/c10; nhóm hẻm/vạch mờ/không vạch gồm c02 (đường không vạch rõ) và c05 (hẻm nhỏ); đoạn nhiều biển c04/c07. c01 là cảnh ban đêm.
+- c05 thay clip cũ bằng đoạn 00:00:05–00:00:09 trong video Vietnam Road. Người yêu cầu xác nhận đã có phép của chủ kênh; tệp cục bộ là clip 4 giây và mốc nguồn ghi trong sources.csv.
+- sources.csv mới ghi nhận xác nhận quyền chủ kênh cho c05. Quyền/giấy phép của c01–c04 và c06–c10 còn chờ xác minh; xử lý QCD-25 trước khi chia sẻ hoặc nộp.
+- Bảng hiệu cửa hàng, chữ/logo chèn, xe và người không thuộc năm nhãn CVAT.
 
-- **Cả nhóm:** mang video/link; không quay khi đang lái xe; chỉ dùng nguồn có quyền sử dụng; không đưa video gốc hoặc ảnh lộ thông tin cá nhân lên repo công khai.
-- **Bạn (Data Lead):** tạo thư mục Drive, chuẩn bị `sources.csv`, thống nhất mã `team`, kiểm tra FFmpeg/ffprobe và nhận video gốc vào thư mục Drive được lớp cho phép.
-- **Bảo Trân:** rà nhanh cột nguồn, giấy phép/đồng ý, khu vực và tính riêng tư; báo clip nào chưa đủ điều kiện để không tạo task CVAT.
-- **Anh Tiến:** thống nhất 4 loại cảnh cần phủ và tiêu chí chọn hai overlap clip; mở sẵn guideline Road v2.0 và mẫu v0.
-- **Sang:** kiểm video mang theo (ngang, từ 720p, thấy mặt đường) và ghi chú đoạn có hẻm, vạch mờ, đèn hoặc nhiều biển.
+## Schema CVAT hiện tại
 
-### Task 0 · 09:40–10:05 — dữ liệu
+Cả 10 Task dùng 5 nhãn và hình học dưới đây:
 
-1. Mỗi người đưa video/link và thông tin nguồn cho bạn; ghi đủ 10 dòng trong `sources.csv`.
-2. **Bạn** chạy `python -m lab.make_clips prepare --sources sources.csv --team teamA`, tạo 20 JPG/clip, contact sheet tổng và contact sheet từng clip.
-3. **Sang** cùng bạn xem contact sheet, ghi `scene`, `conditions`, `start_time`, `overlap` và các vùng không dùng.
-4. **Bảo Trân** kiểm giấy phép/đồng ý, đủ loại cảnh và quyền riêng tư; **Anh Tiến** chốt hai overlap clip và báo coach.
-5. Chạy `python -m lab.check_dataset --root . --team teamA`; hoàn tất kiểm trước mốc 10:05. Chỉ tạo task CVAT cho clip có nguồn hợp lệ.
+| Nhãn | Hình học |
+|---|---|
+| lane | polyline |
+| road_curb | polyline |
+| crosswalk | polygon |
+| traffic_light | rectangle |
+| traffic_sign | rectangle |
 
-### Task 1–2 · guideline và pre-label
+Task mode là annotation với 20 ảnh rời; gán từng frame, không tạo track/keyframe nội suy. Các thuộc tính lane.style, lane.color và traffic_light.color chưa được cấu hình cùng enum chính thức. `traffic_sign` là một nhãn chung, không chia nhóm. Không tự tạo hoặc đoán giá trị thuộc tính. Chi tiết và điều kiện cần xác nhận nằm trong deliverables/guideline_v0.md.
 
-- **Anh Tiến:** chủ trì chọn 4–5 lớp chính; viết guideline v0 một trang, quy tắc ID/occluded/lifecycle/attribute/keyframe và vùng không gán; giữ danh sách câu hỏi chưa rõ.
-- **Bạn + Sang:** mỗi người gán thử một frame khác nhau theo v0; ghi ít nhất 3 ca chưa rõ.
-- **Bạn:** phối hợp chọn model chạy trên một clip riêng; import pre-label vào CVAT và chạy `prelabel_acceptance` sau khi có bản đã review.
-- **Sang:** cùng Reviewer kiểm 10 track đầu, ghi accept/edit/delete/missed, ID switch ban đầu và 3 chỗ model bỏ sót.
-- **Bảo Trân:** giữ bảng số liệu pre-label và kiểm tra kết quả có track/frame làm căn cứ.
+## Handoff cho nhóm
 
-### Task 3–4 · Round 1 và IAA v0
+1. Vũ Tuyết Trinh xác nhận nguồn/frame và theo dõi trạng thái 10 Task.
+2. Reviewer rà pre-label trên tối thiểu 10 shape, sửa/xóa dự đoán sai và ghi shape bị bỏ sót; chưa báo acceptance trước khi có export review.
+3. Mỗi annotator rà hết 20 frame của các Task được giao theo Guideline v0; không xem/chuyển nhãn từ Task của thành viên khác.
+4. Nguyễn Anh Tiến ghi vấn đề Guideline vào form/changelog; chỉ đổi quy tắc sau khi có coach decision.
+5. Không báo IAA cho cấu hình hiện tại. Khôi phục overlap độc lập chỉ khi nhóm được giao lại hai Task cho cùng clip và có hai export độc lập.
 
-- **Bạn + Sang:** làm cả `c01` và `c02` độc lập trước, sau đó lần lượt làm ba clip riêng được giao. Không xem export của nhau trước Task 5. Dùng keyframe/interpolation; export CVAT video 1.1 theo tên `teamA_cXX_annY.xml`.
-- **Bảo Trân:** kiểm chéo `c09` và hỗ trợ kiểm `c03`–`c08`; ghi lỗi theo mã QC mà không sửa nhãn thay người gán.
-- **Anh Tiến:** theo dõi tiến độ `c10`, giữ guideline v0 và tổng hợp ba điểm bất đồng thấp nhất.
-- **Bạn:** chạy `iaa_video` cho cặp export của bạn/Sang trên từng overlap clip, ở v0; lưu báo cáo và JSON nếu cần.
-- **Bảo Trân:** ghi F1, kappa, polyline px, ID switch, flicker vào Sheet; chọn 3 chỗ đồng thuận thấp nhất cùng Anh Tiến.
+Kiểm tra nguồn/frame cho cấu hình teamA:
 
-### Task 5 · edge case, form và duyệt
+    python -m lab.check_dataset --root . --team teamA --expected-overlaps 0
 
-- **Bạn + Sang:** hoàn thiện `edge_cases.csv` với ít nhất 5 ca, có clip/frame, lựa chọn của từng annotator và phân loại A/B/C/D.
-- **Bảo Trân:** kiểm bằng chứng đã che biển số/mặt/GPS; phân biệt lỗi cá nhân, quy tắc mơ hồ, hình khó và lỗi dữ liệu.
-- **Anh Tiến:** gửi ít nhất 3 form qua Google Form; theo dõi `Approve / Reject / Need info`; không tự sửa guideline trước quyết định của coach.
-- **Anh Tiến:** sau duyệt, cập nhật guideline v1 và mỗi dòng changelog phải ghi mã form.
-
-### Task 6 · Round 2, đổi vai và QA
-
-| Thành viên | Vai Round 2 | Việc làm |
-|---|---|---|
-| Nguyễn Anh Tiến | Annotator trên track bị ảnh hưởng | Sửa một phần track overlap theo guideline v1 đã duyệt. |
-| Bảo Trân | Annotator trên overlap còn lại | Sửa độc lập track bị ảnh hưởng; bàn giao export cho người adjudicate. |
-| Bạn | Reviewer / Data QA | Chốt team-gold cùng Bảo Trân; lấy/ghi mẫu QC2 ≥60 nhãn từ clip riêng; chạy so sánh gold và kiểm QCD-25…27. |
-| Lê Trung Sang | Guideline owner | Kiểm guideline v1/changelog khớp form được duyệt; ghi lại phiên bản và phạm vi track cần sửa. |
-
-Sau khi đổi vai, hai annotator cũ không tự chấm bản của mình. Reviewer mới xem các bản độc lập, chốt team-gold; chạy IAA v1 trên đúng hai overlap clip và so với v0. Bảo Trân hỗ trợ bạn rà lại quyết định QA và số liệu lỗi.
-
-### Task 7 · slide và nộp bài
-
-- **Anh Tiến:** kể câu chuyện 4 phút, chốt quyết định Release/Hold/Rework và đầu mối nộp.
-- **Bảo Trân:** xác nhận số liệu QC2, team-gold, tỷ lệ lỗi chính và lý do quyết định.
-- **Bạn:** cung cấp số liệu nguồn/pre-label, hoàn thiện `sources.csv`/contact sheet và xác nhận ảnh chia sẻ đã làm mờ.
-- **Sang:** ghép khuôn 5 slide, đưa vào hai edge case tiêu biểu và mã form/coach decision.
-- **Cả nhóm:** kiểm đủ file trong thư mục Drive; không commit raw video, frame riêng tư hay export có thông tin cá nhân vào GitHub.
-
-## Quy tắc phối hợp
-
-- Mỗi video chỉ dùng khi `sources.csv` có nguồn/giấy phép hoặc đồng ý; clip không hợp lệ không đưa vào CVAT.
-- Hai annotator không trao đổi cách gán overlap trước Task 5.
-- Mọi đề xuất sửa quy tắc đi qua form; chỉ áp dụng thay đổi đã được coach duyệt.
-- Ghi số liệu cụ thể; giữ chung tên clip, ID export, phiên bản guideline và mã form.
-- Nếu nhóm trễ Round 1, giảm clip riêng; không bỏ hai overlap clip hoặc Task 4/5.
-
+Với quy trình chung có hai clip overlap độc lập, dùng cấu hình validator tương ứng; teamA hiện không ở cấu hình đó.

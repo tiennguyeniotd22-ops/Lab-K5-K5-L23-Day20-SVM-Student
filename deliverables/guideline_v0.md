@@ -1,33 +1,69 @@
-# Guideline v0 — Road/SVM, Day 20 (DỰ THẢO)
+# Guideline v0 — Road/SVM, teamA
 
-**Nhóm:** chưa xác nhận mã · **Phiên bản:** v0 dự thảo trước dữ liệu · **Nguồn:** Road v2.0/QCVN 41 theo README lab. Bản Road v2.0 đầy đủ và schema CVAT lớp cần được đối chiếu trước khi chốt. Không coi nội dung đề xuất dưới đây là quy tắc đã được coach duyệt.
+**Phiên bản:** v0 · **Cập nhật:** 2026-12-04 · **Phạm vi:** pilot/pre-label trên các Task CVAT hiện tại
+**Trạng thái:** quy tắc vận hành cho 5 nhãn đang có; chưa có bằng chứng coach duyệt bản khóa Round 1.
 
-## 1. Phạm vi
-10 clip khác nhau, 4 giây/clip, 5 fps, 20 frame rộng 1280 px/clip. Overlap dự kiến c01 (giao lộ có đèn), c02 (hẻm/vạch mờ hoặc bị che); xác nhận sau khi xem contact sheet. Chỉ gán phần tử đường; không gán xe/người, HUD, GPS, chữ/logo chèn, nắp capo, kính bẩn, vùng không đủ rõ hoặc thông tin cá nhân. Chữ/vạch thật trên mặt đường không phải HUD nhưng ngoài phạm vi 5 lớp dự kiến nếu thuộc lớp khác. Không suy diễn phần không quan sát được.
+Tài liệu này thay bản dự thảo cũ theo dữ liệu và cấu hình CVAT thực tế của teamA. Chỉ hướng dẫn 5 nhãn dưới đây. Không tự suy rộng thành toàn bộ Road v2.0: bản schema đầy đủ và enum thuộc tính chính thức chưa có trong repository.
 
-## 2. Năm lớp đề xuất (chốt theo contact sheet)
-| Label chính xác | Geometry / thuộc tính | Quy tắc gán và lý do |
+## 1. Dữ liệu và cấu hình hiện tại
+
+- 10 clip c01–c10; mỗi clip 4 giây, 5 fps, 20 ảnh JPG 1280×720; tổng 200 frame.
+- Phủ cảnh sau khi xem frame: giao lộ có đèn c03/c08/c09; đường có vạch rõ c01/c06/c10; nhóm hẻm/vạch mờ/không vạch gồm c02 (đường dưới cầu bộ hành, không có vạch rõ) và c05 (hẻm nhỏ); đoạn nhiều biển c04/c07. c01 có cảnh ban đêm.
+- c05 thay clip cũ bằng đoạn 00:00:05–00:00:09 của video Vietnam Road; đây là hẻm nhỏ ở Hà Nội. Nguồn và mốc gốc ở sources.csv. Người yêu cầu xác nhận đã có phép của chủ kênh.
+- Quyền/giấy phép của c01–c04 và c06–c10 chưa được xác nhận trong sources.csv. Hoàn tất QCD-25 trước khi chia sẻ hoặc nộp dữ liệu.
+- CVAT còn 10 Task/Job với ID gốc 1, 2, 4, 5, 6, 7, 8, 10, 11, 12. Task 3 và 9 (bản gán thứ hai cho c02/c08) đã được xóa; mỗi clip hiện chỉ có một người gán. Danh sách tên/assignee ở TEAM_ASSIGNMENT.md.
+- c02 và c08 từng được chọn làm overlap clip, nhưng hiện không có hai lượt gán độc lập. IAA là N/A; không ghi số liệu đồng thuận cho cấu hình này.
+- Mỗi Task ở CVAT mode annotation, gồm 20 ảnh rời. Export tương ứng là CVAT for images 1.1; ID switch/flicker/track interpolation không áp dụng.
+
+## 2. Phạm vi và nhãn
+
+Chỉ gán phần tử đường thuộc đúng 5 nhãn trong bảng. Một nhãn chỉ xuất hiện khi có bằng chứng trực quan đủ rõ trong chính frame đó. Không gán xe, người đi bộ/đi xe đạp, biển số, khuôn mặt, tọa độ GPS, nắp capo, vết bẩn kính, HUD, logo, chữ chèn, bảng hiệu cửa hàng hoặc lớp Road/SVM khác ngoài phạm vi 5 nhãn.
+
+| Nhãn CVAT | Hình học hiện có | Quy tắc gán |
 |---|---|---|
-| lane | polyline; style, color theo schema lớp | Đi theo tim nét vạch nhìn thấy, giữ thứ tự điểm nhất quán; không tự kéo dài qua vùng không rõ. Phục vụ đường có vạch rõ/vạch mờ. |
-| road_curb | polyline (xác nhận schema lớp) | Theo đường biên bó vỉa nhìn thấy, không gán bóng đổ hoặc mép xe; hữu ích trong hẻm. |
-| crosswalk | polygon (xác nhận schema lớp) | Khoanh vùng vạch qua đường nhìn thấy theo quy tắc Road v2.0; không nhầm stop_line hay vùng drivable; hữu ích tại giao lộ. |
-| traffic_light | box; color bắt buộc | Box sát cụm đèn theo đơn vị đối tượng trong Road v2.0; không lấy cả cột, không suy đoán màu khi không rõ. |
-| traffic_sign | box; group bắt buộc | Box sát mặt biển, không lấy cột; nhóm biển theo Road v2.0/QCVN 41, không đoán nhóm khi không đọc được. |
+| lane | polyline | Vẽ dọc tim nét vạch phân làn nhìn thấy. Giữ từng đoạn quan sát được; dừng ở chỗ bị che hoặc mất dấu, không nối theo suy đoán. Không coi mép đường, bóng, vết vá hay chữ sơn là lane. |
+| road_curb | polyline | Theo ranh giới bó vỉa giữa mặt đường và bó vỉa nhìn thấy. Không theo bóng đổ, mép xe, vũng nước hoặc mép tối không chắc là bó vỉa. |
+| crosswalk | polygon | Khoanh phần vạch qua đường nhìn thấy. Không lấy toàn bộ mặt đường và không gộp stop line. Nếu không xác định được phạm vi vạch qua đường, ghi clip/frame để Reviewer adjudicate. |
+| traffic_light | rectangle | Box sát cụm đầu đèn giao thông; không lấy cột đèn hoặc nền xung quanh. Không gán màu khi không đọc được tín hiệu trong frame. |
+| traffic_sign | rectangle | Box sát mặt biển báo giao thông thật; không lấy cột, biển phụ không nhận diện được, bảng chỉ dẫn thương mại hoặc bảng hiệu cửa hàng. Gộp biển hợp lệ vào một nhãn chung, không chia nhóm. |
 
-Mọi lớp dùng track; thuộc tính che khuất theo CVAT/schema lớp. Danh sách giá trị color/style/group và cách ghi unknown phải lấy từ schema chính thức; nếu không hỗ trợ unknown, đưa QA thay vì tự tạo giá trị. Không đổi label hoặc geometry chính thức. Nếu contact sheet không hỗ trợ đủ lớp, điều chỉnh trước khi khóa v0.
+Hình học trong bảng phản ánh cấu hình CVAT hiện tại, không thay thế schema chính thức. Bản Road v2.0 đầy đủ chưa có trong repo để xác nhận geometry, đơn vị instance của crosswalk và các enum thuộc tính. Ghi ca không rõ vào edge_cases.csv; không tự sửa schema để làm vừa model.
 
-## 3. Năm quy tắc video
-1. **ID:** một phần tử vật lý giữ một track ID trong clip; không dùng lại ID cho vật khác, không tách ID khi chỉ đổi góc nhìn/màu đèn. ID giữa clip hoặc annotator không cần giống nhau.
-2. **Che khuất:** phần tử bị che một phần vẫn giữ ID, bật occluded và gán phần đủ căn cứ theo Road v2.0; không bật outside chỉ vì che một phần. Nếu hoàn toàn không nhìn thấy và không thể gán hình, không vẽ hình giả; dùng outside để dừng shape hiển thị nếu phù hợp schema/quy tắc lớp. Đề xuất rà thủ công mọi khoảng che >3 frame (0,6 s ở 5 fps), không tự coi 3 frame là giới hạn chính thức hoặc tự đổi ID. Chỉ nối lại khi xác định chắc cùng vật; chờ coach chốt giới hạn.
-3. **Vòng đời/mở track mới:** bắt đầu ở frame đầu đủ nhận diện, kết thúc tại frame đầu không còn hiện diện/không thể gán; tạo track mới cho vật khác hoặc không thể xác nhận cùng vật sau gián đoạn (đưa QA khi nghi ngờ). Không kéo track ra ngoài thời gian nhìn thấy.
-4. **Thuộc tính:** giữ nhóm biển/kiểu vạch ổn định trừ khi có căn cứ; color đèn đổi tại frame thực tế đổi, không đổi chỉ vì chói/mờ. Thêm keyframe tại thời điểm đổi; A→B→A chỉ là cờ nghi flicker, cần xem clip.
-5. **Hình học/keyframe:** đặt keyframe đầu/cuối và tại biến đổi rõ về hình, che khuất, thuộc tính; kiểm toàn bộ frame nội suy, sửa lệch hình; giữ số/thứ tự điểm tương thích khi nội suy polygon/polyline. Bước nhảy >10 px cần xem lại chuyển động camera trước khi kết luận lỗi.
+## 3. Quy tắc gán frame
 
-## 4. Pilot và câu hỏi cần xác nhận
-Chọn 3 frame khác nhau từ dữ liệu thực, gán thử độc lập, ghi clip/frame và tối thiểu 3 ca chưa rõ. Các tình huống dưới đây chỉ là giả thuyết để tìm khi xem ảnh, chưa phải edge case đã quan sát:
-- Vạch mờ/đứt hoặc bị xe che: khi nào dừng polyline, nối lại và giữ ID?
-- Đèn chói hoặc đổi màu giữa hai frame: thuộc tính không xác định được ghi thế nào?
-- Biển bị che một phần/biển phụ: giới hạn box và nhóm biển?
-- Vạch qua đường bị che: phạm vi polygon phần nhìn thấy theo Road v2.0?
+1. Mỗi shape thuộc một frame cụ thể; gán đúng phần nhìn thấy trong frame đó. Không kéo shape qua vùng bị khuất, ngoài ảnh hoặc frame khác.
+2. Nếu chỉ thấy một phần đối tượng nhưng phần nhìn thấy đủ nhận diện, gán phần quan sát được. Nếu lớp hoặc ranh giới không đủ rõ, không đoán; ghi clip/frame và lý do để QA.
+3. Không dùng track ID, keyframe, outside hay flicker trong các Task annotation ảnh rời. Chỉ dùng thuộc tính occluded nếu CVAT task đã được cấu hình rõ; cấu hình hiện tại chưa có thuộc tính này.
+4. Dùng box sát đối tượng cho traffic_light/traffic_sign; đặt điểm polyline theo nét/ranh giới nhìn thấy; polygon không bao gồm mặt đường không có vạch crosswalk.
+5. Không thêm nhãn cho drivable, stop_line, road_arrow, road_text hoặc class khác chưa được chọn.
 
-**Trạng thái:** chưa có contact sheet, chưa xác nhận 5 lớp, chưa pilot 3 frame. Sau pilot khóa v0 trước Round 1; thay đổi v0→v1 chỉ áp dụng sau form được coach duyệt và ghi changelog. Xuất guideline_v0.pdf một trang từ bản đã chốt để nộp Drive.
+## 4. Thuộc tính
+
+Deliverable nguồn liệt kê lane.style, lane.color và traffic_light.color. Các thuộc tính và danh sách enum chính thức hiện chưa được cấu hình trên 10 Task CVAT và không có schema đầy đủ trong repository. `traffic_sign` là một lớp chung, không có thuộc tính chia nhóm.
+
+- Pre-label và pilot hiện chỉ tạo/review class cùng hình học; để trống thuộc tính.
+- Không tự tạo unknown/other hoặc suy ra enum từ màu pixel hay dự đoán model.
+- Trước Round 1, Guideline Owner cần đưa schema Road v2.0 chính thức vào repo/CVAT và ghi chính xác enum/điều kiện dùng. Nếu thuộc tính là bắt buộc mà chưa có enum, dừng khóa Round 1 và chuyển câu hỏi cho coach.
+
+## 5. Cảnh đặc biệt và loại trừ
+
+- c05: chữ/logo chèn như “Hanoi, Vietnam / Afternoon commute” và watermark không phải traffic_sign; bảng hiệu cửa hàng không phải biển giao thông. Không gán người, xe hoặc các nội dung đó.
+- Biển hoặc đèn bị che/chói: gán geometry khi vẫn nhận diện chắc; không đoán màu đèn. `traffic_sign` giữ chung một lớp, không gán nhóm biển. Ghi frame cần adjudicate.
+- Cảnh tối/mưa, phản chiếu, bóng, vết bẩn kính hoặc vùng mờ: chỉ gán nét/biên thật sự nhìn thấy; không nội suy sang phần khuất.
+- Trước khi chia sẻ ảnh ngoài vùng dữ liệu riêng của nhóm, làm mờ biển số/khuôn mặt và che GPS theo QCD-26. Đây là yêu cầu riêng tư, không phải nhãn.
+
+## 6. Pre-label và review
+
+Pre-label là gợi ý hình học, không phải ground truth. Chỉ nhập XML phù hợp đúng nhãn/geometry của task. Reviewer phải đối chiếu frame gốc và ghi cho ít nhất 10 shape: accept, edit, delete; ghi missed riêng cho đối tượng model bỏ sót. Nêu rõ task/clip/frame, nhãn, lý do chỉnh và model/version. Không công bố acceptance metrics trước khi có bản export sau review.
+
+Sau khi review, lưu export CVAT đã sửa và so với XML gốc bằng lab.prelabel_acceptance. Chạy lại model/ngưỡng chỉ khi review tìm được lỗi mà pipeline có thể cải thiện; sau mỗi lần chạy phải lưu phiên bản/report riêng và kiểm lại bằng người.
+
+## 7. Điều kiện cần xác nhận trước Round 1
+
+1. Bổ sung schema Road v2.0 chính thức: geometry/đơn vị instance, thuộc tính bắt buộc và enum cho 5 nhãn; đồng bộ với CVAT.
+2. Coach xác nhận mode annotation ảnh rời là chấp nhận được. Nếu cần video/track interpolation, tạo lại task và viết lại quy tắc theo thời gian trước khi bắt đầu.
+3. Xác minh nguồn/giấy phép cho c01–c04 và c06–c10; nguồn thiếu/không phép phải Hold hoặc thay.
+4. Nếu cần IAA theo rubric, khôi phục hai lượt gán độc lập trên mỗi overlap clip; cấu hình hiện tại không có overlap.
+5. Coach/nhóm duyệt pilot, edge case và bản Guideline v0 trước khi đánh dấu Round 1 sẵn sàng.
+
+Guideline v1 chỉ thay đổi sau khi có mã form và coach decision; ghi ngày, phạm vi nhãn/task và căn cứ trong templates/changelog.md.

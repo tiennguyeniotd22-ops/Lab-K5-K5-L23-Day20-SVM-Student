@@ -46,7 +46,10 @@ def main() -> None:
     parser.add_argument("--iou", type=float, default=0.5)
     parser.add_argument("--output", default="gold_compare.md")
     args = parser.parse_args()
-    result = compare(read_cvat(args.gold), read_cvat(args.annotator), threshold=args.iou)
+    gold = read_cvat(args.gold)
+    annotator = read_cvat(args.annotator)
+    result = compare(gold, annotator, threshold=args.iou)
+    temporal = gold.annotation_mode == annotator.annotation_mode == "interpolation"
     decision, reason = decide(args.sample_size, args.critical_errors, args.major_errors, args.ambiguous_cases,
                               source_missing=args.source_missing, source_invalid=args.source_invalid,
                               privacy_errors=args.privacy_errors, format_errors=args.format_errors)
@@ -56,12 +59,12 @@ def main() -> None:
 **Team-gold:** `{args.gold}`  
 **Annotator:** `{args.annotator}`
 
-## So sánh overlap clip
+## So sánh nhãn với team-gold
 
 {markdown_table(["Chỉ số", "Kết quả"], [
     ("F1 micro (IoU ≥ %.2f)" % args.iou, f'{result["overall"]["f1"]:.3f}'),
     ("Cohen's κ theo thuộc tính", ", ".join(f"{key}: {value:.3f}" for key, value in result["attribute_kappa"].items() if value is not None) or "chưa có thuộc tính khớp"),
-    ("ID switch", result["id_switches"]),
+    ("ID switch", result["id_switches"] if temporal else "N/A — shape theo frame, không có track thời gian"),
     ("Độ lệch polyline trung bình", "—" if result["mean_polyline_deviation_px"] is None else f'{result["mean_polyline_deviation_px"]:.2f} px'),
 ])}
 

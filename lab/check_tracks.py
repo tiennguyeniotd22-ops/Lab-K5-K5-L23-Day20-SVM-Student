@@ -12,6 +12,9 @@ from .cvat_video import Shape, VideoAnnotations, bbox, flicker_summary, markdown
 
 def check(data: VideoAnnotations, xml_path: str | Path) -> dict[str, list[str]]:
     findings: dict[str, list[str]] = {"QCV-21": [], "QCV-22": [], "QCV-23": [], "QCV-24": []}
+    if data.annotation_mode != "interpolation":
+        note = "Không áp dụng: export ở Annotation mode chứa shape theo ảnh, không có track/keyframe thời gian."
+        return {code: [note] for code in findings}
     root = ET.parse(xml_path).getroot()
     duplicate = defaultdict(list)
     for track in root.findall("track"):

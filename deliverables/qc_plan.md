@@ -1,6 +1,8 @@
-# Kế hoạch QC — Day 20 (chuẩn bị trước dữ liệu)
+# Kế hoạch QC chung — Day 20
 
-Trạng thái: DỰ THẢO QUY TRÌNH; chưa có video/annotation, chưa có kết quả QC hay quyết định Release. Giữ nguyên mã và ngưỡng từ README, templates/qc_codes.csv, templates/decision.md và lab/gold_compare.py.
+Tài liệu này mô tả quy trình chung của lớp; không phải báo cáo trạng thái teamA. TeamA hiện có 10 task CVAT ở Annotation mode, 200 frame, không có overlap độc lập; trạng thái thật, phân công và các ngoại lệ nằm trong [TEAM_ASSIGNMENT.md](../TEAM_ASSIGNMENT.md), [Guideline v0 teamA](guideline_v0.md), [báo cáo pre-label](prelabel_report.md) và [README deliverables](README.md). Không dùng checklist track/IAA dưới đây để suy ra trạng thái teamA.
+
+Ngưỡng và mã lỗi chung theo README, `templates/qc_codes.csv`, `templates/decision.md` và `lab/gold_compare.py`. Chỉ ghi số liệu/coach approval sau khi có bằng chứng thực tế.
 
 ## 1. Checklist và mã lỗi
 | Mã | Mức | Kiểm tra | Cách kiểm/xử lý |
@@ -17,7 +19,7 @@ Kiểm thêm theo guideline: đúng lớp, hình học, đủ nhãn, không trù
 
 ## 2. Trình tự QC
 1. Task 0: kiểm toàn bộ nguồn và frame; 10 video khác nhau, 20 frame/clip, 4 loại cảnh mỗi loại ≥2, đúng 2 overlap. Video ngang ≥720p, không tua nhanh/rung mạnh/tai nạn/logo che >10%; không quay khi lái xe. Không tạo task nếu nguồn chưa hợp lệ. Mốc 10:05: 8–9 clip ghi ngoại lệ, dưới 8 dùng dự phòng coach theo README; không giảm overlap.
-2. Task 1: thử 3 frame, ghi ≥3 điểm chưa rõ, khóa v0. Task 2: chạy pre-label 1 clip riêng, review ≥10 track, ghi accept/edit/delete/missed, ID switch trước sửa, 3 chỗ bỏ sót nếu có bằng chứng (nếu không đủ ghi rõ).
+2. Task 1: thử 3 frame, ghi ≥3 điểm chưa rõ, khóa v0. Task 2: quy trình chung chạy pre-label 1 clip riêng; review ≥10 đơn vị nhãn (shape/frame trong image mode hoặc track trong video mode), ghi accept/edit/delete/missed. Chỉ tính ID switch khi export có track thời gian; ghi chỗ bỏ sót khi có bằng chứng.
 3. Task 3–4: 2 annotator gán độc lập cả 2 overlap clip trước clip riêng; lưu export v0 bất biến, chạy IAA từng clip, không xem nhãn của nhau trước Task 5.
 4. Task 5: ghi ≥5 edge case thật; A = người gán sai, B = quy tắc mơ hồ, C = ảnh khó, D = lỗi dữ liệu. Gửi ≥3 form có bằng chứng, cần ≥1 form được coach duyệt theo rubric. Chỉ cập nhật v1/changelog bằng form được duyệt. Không tự tạo phê duyệt.
 5. Task 6: đổi vai, sửa theo v1; đo lại IAA trên đúng hai overlap và cùng cặp annotator để so sánh (phối hợp coach nếu đổi người); tạo team-gold riêng sau adjudication, không dùng gold thay thế nhãn độc lập. QC2 lấy ≥60 nhãn từ clip riêng; rà QCD-25..27 toàn bộ nguồn/frame và ảnh chia sẻ.

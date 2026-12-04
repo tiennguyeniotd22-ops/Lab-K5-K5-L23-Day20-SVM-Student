@@ -1,5 +1,7 @@
 # Guideline v0 — nhóm [mã nhóm]
 
+Đây là mẫu trống cho nhóm khác. Guideline teamA đã điền nằm tại [deliverables/guideline_v0.md](../deliverables/guideline_v0.md); không dùng các ô trống bên dưới làm quy tắc đang áp dụng.
+
 ## Phạm vi và dữ liệu
 
 - Nhóm / ngày: …

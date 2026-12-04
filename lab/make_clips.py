@@ -8,6 +8,7 @@ import json
 from math import ceil
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import unicodedata
@@ -23,17 +24,46 @@ def _run(command: list[str]) -> str:
     return result.stdout
 
 
+def _ffmpeg_binary() -> str:
+    executable = shutil.which("ffmpeg")
+    if executable:
+        return executable
+    try:
+        import imageio_ffmpeg
+    except ImportError as exc:
+        raise RuntimeError("Không tìm thấy ffmpeg; cài FFmpeg và thêm vào PATH.") from exc
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
 def probe(input_path: str | Path) -> dict:
     source = Path(input_path)
-    payload = json.loads(_run(["ffprobe", "-v", "error", "-show_format", "-show_streams",
-                               "-of", "json", str(source)]))
-    video = next((stream for stream in payload.get("streams", []) if stream.get("codec_type") == "video"), None)
-    if video is None:
-        raise ValueError(f"Không tìm thấy video stream trong {source}")
-    return {"file": str(source), "duration_seconds": float(payload.get("format", {}).get("duration", 0)),
-            "width": video.get("width"), "height": video.get("height"),
-            "frame_rate": video.get("avg_frame_rate"), "codec": video.get("codec_name"),
-            "audio_present": any(stream.get("codec_type") == "audio" for stream in payload.get("streams", []))}
+    ffprobe = shutil.which("ffprobe")
+    if ffprobe:
+        payload = json.loads(_run([ffprobe, "-v", "error", "-show_format", "-show_streams",
+                                   "-of", "json", str(source)]))
+        video = next((stream for stream in payload.get("streams", []) if stream.get("codec_type") == "video"), None)
+        if video is None:
+            raise ValueError(f"Không tìm thấy video stream trong {source}")
+        return {"file": str(source), "duration_seconds": float(payload.get("format", {}).get("duration", 0)),
+                "width": video.get("width"), "height": video.get("height"),
+                "frame_rate": video.get("avg_frame_rate"), "codec": video.get("codec_name"),
+                "audio_present": any(stream.get("codec_type") == "audio" for stream in payload.get("streams", []))}
+
+    try:
+        import imageio_ffmpeg
+    except ImportError as exc:
+        raise RuntimeError("Không tìm thấy ffprobe; cài FFmpeg (ffprobe) và thêm vào PATH.") from exc
+    frames = imageio_ffmpeg.read_frames(str(source), pix_fmt="rgb24")
+    try:
+        metadata = next(frames)
+    except StopIteration as exc:
+        raise ValueError(f"Không tìm thấy video stream trong {source}") from exc
+    finally:
+        frames.close()
+    width, height = metadata.get("source_size", metadata.get("size", (None, None)))
+    return {"file": str(source), "duration_seconds": float(metadata.get("duration") or 0),
+            "width": width, "height": height, "frame_rate": metadata.get("fps"),
+            "codec": metadata.get("codec"), "audio_present": bool(metadata.get("audio_codec"))}
 
 
 def cut_frames(source: str | Path, destination: str | Path, start: str,
@@ -41,14 +71,14 @@ def cut_frames(source: str | Path, destination: str | Path, start: str,
     target = Path(destination)
     target.mkdir(parents=True, exist_ok=True)
     pattern = target / "%03d.jpg"
-    _run(["ffmpeg", "-hide_banner", "-y", "-ss", start, "-i", str(source), "-vf",
+    _run([_ffmpeg_binary(), "-hide_banner", "-y", "-ss", start, "-i", str(source), "-vf",
           f"fps={fps},scale={width}:-2", "-frames:v", str(frame_count), "-q:v", "2", str(pattern)])
     return sorted(target.glob("*.jpg"))
 
 
 def _clip_sheet(sequence: str, output: Path, width: int = 320) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
-    _run(["ffmpeg", "-hide_banner", "-y", "-framerate", "5", "-start_number", "1",
+    _run([_ffmpeg_binary(), "-hide_banner", "-y", "-framerate", "5", "-start_number", "1",
           "-i", sequence, "-vf", f"scale={width}:-2,tile=5x4", "-frames:v", "1", str(output)])
 
 
@@ -65,7 +95,7 @@ def _overview(first_frames: list[Path], output: Path, width: int = 320, columns:
                       for index in range(len(first_frames)))
     streams = "".join(f"[v{index}]" for index in range(len(first_frames)))
     filters.append(f"{streams}xstack=inputs={len(first_frames)}:layout={layout}:fill=black[out]")
-    _run(["ffmpeg", "-hide_banner", "-y", *inputs, "-filter_complex", ";".join(filters),
+    _run([_ffmpeg_binary(), "-hide_banner", "-y", *inputs, "-filter_complex", ";".join(filters),
           "-map", "[out]", "-frames:v", "1", str(output)])
 
 
@@ -82,8 +112,12 @@ def prepare(sources_csv: str | Path, *, team: str, output_root: str | Path = "."
         rows = list(reader)
     if not rows:
         raise ValueError("sources.csv chưa có dòng video.")
-    if len({row.get("video_file", "").strip().lower() for row in rows}) != len(rows):
-        raise ValueError("Mỗi clip phải dùng một video gốc khác nhau; video_file đang bị lặp.")
+    source_starts = [
+        (row.get("video_file", "").strip().casefold(), row.get("start_time", "").strip())
+        for row in rows
+    ]
+    if len(set(source_starts)) != len(rows):
+        raise ValueError("Trùng video_file và start_time; các clip từ cùng video phải có mốc bắt đầu khác nhau.")
     clip_ids = [row.get("clip_id", "").strip() for row in rows]
     if len(set(clip_ids)) != len(clip_ids) or any(not re.fullmatch(r"c\d{2}", clip_id) for clip_id in clip_ids):
         raise ValueError("clip_id phải là duy nhất và theo mẫu c01, c02, …")
@@ -100,14 +134,28 @@ def prepare(sources_csv: str | Path, *, team: str, output_root: str | Path = "."
                            if not unicodedata.combining(character)).replace("đ", "d")
         if not owner or not licence:
             raise ValueError(f"{clip_id}: điền URL/chủ xe và giấy phép/đồng ý trước khi cắt hoặc đưa vào CVAT.")
-        if source_type not in {"tu_quay", "dashcam_nguoi_than", "creative_commons"}:
-            raise ValueError(f"{clip_id}: source_type phải là tu_quay, dashcam_nguoi_than hoặc creative_commons.")
+        if source_type not in {"tu_quay", "dashcam_nguoi_than", "creative_commons", "owner_permission"}:
+            raise ValueError(f"{clip_id}: source_type phải là tu_quay, dashcam_nguoi_than, creative_commons hoặc owner_permission.")
         if source_type == "tu_quay" and "tu quay" not in licence:
             raise ValueError(f"{clip_id}: ghi rõ `nhóm tự quay` trong licence_or_consent.")
         if source_type == "dashcam_nguoi_than" and "dong y" not in licence:
             raise ValueError(f"{clip_id}: ghi rõ chủ xe `đồng ý dùng nội bộ` trong licence_or_consent.")
         if source_type == "creative_commons" and not any(mark in licence for mark in ("cc by", "cc0", "creative commons attribution")):
             raise ValueError(f"{clip_id}: chỉ dùng Creative Commons CC BY hoặc giấy phép tương đương; ghi license cụ thể.")
+        if source_type == "owner_permission":
+            pending_markers = (
+                "pending", "not confirmed", "not verified", "not recorded",
+                "chua xac nhan", "chua xac minh", "chua duoc xac nhan",
+            )
+            confirmed_markers = (
+                "permission confirmed", "permission granted", "permission received",
+            )
+            if any(marker in licence for marker in pending_markers) or not any(
+                marker in licence for marker in confirmed_markers
+            ):
+                raise ValueError(
+                    f"{clip_id}: xác nhận đã có phép của chủ kênh trong licence_or_consent trước khi cắt."
+                )
         source = Path(row["video_file"].strip())
         if not source.is_file():
             raise ValueError(f"Không tìm thấy video {source} (clip {clip_id}). Tải video trước rồi chạy lại.")

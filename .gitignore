@@ -12,3 +12,5 @@ track_qc_report.md
 gold_compare.md
 __pycache__/
 *.py[cod]
+
+!deliverables/prelabel_report.md

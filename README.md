@@ -2,24 +2,43 @@
 
 Bộ công cụ này hỗ trợ nhóm đi qua quy trình gán nhãn video: thu thập dữ liệu hợp lệ, tạo frame, viết guideline, thử pre-label, gán độc lập, đo đồng thuận, xử lý edge case, kiểm tra mẫu và quyết định Release / Hold / Rework.
 
-**Dữ liệu video không có sẵn trong repository.** Mỗi nhóm tự thu thập 10 video; chỉ đưa `sources.csv`, ảnh được phép lưu trong Drive lớp và các file nộp vào thư mục Drive của nhóm. Không commit video gốc, biển số, mặt người, vị trí GPS hoặc dữ liệu cá nhân vào repository công khai.
+**Dữ liệu video không có sẵn trong repository.** Mỗi nhóm tự thu thập nguồn hợp lệ cho 10 clip; chỉ đưa `sources.csv`, ảnh được phép lưu trong Drive lớp và các file nộp vào thư mục Drive của nhóm. Không commit video gốc, biển số, mặt người, vị trí GPS hoặc dữ liệu cá nhân vào repository công khai.
 
 ## 1. Yêu cầu môi trường
 
-- Python 3.10 trở lên; các script dùng thư viện chuẩn Python, không cần `pip install`.
+- Python 3.10 trở lên. Các tiện ích kiểm dữ liệu/XML chỉ dùng thư viện chuẩn; riêng pipeline pre-label cần môi trường AI/GPU tách biệt theo `lab/prelabel-requirements.txt`.
 - FFmpeg và ffprobe trong `PATH` (`ffmpeg -version`, `ffprobe -version`).
 - CVAT của lớp, model pre-label tự chọn, Google Sheet/Form và thư mục Drive của nhóm.
 - Nếu tải video Creative Commons trên mạng, có thể dùng `yt-dlp`; ghi nguồn và giấy phép vào `sources.csv` trước khi tải.
+
+### Cài môi trường pre-label GPU
+
+Trên máy NVIDIA có CUDA tương thích, tạo môi trường riêng. Cài đúng wheel PyTorch CUDA 12.8 trước, sau đó cài các thư viện còn lại đã pin trong repo:
+
+```powershell
+python -m venv .venv-prelabel
+.\.venv-prelabel\Scripts\Activate.ps1
+python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.10.0 torchvision==0.25.0
+python -m pip install -r lab/prelabel-requirements.txt
+```
+
+Không cần cài các thư viện pre-label để chạy tiện ích kiểm dữ liệu, IAA hoặc QA XML. Server TeamA dùng môi trường tách biệt tại `/opt/teamA-prelabel/venv`.
 
 Trên Windows, mở PowerShell ở thư mục repo. Các lệnh dưới đây dùng PowerShell; trong WSL/Linux, đổi `Copy-Item` thành `cp` và `New-Item` thành `mkdir -p`.
 
 ## 2. Dữ liệu phải chuẩn bị
 
-Mỗi nhóm tự chọn **10 video khác nhau**; mỗi video chỉ lấy một đoạn liên tục 4 giây, lấy 5 frame/giây, thành 20 ảnh JPG rộng 1280 px. Tổng cộng: 10 clip × 20 frame = **200 frame**. Mỗi annotator xử lý khoảng 80–100 frame (hai overlap clip và 2–3 clip riêng).
+Theo cập nhật của giảng viên, quy trình chung chọn 10 clip, mỗi clip là đoạn liên tục 4 giây, lấy 5 frame/giây thành 20 ảnh JPG 1280×720 (200 frame tổng). Dùng ít nhất 2 clip cho mỗi loại cảnh: giao lộ có đèn, đường có vạch rõ, hẻm/vạch mờ/không vạch và đoạn nhiều biển. Quy trình lớp dùng hai clip overlap khó nhất để hai annotator gán độc lập, thường chọn một giao lộ và một đoạn vạch mờ/bị che. Yêu cầu này là cấu hình chung; xem ngoại lệ teamA bên dưới.
 
-Trong 10 clip cần có ít nhất 2 clip cho mỗi loại cảnh: giao lộ có đèn, đường có vạch rõ, hẻm/vạch mờ/không vạch và đoạn nhiều biển. Hai overlap clip là hai clip khó nhất; chọn ít nhất một giao lộ có đèn và một đoạn vạch mờ hoặc bị xe máy che nhiều. Tám clip còn lại là clip riêng. Video gốc phải từ 720p, quay ngang, camera hướng ra đường; clip không được tua nhanh, rung mạnh, quay dọc, là cảnh tai nạn hoặc bị chữ/logo che quá 10% hình.
+Road v2.0 là nguồn taxonomy của bài. README lab liệt kê các lớp đường có thể gặp, nhưng mỗi nhóm chỉ chọn 4–5 lớp và phải theo schema/enum chính thức. Không gán phương tiện, người đi bộ/đi xe đạp hoặc thông tin cá nhân. Geometry, thuộc tính và occlusion phải theo schema lớp; không tự đoán enum.
 
-Theo Road v2.0, taxonomy là phần tử đường: `lane` (polyline), `road_curb`, `crosswalk`, `drivable` (polygon), `traffic_light` (box + màu), `traffic_sign` (box, gộp chung không phân nhóm), `stop_line`, `road_arrow`, `road_text`. Không gán xe máy, ô tô, xe tải, xe buýt, người đi bộ hoặc người đi xe đạp; phần tử đường bị che thì ghi `occluded`. Nhóm chỉ chọn 4–5 lớp chính cho guideline v0. Tối đa 2 clip thêm (không tính điểm) có thể dùng cho cảnh fisheye/SVM nếu nhóm làm xong sớm.
+### Cấu hình teamA hiện tại
+
+TeamA giữ 10 clip/200 frame. Phủ cảnh sau khi xem frame: giao lộ có đèn c03/c08/c09; đường có vạch rõ c01/c06/c10; nhóm hẻm/vạch mờ/không vạch gồm c02 (đường dưới cầu bộ hành, không có vạch rõ) và c05 (hẻm nhỏ ở Hà Nội); đoạn nhiều biển c04/c07; c01 là cảnh ban đêm. Năm nhãn đang có trên cả 10 Task là lane/polyline, road_curb/polyline, crosswalk/polygon, traffic_light/rectangle, traffic_sign/rectangle; xem [Guideline v0 teamA](deliverables/guideline_v0.md). Hình học ghi trong guide là cấu hình CVAT hiện tại; enum Road v2.0 chưa được cung cấp đầy đủ và chưa được cấu hình.
+
+CVAT hiện còn 10 Task/Job với ID gốc 1, 2, 4, 5, 6, 7, 8, 10, 11, 12. Hai bản gán thứ hai cho c02/c08 (Job 3 và 9) đã được xóa theo yêu cầu gộp. c02/c08 vẫn là clip từng được chọn cho overlap, nhưng hiện mỗi clip chỉ có một annotator; teamA không có overlap độc lập và IAA là N/A. Không suy ra IAA từ hai video hoặc hai task khác nhau. Task hiện ở mode annotation, mỗi Task có 20 ảnh rời; xuất CVAT for images 1.1. Phân công thành viên/ID đầy đủ ở [TEAM_ASSIGNMENT.md](TEAM_ASSIGNMENT.md).
+
+Data Lead của teamA là Vũ Tuyết Trinh; Nguyễn Anh Tiến giữ vai Team Lead/Guideline Owner; Lương Hoàng Bảo Trân là Reviewer/QA; Lê Trung Sang và Vũ Tuyết Trinh là annotator. Xem TEAM_ASSIGNMENT.md để biết clip từng người.
 
 ### Nguồn được chấp nhận
 
@@ -49,7 +68,7 @@ Mã nhóm chỉ dùng chữ Latin, số, `_` hoặc `-` để tên file tương 
 
 ## 3. Bắt đầu Task 0 — nguồn, cắt frame, kiểm dữ liệu
 
-Tạo thư mục làm việc và điền nguồn cho 10 video:
+Tạo thư mục làm việc và điền nguồn cho 10 clip:
 
 ```powershell
 New-Item -ItemType Directory -Force raw | Out-Null
@@ -58,9 +77,9 @@ Copy-Item templates/sources.csv sources.csv
 
 Mỗi người nên mang ít nhất 2 video hợp lệ hoặc 2 link CC. Trong 25 phút Task 0, nhóm gom/lọc khoảng 7 phút, chọn đoạn và cân loại cảnh khoảng 6 phút, cắt frame khoảng 7 phút, rồi điền nguồn/tạo task khoảng 5 phút. Coach kiểm gói lúc 10:05.
 
-Sửa `sources.csv`: các cột được giữ theo mẫu lớp — `clip_id`, `video_file`, `source_type`, `url_or_owner`, `licence_or_consent`, `recorded_date`, `location`, `start_time`, `scene`, `conditions`, `overlap`, `note`. `video_file` là đường dẫn tương đối từ thư mục chạy lệnh, ví dụ `raw/v01.mp4`; `start_time` dùng dạng `hh:mm:ss`; `source_type` nhận `tu_quay`, `dashcam_nguoi_than` hoặc `creative_commons`. Điền cảnh thật của video, không giữ sẵn nhãn cảnh mẫu nếu không đúng. Đặt `overlap=yes` cho đúng hai clip.
+Sửa `sources.csv`: mỗi clip có một dòng ghi đầy đủ nguồn URL/chủ xe và giấy phép/đồng ý, kể cả khi nhiều dòng dùng chung một video. Các cột được giữ theo mẫu lớp — `clip_id`, `video_file`, `source_type`, `url_or_owner`, `licence_or_consent`, `recorded_date`, `location`, `start_time`, `scene`, `conditions`, `overlap`, `note`. `video_file` là đường dẫn tương đối từ thư mục chạy lệnh, ví dụ `raw/v01.mp4`; `start_time` dùng dạng `hh:mm:ss` và là vị trí cắt bên trong đúng tệp `video_file`. Nếu tệp cục bộ đã là clip 4 giây, đặt `00:00:00` và ghi mốc tương ứng trong video nguồn vào `note`; nếu dùng một video dài làm đầu vào cho nhiều clip, dùng cùng đường dẫn với mốc `start_time` khác nhau. `source_type` nhận `tu_quay`, `dashcam_nguoi_than`, `creative_commons` hoặc `owner_permission`. Với `owner_permission`, ghi nhận rõ sự đồng ý của chủ kênh trong `licence_or_consent` và lưu bằng chứng/chi tiết cấp quyền trong `note`. Điền cảnh thật của video, không giữ sẵn nhãn cảnh mẫu nếu không đúng. Đặt `overlap=yes` cho đúng hai clip theo cấu hình lớp có overlap. TeamA hiện ghi overlap=no cho cả 10 clip vì các lượt gán độc lập thứ hai đã được xóa; c02/c08 chỉ là clip từng được chọn làm overlap.
 
-Với video online, xác nhận giấy phép và ghi nguồn trước, rồi mới tải. Ví dụ theo hướng dẫn lớp:
+Với video online, xác nhận giấy phép CC hoặc xin quyền chủ kênh và ghi nguồn trước, rồi mới tải. Ví dụ theo hướng dẫn lớp:
 
 ```powershell
 yt-dlp -f "bv*[height<=1080]" -o raw/v05.mp4 "URL_VIDEO"
@@ -86,18 +105,22 @@ Chạy kiểm tra tự động:
 python -m lab.check_dataset --root . --team teamA
 ```
 
-Script kiểm số clip/dòng nguồn, nguồn và giấy phép cơ bản, loại cảnh, đúng 2 overlap clip, video gốc ≥720p, tên/thứ tự, số lượng và chiều rộng frame, cùng file frame trùng byte chính xác. Nó in lỗi QCD-25/QCD-27 vào `dataset_check.md`. Kiểm tra biển số/mặt người/GPS là thủ công nên báo cáo luôn nhắc reviewer kiểm QCD-26. Mốc lớp 10:05 cho phép tiếp tục với ít nhất 8 clip hợp lệ; trường hợp này chạy với `--expected-clips 8` và phải ghi ngoại lệ vào memo. Nhóm dưới 8 clip nhận dữ liệu dự phòng của coach theo quy định lớp.
+Script kiểm số clip/dòng nguồn, nguồn và giấy phép cơ bản, loại cảnh, số overlap theo `--expected-overlaps` (mặc định 2), video gốc ≥720p, tên/thứ tự, số lượng và chiều rộng frame, cùng file frame trùng byte chính xác. Nó in lỗi QCD-25/QCD-27 vào `dataset_check.md`. Kiểm tra biển số/mặt người/GPS là thủ công nên báo cáo luôn nhắc reviewer kiểm QCD-26. Mốc lớp 10:05 cho phép tiếp tục với ít nhất 8 clip hợp lệ; trường hợp này chạy với `--expected-clips 8` và phải ghi ngoại lệ vào memo. Nhóm dưới 8 clip nhận dữ liệu dự phòng của coach theo quy định lớp.
+
+Với dataset hiện hành của teamA, chạy `python -m lab.check_dataset --root . --team teamA --expected-overlaps 0`. Dùng mặc định 2 cho cấu hình lớp có hai overlap độc lập.
 
 ### Đưa frame vào CVAT
 
 Tạo task CVAT từ từng thư mục `frames/cXX` theo thứ tự tên file. Với mỗi overlap clip, tạo task riêng cho từng annotator để họ làm độc lập; mỗi annotator làm cả hai overlap clip trước clip riêng, không trao đổi trước Task 5. Tám clip riêng được chia theo vai: nhóm 5 người có 3 annotator, mỗi người 2 clip riêng; nhóm 4 người có 2 annotator, mỗi người 3 clip riêng; Reviewer và Guideline owner quản lý clip còn lại. Dùng track và keyframe/interpolation, sau đó export CVAT for video 1.1. Đặt tên dễ nhận biết, ví dụ `teamA_c01_ann1.xml`, `teamA_c01_ann2.xml`, `teamA_c01_team-gold.xml`.
+
+Đối với teamA hiện hành, không tạo lại task overlap: giữ đúng 10 job theo TEAM_ASSIGNMENT.md. CVAT đang ở Annotation mode nên xuất CVAT for images 1.1; các chỉ số track/keyframe không áp dụng cho bộ task này.
 
 ## 4. Lịch và vai trò
 
 | Giờ | Task | Đầu ra chính |
 |---|---|---|
 | 09:30–09:40 | Kickoff, chia vai, an toàn/riêng tư | Nhận vai và điều kiện dữ liệu |
-| 09:40–10:05 | Task 0: chọn 10 video, tạo 200 frame, `sources.csv`, task CVAT; coach kiểm lúc 10:05 | Nguồn, frame, contact sheet |
+| 09:40–10:05 | Task 0: chọn 10 clip, tạo 200 frame, `sources.csv`, task CVAT; coach kiểm lúc 10:05 | Nguồn, frame, contact sheet |
 | 10:05–10:20 | Task 1: guideline v0, gán thử 3 frame | Guideline một trang, ít nhất 3 edge case |
 | 10:20–10:35 | Task 2: pre-label trên một clip | Model, accept/edit/delete/missed |
 | 10:35–11:05 | Task 3: Round 1, làm độc lập | CVAT export từng người |
@@ -109,7 +132,7 @@ Tạo task CVAT từ từng thư mục `frames/cXX` theo thứ tự tên file. V
 | 12:20–12:50 | Present | 4 phút + 1 phút hỏi đáp mỗi suất |
 | 12:50–13:00 | Nộp bài, exit ticket, retro | Bài nộp cuối |
 
-**Vai Round 1:** Data lead (một annotator kiêm) giữ nguồn/clip/task; annotator gán độc lập cả hai overlap clip trên task riêng trước, rồi mới làm clip riêng; Reviewer kiểm chéo và chuẩn bị team-gold; Guideline owner giữ v0/v1, form và changelog. Round 2 đổi vai. Mọi thay đổi quy tắc phải qua form, không sửa miệng.
+**Vai Round 1 (quy trình chung):** Data Lead (một annotator kiêm) giữ nguồn/clip/task; annotator gán độc lập hai overlap clip trên task riêng trước clip riêng; Reviewer kiểm chéo và chuẩn bị team-gold; Guideline Owner giữ v0/v1, form và changelog. Round 2 đổi vai. Mọi thay đổi quy tắc phải qua form. Thành viên teamA và nhiệm vụ đang giao được ghi theo tên thật trong [TEAM_ASSIGNMENT.md](TEAM_ASSIGNMENT.md).
 
 Phân công theo thành viên của nhóm trong [TEAM_ASSIGNMENT.md](TEAM_ASSIGNMENT.md).
 
@@ -119,22 +142,25 @@ Nếu Task 0 đến 10:05 có 8–9 clip hợp lệ, giữ 2 overlap và ghi ngo
 
 ### Guideline v0 → v1
 
-Xem contact sheet, chọn 4–5 lớp chính trong Road v2.0 và nêu lý do dựa trên cảnh của nhóm. Ghi thuộc tính bắt buộc, vùng không gán (HUD/GPS/chữ in, nắp capo, vết bẩn kính, vùng không rõ) và 5 quy tắc video: ID, che khuất, vòng đời track, mở track mới, thay đổi thuộc tính/keyframe. Gán thử 3 frame khác nhau theo v0; ghi ít nhất 3 ca chưa rõ. Dùng [mẫu guideline v0](templates/guideline_v0.md) và [mẫu guideline v1](templates/guideline_v1.md). Mỗi thay đổi v1 phải trỏ tới mã form đã được coach duyệt trong [changelog](templates/changelog.md).
+Quy trình chung chọn 4–5 lớp chính trong Road v2.0 sau khi xem contact sheet, ghi thuộc tính theo enum chính thức và vùng không gán. TeamA đã chọn cố định năm nhãn CVAT hiện có; dùng [Guideline v0 teamA](deliverables/guideline_v0.md). Cấu hình/enum chưa có trong repo cần được xác nhận trước Round 1. [Mẫu v0](templates/guideline_v0.md) và [mẫu v1](templates/guideline_v1.md) dành cho nhóm/bản mới. Gán thử 3 frame khác nhau theo v0; ghi ít nhất 3 ca chưa rõ. Mỗi thay đổi v1 phải trỏ tới mã form đã được coach duyệt trong [changelog](templates/changelog.md).
 
 ### Pre-label
 
-Chạy model trên một clip riêng 20 frame, ưu tiên cảnh giao lộ, import vào CVAT rồi review tối thiểu 10 track. Gợi ý cho làn/vùng chạy: YOLOP, CLRNet/UFLD hoặc segmentation trên Mapillary Vistas/BDD; cho đèn/biển có thể dùng YOLO COCO (chỉ nhận diện `traffic light`/`stop sign`, không suy ra màu hay nhóm biển Việt Nam); SAM2/SAM3 video có thể cần GPU và không tự chọn taxonomy. Đây là gợi ý, không bắt buộc. `prelabel_acceptance` so export trước/sau theo track và báo `accept` (giữ nguyên), `edit` (sửa hình học/thuộc tính), `delete` (xoá track pre-label), `missed` (người gán thêm vì model bỏ sót). Ghi model/phiên bản, các lớp hỗ trợ, tỷ lệ theo track, số ID switch trước khi sửa và ba chỗ model bỏ sót vào [mẫu báo cáo](templates/prelabel_report.md). Nếu không chạy được model riêng, dùng pre-label dự phòng của lớp và ghi rõ.
+Chạy model trên một clip riêng 20 frame, ưu tiên cảnh giao lộ, import vào CVAT rồi review tối thiểu 10 shape. Gợi ý cho làn/vùng chạy: YOLOP, CLRNet/UFLD hoặc segmentation trên Mapillary Vistas/BDD; cho đèn/biển có thể dùng YOLO COCO (chỉ nhận diện `traffic light`/`stop sign`, không suy ra màu hay nhóm biển Việt Nam); SAM2/SAM3 video có thể cần GPU và không tự chọn taxonomy. Đây là gợi ý, không bắt buộc. `prelabel_acceptance` đọc CVAT image shape và video track; báo `accept`, `edit`, `delete`, `missed` theo shape/frame hoặc track tùy mode. ID switch và flicker chỉ có ý nghĩa với video track. Ghi model/phiên bản, lớp hỗ trợ, tỷ lệ theo shape/track và các chỗ model bỏ sót vào [mẫu báo cáo](templates/prelabel_report.md). Nếu chưa có enum thuộc tính Road v2.0, không suy diễn chúng từ output model.
 
-### IAA v0/v1 trên hai overlap clip
+**Trạng thái teamA:** đã chạy Mask2Former/Mapillary Vistas, dùng YOLOP kiểm chứng bảo thủ phần lane, và import 2.126 shape nháp vào 10 task CVAT. Số shape đã được đối chiếu với XML theo từng task; chưa có human-reviewed acceptance metrics. Báo cáo model, checkpoint, bộ lọc và giới hạn ở [báo cáo pre-label](deliverables/prelabel_report.md); XML/preview gốc nằm trên server CVAT trong `/home/django/data/prelabel_runs/teamA/ensemble_v2/NN_cXX/`. Mọi shape vẫn là gợi ý cần annotator rà soát, không phải ground truth; enum thuộc tính không được tự suy diễn.
 
-Ví dụ so hai annotator trên clip c01:
+### IAA v0/v1 (chỉ khi có overlap độc lập)
+
+Chỉ chạy khi có hai file gán độc lập trên cùng clip. TeamA đã gộp hai lượt gán độc lập bổ sung cho c02/c08 (Job 3 và 9); hiện không có overlap hoạt động nên báo cáo IAA là N/A. Các lệnh dưới đây chỉ là ví dụ cho nhóm có overlap, không chạy cho cấu hình TeamA hiện hành.
+
+Ví dụ so hai annotator trên một clip overlap:
 
 ```powershell
-python -m lab.iaa_video cvat_export/teamA_c01_ann1.xml cvat_export/teamA_c01_ann2.xml --iou 0.5 --output iaa_c01_v0.md --json iaa_c01_v0.json
-python -m lab.iaa_video cvat_export/teamA_c02_ann1.xml cvat_export/teamA_c02_ann2.xml --iou 0.5 --output iaa_c02_v0.md
+python -m lab.iaa_video cvat_export/teamA_cXX_ann1.xml cvat_export/teamA_cXX_ann2.xml --iou 0.5 --output iaa_cXX_v0.md --json iaa_cXX_v0.json
 ```
 
-Chạy lại trên cùng hai clip và cùng cặp annotator sau khi sửa theo v1, đổi tên đầu ra thành `iaa_c01_v1.md`, `iaa_c02_v1.md`. Tổng hợp số liệu vào [mẫu IAA](templates/iaa_report.md) và Sheet lớp. Nếu có 3 annotator trở lên, so từng cặp theo cùng quy tắc và ghi rõ cặp nào trong báo cáo.
+Chạy lại trên cùng clip và cùng cặp annotator sau khi sửa theo v1, đổi tên đầu ra thành `iaa_cXX_v1.md`. Tổng hợp số liệu vào [mẫu IAA](templates/iaa_report.md) và Sheet lớp. Nếu có 3 annotator trở lên, so từng cặp theo cùng quy tắc và ghi rõ cặp nào trong báo cáo.
 
 Script ghép nhãn cùng lớp một-một bằng Hungarian assignment. Box dùng IoU hình chữ nhật; polygon dùng raster bước 4 px; polyline ghép theo dung sai 5 px. Báo cáo có F1 theo lớp, Cohen's κ của thuộc tính trên cặp đã khớp, độ lệch polyline, ID switch và chuỗi thuộc tính nghi flicker. Bất đồng về ID giữa hai annotator không đồng nghĩa ID switch theo thời gian; xem chỉ số và clip cùng nhau.
 
@@ -197,7 +223,7 @@ Trong thư mục Drive của nhóm, hoàn thiện:
 ```text
 sources.csv · contact_sheet.jpg · contact_sheets/ · frames/ (10 × 20 JPG)
 guideline_v0.pdf · guideline_v1.pdf · changelog.md
-cvat_export/ (các annotator, hai overlap clip, hai team-gold)
+cvat_export/ (theo cấu hình nhóm; teamA dùng images 1.1 và hiện không có export overlap/team-gold)
 iaa_report.md · prelabel_report.md · edge_cases.csv
 qc2_sheet.csv · decision.md · present.pdf (5 slide)
 ```
@@ -211,6 +237,8 @@ Các mẫu trong `templates/` có thể sao chép và điền; không coi dòng 
 | Thu thập dữ liệu đúng 10×20, đủ cảnh, nguồn/quyền riêng tư hợp lệ | 10 |
 | Guideline v0 → v1, chọn lớp/vùng không gán, changelog có mã form | 10 |
 | IAA đủ F1, kappa, ID switch, flicker; có v0 và v1 | 12 |
+
+TeamA hiện không có hai lượt gán độc lập cho cùng clip, vì vậy không thể báo cáo IAA hoặc nhận tiêu chí IAA này cho tới khi khôi phục overlap và có coach xác nhận ngoại lệ.
 | Ít nhất 5 edge case và 3 form, có ít nhất 1 form duyệt | 13 |
 | Mẫu ≥60, mã QC/QCD đúng, quyết định và memo phù hợp | 13 |
 | Chất lượng nhãn (F1 ≤0.50: 0 điểm; ≥0.85: 13; tuyến tính ở giữa; lỗi chính ≤5% được 9) | 22 |
@@ -227,10 +255,10 @@ Các mẫu trong `templates/` có thể sao chép và điền; không coi dòng 
 - `check_dataset` báo nguồn: sửa `sources.csv`; thiếu thông tin thì Hold, nguồn không hợp lệ thì loại/thay clip.
 - Pre-label đẹp nhưng accept 100%: kiểm từng track; ghi rõ nơi model sai/bỏ sót, không để đồng thuận cao giả.
 - Flicker/ID switch cao: dùng track và interpolation; ghi quy tắc nối track/đổi thuộc tính cụ thể.
-- Kappa thấp nhưng F1 cao: box/hình học khớp nhưng thuộc tính chưa rõ; xem `color`, `style`.
+- Kappa thấp nhưng F1 cao: box/hình học khớp nhưng thuộc tính chưa rõ; xem `color` và `style`.
 - Form `Need info`: bổ sung ảnh đã làm mờ, clip/frame, quy tắc hiện hành, quy tắc đề xuất và số track bị ảnh hưởng.
 
 ## 10. Exit ticket và retro
 
-Cuối buổi, mỗi người làm 3 câu qua form lớp: tính F1 từ số nhãn khớp, đếm flicker trong một chuỗi thuộc tính, và chọn nguồn video hợp lệ. Retro gồm: chỉ số nào làm nhóm bất ngờ nhất; quy tắc nào thay đổi nhiều nhất v0→v1; điều gì nhóm sẽ làm khác khi thu thập lại dữ liệu.
+Cuối buổi, mỗi người làm 3 câu qua form lớp: tính F1 từ số nhãn khớp, đếm flicker trong một chuỗi thuộc tính, và chọn nguồn video hợp lệ. Với teamA ở image annotation mode, không báo ID switch/flicker từ bộ Task hiện tại. Retro gồm: chỉ số nào làm nhóm bất ngờ nhất; quy tắc nào thay đổi nhiều nhất v0→v1; điều gì nhóm sẽ làm khác khi thu thập lại dữ liệu.
 

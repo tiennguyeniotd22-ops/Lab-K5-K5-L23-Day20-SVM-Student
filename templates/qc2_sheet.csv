@@ -1,4 +1,4 @@
-sample_id,clip_id,frame,track_id,label,qc_code,severity,result,notes,checked_by
+sample_id,clip_id,frame,shape_or_track_id,label,qc_code,severity,result,notes,checked_by
 QC-001,,,,,,,,,
 QC-002,,,,,,,,,
 QC-003,,,,,,,,,

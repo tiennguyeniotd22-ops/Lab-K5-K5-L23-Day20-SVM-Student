@@ -1,4 +1,4 @@
-"""Compare an imported pre-label with its reviewed CVAT export, per track."""
+"""Compare imported pre-labels with reviewed CVAT exports, per track or image shape."""
 
 from __future__ import annotations
 
@@ -92,28 +92,32 @@ def main() -> None:
                         help="Điểm khớp tối thiểu để nối track khác ID; mặc định 0.15")
     parser.add_argument("--output", default="prelabel_report.md")
     args = parser.parse_args()
-    result = count_acceptance(read_cvat(args.prelabel), read_cvat(args.reviewed), args.match_score)
+    before = read_cvat(args.prelabel)
+    after = read_cvat(args.reviewed)
+    result = count_acceptance(before, after, args.match_score)
+    unit = "shape/frame instance" if before.annotation_mode == "annotation" or after.annotation_mode == "annotation" else "track"
     c = result["counts"]
     summary = [(key, c[key], f'{c[key + "_rate"]:.1%}') for key in ("accept", "edit", "delete")]
+    summary_headers = ["Hành động", "Số " + unit, "Tỷ lệ trên " + unit + " pre-label"]
     details = result["details"]
     report = f"""# Báo cáo đánh giá pre-label
 
 **Pre-label:** `{args.prelabel}`  
 **Bản sau review:** `{args.reviewed}`
 
-## Kết quả theo track
+## Kết quả theo {unit}
 
-{markdown_table(["Hành động", "Số track", "Tỷ lệ trên track pre-label"], summary)}
+{markdown_table(summary_headers, summary)}
 
-- Track pre-label được review: **{c['reviewed_prelabel_tracks']}**.
-- **Missed:** {c['missed']} track mới được người gán thêm vì model bỏ sót; tỷ lệ này tính trên số track mới, không chia cho tổng track pre-label.
-- Công cụ ưu tiên track cùng ID, sau đó ghép các ID khác bằng điểm hình học trung bình trên frame chung. Ngưỡng ghép hiện tại: {args.match_score:.2f}.
+- {unit.capitalize()} pre-label được review: **{c['reviewed_prelabel_tracks']}**.
+- **Missed:** {c['missed']} {unit} mới được người gán thêm vì model bỏ sót; tỷ lệ này tính trên số phần tử mới, không chia cho tổng pre-label.
+- Mode trước/sau: `{before.annotation_mode}` / `{after.annotation_mode}`. Công cụ ưu tiên cùng ID, sau đó ghép hình học bằng điểm trung bình trên frame chung. Ngưỡng ghép hiện tại: {args.match_score:.2f}.
 
-## Chi tiết track
+## Chi tiết {unit}
 
 {markdown_table(["ID trước", "Lớp", "ID sau", "Kết quả", "Frame trước", "Frame sau"], details)}
 
-`accept` nghĩa là hình học, frame và thuộc tính giữ nguyên; `edit` nghĩa là có thay đổi. Với track khác ID, so sánh dựa trên độ chồng lấp hình học, vì vậy hãy kiểm tra thủ công nếu track bị vẽ lại hoàn toàn.
+`accept` nghĩa là hình học, frame và thuộc tính giữ nguyên; `edit` nghĩa là có thay đổi. Với ID khác nhau, so sánh dựa trên độ chồng lấp hình học, vì vậy hãy kiểm tra thủ công nếu đối tượng bị vẽ lại hoàn toàn.
 """
     Path(args.output).write_text(report, encoding="utf-8")
     print(f"Đã ghi báo cáo: {args.output}")

@@ -1,4 +1,4 @@
-"""Small, dependency-free reader and metrics for CVAT video 1.1 exports."""
+"""Small, dependency-free reader and metrics for CVAT video and image exports."""
 
 from __future__ import annotations
 
@@ -32,6 +32,7 @@ class VideoAnnotations:
     width: int | None = None
     height: int | None = None
     labels: tuple[str, ...] = ()
+    annotation_mode: str = "interpolation"
 
     @property
     def tracks(self) -> dict[str, list[Shape]]:
@@ -91,12 +92,13 @@ def _interpolate(a: Shape, b: Shape, frame: int) -> tuple[tuple[float, float], .
 
 
 def read_cvat(path: str | Path, *, interpolate: bool = True) -> VideoAnnotations:
-    """Read CVAT video 1.1 tracks and expand their keyframes into visible frames."""
+    """Read CVAT interpolation tracks or per-image shapes from an annotations XML."""
     root = ET.parse(path).getroot()
     if root.tag != "annotations":
         raise ValueError(f"{path}: expected a CVAT <annotations> document")
     meta = root.find("meta/task")
     count = int(meta.findtext("size", "0")) if meta is not None else 0
+    annotation_mode = meta.findtext("mode", "").strip() if meta is not None else ""
     width = height = None
     if meta is not None:
         width_text = meta.findtext("original_size/width")
@@ -104,6 +106,31 @@ def read_cvat(path: str | Path, *, interpolate: bool = True) -> VideoAnnotations
         width = int(width_text) if width_text and width_text.isdigit() else None
         height = int(height_text) if height_text and height_text.isdigit() else None
     label_names = tuple(label.findtext("name", "") for label in root.findall("meta/task/labels/label"))
+    image_nodes = root.findall("image")
+    if image_nodes:
+        annotation_mode = annotation_mode or "annotation"
+        max_frame = max(int(image.get("id", "0")) for image in image_nodes)
+        count = max(count, max_frame + 1)
+        if width is None:
+            width_text = image_nodes[0].get("width")
+            width = int(width_text) if width_text and width_text.isdigit() else None
+        if height is None:
+            height_text = image_nodes[0].get("height")
+            height = int(height_text) if height_text and height_text.isdigit() else None
+        frames: dict[int, list[Shape]] = {frame: [] for frame in range(count)}
+        shape_tags = {"box", "polygon", "polyline", "points"}
+        for image in image_nodes:
+            frame = int(image.get("id", "0"))
+            for shape_index, node in enumerate(image):
+                if node.tag.lower() not in shape_tags:
+                    continue
+                shape_id = node.get("id", str(shape_index))
+                shape = _read_shape(node, f"image:{frame}:shape:{shape_id}",
+                                    node.get("label", "unknown"), {})
+                frames[frame].append(Shape(frame, shape.track_id, shape.label, shape.kind,
+                                           shape.points, shape.attributes, shape.occluded, shape.outside))
+        return VideoAnnotations(frames, count, width, height, label_names, annotation_mode)
+
     tracks = []
     for track_node in root.findall("track"):
         track_id = track_node.get("id", "")
@@ -143,7 +170,8 @@ def read_cvat(path: str | Path, *, interpolate: bool = True) -> VideoAnnotations
                 for frame in range(start.frame + 1, count):
                     frames[frame].append(Shape(frame, start.track_id, start.label, start.kind,
                                                start.points, dict(current_attributes), start.occluded, False))
-    return VideoAnnotations(frames, count, width, height, label_names)
+    return VideoAnnotations(frames, count, width, height, label_names,
+                            annotation_mode or "interpolation")
 
 
 def bbox(shape: Shape) -> tuple[float, float, float, float] | None:
@@ -387,6 +415,7 @@ def compare(reference: VideoAnnotations, candidate: VideoAnnotations, *, thresho
     transitions, flicker_events, flicker_transitions = flicker_summary(reference)
     return {
         "frames_compared": math.ceil(max(reference.frame_count, candidate.frame_count) / max(1, sample_every)),
+        "annotation_modes": (reference.annotation_mode, candidate.annotation_mode),
         "iou_threshold": threshold,
         "overall": total,
         "per_label": per_label,
