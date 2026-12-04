@@ -59,7 +59,7 @@ Cả 12 Task dùng 5 nhãn và hình học dưới đây:
 | traffic_light | rectangle |
 | traffic_sign | rectangle |
 
-Task mode là annotation với 20 ảnh rời; gán từng frame, không tạo track/keyframe nội suy. Các thuộc tính lane.style, lane.color và traffic_light.color chưa được cấu hình cùng enum chính thức. `traffic_sign` là một nhãn chung, không chia nhóm. Không tự tạo hoặc đoán giá trị thuộc tính. Chi tiết và điều kiện cần xác nhận nằm trong deliverables/guideline_v0.md.
+CVAT hiện vẫn ghi mode `annotation` với 20 ảnh rời; đây chưa đạt chuẩn Track/Interpolation mode đã chốt trong guideline. Các thuộc tính `lane.style`, `lane.color`, `traffic_light.color` và `traffic_sign.group` chưa được cấu hình do enum Road v2.0 chưa có trong repo. Không tự đặt hoặc đoán giá trị; cần thêm thuộc tính khi tạo/chuyển task sang đúng mode. Chi tiết nằm trong deliverables/guideline_v0.md.
 
 ## Handoff cho nhóm
 

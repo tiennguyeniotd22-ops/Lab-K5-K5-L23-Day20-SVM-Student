@@ -62,6 +62,6 @@ Model chỉ chạy một lần trên 10 clip/200 frame. Task 13 và 14 từng l�
 - XML, preview grid và log inference ở server: `/home/django/data/prelabel_runs/teamA/ensemble_v2/NN_cXX/` (ví dụ `05_c05/annotations.xml`).
 - Script có trong repo: `lab/prelabel_mapillary.py`, `lab/prelabel_yolop.py`, `lab/prelabel_ensemble.py`; thư viện pre-label đã pin ở `lab/prelabel-requirements.txt`.
 - Checkpoint Mapillary không có `Swin layernorm.weight/bias`; đã xác nhận weight dùng identity `1.0`, bias `0.0`. Buffer `relative_position_index` được bỏ qua. Đây không phải trọng số ngẫu nhiên, nhưng mọi shape vẫn cần con người duyệt.
-- Road v2.0 đầy đủ và enum chính thức chưa được đưa vào repository/CVAT. Không tự suy ra thuộc tính lane.style, lane.color hay traffic_light.color. `traffic_sign` là một lớp chung, không chia nhóm.
+- Road v2.0 đầy đủ và enum chính thức chưa được đưa vào repository/CVAT. Phạm vi thuộc tính của guideline hiện gồm `lane.style`, `lane.color`, `traffic_light.color` và `traffic_sign.group`, nhưng output pre-label lịch sử không có thuộc tính; không tự suy diễn giá trị.
 - c05 đã được requester xác nhận có phép chủ kênh; quyền/giấy phép c01–c04 và c06–c10 vẫn cần xác minh trước khi chia sẻ hoặc nộp.
 - Job 3 và 9 cũ đã bị xóa; hai bản sao là Job/Task 13 (c02) và 14 (c08). Task 2 giữ 12 track còn Task 13 trống; cần thống nhất baseline trước IAA c02.
