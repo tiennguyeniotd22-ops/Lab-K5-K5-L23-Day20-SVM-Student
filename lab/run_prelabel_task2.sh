@@ -58,15 +58,28 @@ echo "=== [3/3] Lọc ensemble lane (min-support=0.25, distance=6 px) ==="
   --distance-px 6.0 \
   --yolop-commit "${YOLOP_COMMIT}"
 
-PRELABEL_XML="${OUTPUT_ROOT}/ensemble/${TASK_FOLDER}/annotations.xml"
+PRELABEL_IMAGE_XML="${OUTPUT_ROOT}/ensemble/${TASK_FOLDER}/annotations.xml"
+PRELABEL_TRACK_XML="${OUTPUT_ROOT}/ensemble/${TASK_FOLDER}/annotations_tracks.xml"
+
+echo "=== [4/4] Liên kết shape theo frame thành track (CVAT for video 1.1) ==="
+"${VENV_PYTHON}" -m lab.shapes_to_tracks \
+  "${PRELABEL_IMAGE_XML}" \
+  "${PRELABEL_TRACK_XML}" \
+  --task-id "${SOURCE_TASK_ID}" \
+  --task-name "${NEW_TASK_NAME}" \
+  --match-score 0.20 \
+  --line-tolerance 12.0 \
+  --max-gap 2
+
 echo ""
-echo "Hoàn tất pre-label cho clip ${CLIP_ID}!"
-echo "  - File XML import vào CVAT: ${PRELABEL_XML}"
-echo "  - Preview grid:             ${OUTPUT_ROOT}/ensemble/${TASK_FOLDER}/preview_grid.jpg"
+echo "Hoàn tất pre-label dạng track cho clip ${CLIP_ID}!"
+echo "  - File XML dạng track (CVAT for video 1.1): ${PRELABEL_TRACK_XML}"
+echo "  - File XML dạng ảnh gốc (tham khảo):        ${PRELABEL_IMAGE_XML}"
+echo "  - Preview grid:                             ${OUTPUT_ROOT}/ensemble/${TASK_FOLDER}/preview_grid.jpg"
 echo ""
 echo "Các bước tiếp theo theo Task 2 (Lab_Day_20.html):"
-echo "  1. Trên CVAT, tạo 1 task mới '${NEW_TASK_NAME}' từ 20 ảnh của clip ${CLIP_ID} (đủ 5 nhãn chuẩn)."
-echo "  2. Upload Annotations -> CVAT 1.1 bằng file: ${PRELABEL_XML}"
-echo "  3. Reviewer kiểm tra tối thiểu 10 track/shape đầu, sửa trực tiếp trên CVAT rồi Export thành reviewed_${CLIP_ID}.xml."
-echo "  4. Tính tỷ lệ giữ / sửa / xoá / bỏ sót:"
-echo "     python3 -m lab.prelabel_acceptance \"${PRELABEL_XML}\" reviewed_${CLIP_ID}.xml --output deliverables/prelabel_acceptance_${CLIP_ID}.md"
+echo "  1. Trên CVAT, tạo 1 task mới '${NEW_TASK_NAME}' từ clip ${CLIP_ID} (đủ 5 nhãn và thuộc tính chuẩn)."
+echo "  2. Upload Annotations -> CVAT 1.1 bằng file track: ${PRELABEL_TRACK_XML}"
+echo "  3. Reviewer kiểm tra tối thiểu 10 track đầu, sửa trực tiếp trên CVAT rồi Export (CVAT for video 1.1) thành reviewed_${CLIP_ID}.xml."
+echo "  4. Tính tỷ lệ giữ / sửa / xoá / bỏ sót theo track:"
+echo "     python3 -m lab.prelabel_acceptance \"${PRELABEL_TRACK_XML}\" reviewed_${CLIP_ID}.xml --output deliverables/prelabel_acceptance_${CLIP_ID}.md"
