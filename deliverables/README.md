@@ -27,8 +27,8 @@ teamA/
 | Tệp / thư mục | Trạng thái | Ghi chú |
 |---|---|---|
 | [`guideline_v0.md`](guideline_v0.md) | Trỏ về [`templates/guideline_v0.md`](../templates/guideline_v0.md) | Đủ 1 trang, 5 class, 5 quy tắc track; cần xuất `guideline_v0.pdf` khi nộp Drive. |
-| [`prelabel_report.md`](prelabel_report.md) | Đã chạy Task `#19` (`c03`, `interpolation`, 69 track) | Sẵn sàng cho Reviewer kiểm tra ≥ 10 track đầu trên Job `#16` rồi chạy `lab.prelabel_acceptance` để điền bảng giữ/sửa/xoá/bỏ sót. |
+| [`prelabel_report.md`](prelabel_report.md) + [`prelabel_acceptance_c03.md`](prelabel_acceptance_c03.md) | **Hoàn thành (Task 2)** | Đã review Job `#16` (`c03`, `interpolation`, 69 track): giữ `32` (`46.4%`), sửa `19` (`27.5%`), xoá `18` (`26.1%`), bỏ sót `10`, ID switch `0`. |
 | [`task3_round1.md`](task3_round1.md) | Hoàn thiện cho 2 overlap clip | Kiểm kê 4 bản export độc lập `c02` (#13/#17) và `c08` (#10/#14). |
-| [`cvat_export/`](cvat_export/) | Đã có 4 XML overlap + 1 baseline track Task `#19` (`teamA_c03_prelabel_tracks.xml`) | Cần bổ sung 8 clip riêng, bản review Task `#19`, Round 2 và `team-gold` sau Task 5–6. |
+| [`cvat_export/`](cvat_export/) | Đã có 4 XML overlap + 2 XML Task `#19` (`prelabel_tracks` & `prelabel_reviewed`) | Cần bổ sung 8 clip riêng, Round 2 và `team-gold` sau Task 5–6. |
 | [`iaa_report.md`](iaa_report.md) + `iaa_c02_v0.*`, `iaa_c08_v0.*` | Hoàn thiện phần v0 | Đã sửa lỗi `κ = 1.000` giả trên thuộc tính rỗng và ghi nhận `ID switch = 0` từ thẻ `<track>`; chờ bổ sung IAA v1 sau Round 2. |
 | [`qc_plan.md`](qc_plan.md) | Sẵn sàng cho Task 6 | Quy trình lấy mẫu ≥ 60 nhãn, mã lỗi `QCV-21…24`, `QCD-25…27` và quy tắc quyết định QA. |

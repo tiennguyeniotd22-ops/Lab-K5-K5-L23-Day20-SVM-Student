@@ -59,26 +59,39 @@ python3 -m lab.prelabel_acceptance \
   --output deliverables/prelabel_acceptance_c03.md
 ```
 
-## 4. Bảng đánh giá giữ / sửa / xoá / bỏ sót (điền sau khi review Task #19)
+## 4. Bảng đánh giá giữ / sửa / xoá / bỏ sót (kết quả thực tế Job #16)
 
-*Clip kiểm thử: `c03` (Task `#19` / Job `#16`, chế độ `interpolation`, 69 track) · Người review: Lương Hoàng Bảo Trân · Trạng thái: sẵn sàng review trên CVAT.*
+- **Clip kiểm thử:** `c03` — giao lộ có đèn (Task `#19` / Job `#16`, chế độ `interpolation`, 20 frame)
+- **File so sánh:** [`teamA_c03_prelabel_tracks.xml`](cvat_export/teamA_c03_prelabel_tracks.xml) vs. [`teamA_c03_prelabel_reviewed.xml`](cvat_export/teamA_c03_prelabel_reviewed.xml)
+- **Báo cáo chi tiết từng track:** [`deliverables/prelabel_acceptance_c03.md`](prelabel_acceptance_c03.md)
 
-| Hành động | Số lượng | Tỷ lệ trên pre-label | Ghi chú |
+| Hành động | Số track | Tỷ lệ trên 69 track pre-label | Ghi chú |
 |---|---:|---:|---|
-| Giữ (`accept`) | … | …% | Đúng lớp, hình học đạt, không cần sửa |
-| Sửa (`edit`) | … | …% | Cần chỉnh hình vẽ hoặc bổ sung thuộc tính |
-| Xoá (`delete`) | … | …% | Nhận nhầm bảng hiệu, bóng đèn, vạch giả |
-| Bỏ sót (`missed`) | … | *(báo riêng)* | Model không nhận diện được, người gán phải vẽ thêm |
+| Giữ (`accept`) | **32** | **46.4%** | Hình học và lớp đạt, giữ nguyên không cần sửa |
+| Sửa (`edit`) | **19** | **27.5%** | Phải chỉnh hình vẽ, phạm vi frame hoặc bổ sung thuộc tính |
+| Xoá (`delete`) | **18** | **26.1%** | Nhận nhầm bảng hiệu, vạch giả, polygon thừa hoặc đèn nhầm |
+| Bỏ sót (`missed`) | **10** | *(báo riêng)* | Model bỏ sót hoàn toàn, người review vẽ thêm mới |
 
-- **Số ID switch trước khi sửa:** … *(ghi N/A nếu pre-label nhập theo từng frame rời)*
+- **Tổng số track sau review:** `61` track (`32` giữ + `19` sửa + `10` thêm mới).
+- **Số ID switch giữa pre-label và bản đã sửa:** **0** *(F1 khung hình giữa pre-label và bản đã sửa đạt `0.903`, nhưng chỉ tính trên các hình học khớp, không phản ánh 18 track phải xoá và 10 track bị bỏ sót)*.
 
-## 5. Điểm yếu quan sát được trên cảnh Việt Nam (ít nhất 3 ca bỏ sót / nhận nhầm)
+### Phân bố theo từng lớp trên `c03`
 
-1. **Bỏ sót hoàn toàn vạch làn ở giao lộ đông xe máy (`c08`):** Mask2Former trả về `0` `lane` trên toàn bộ 20 frame do mật độ xe máy che phủ mặt đường lớn.
-2. **Nhận nhầm bảng hiệu cửa hàng và chữ chèn thành `traffic_sign` (`c04`, `c05`):** Trên `c05` (hẻm nhỏ), model tạo `11` box `traffic_sign` dễ lẫn bảng hiệu/watermark; trên `c04` tạo `160` `traffic_sign` và `77` `traffic_light`, nhiều box bị gom cụm hoặc nhận nhầm đèn treo.
-3. **Đứt đoạn vạch và nhầm mép đường vào ban đêm (`c01`):** Ánh sáng yếu và phản quang đèn xe khiến polyline `lane` và `road_curb` bị gãy khúc, thiếu ổn định giữa các frame liên tiếp.
+| Lớp | Giữ (`accept`) | Sửa (`edit`) | Xoá (`delete`) | Bỏ sót (`missed`) |
+|---|---:|---:|---:|---:|
+| `road_curb` | 13 | 5 | 1 | 1 |
+| `traffic_sign` | 11 | 10 | 6 | 5 |
+| `lane` | 2 | 3 | 5 | 2 |
+| `crosswalk` | 4 | 0 | 4 | 1 |
+| `traffic_light` | 2 | 1 | 2 | 1 |
+| **Tổng** | **32** | **19** | **18** | **10** |
+
+## 5. Điểm yếu quan sát được trên cảnh Việt Nam (3 ca bỏ sót / nhận nhầm tiêu biểu)
+
+1. **Bỏ sót và nhận nhầm nhiều ở `traffic_sign` (`c03`, `c04`, `c05`):** Trên `c03`, model bỏ sót **5** track biển báo (nhiều nhất trong 5 lớp), đồng thời phải sửa **10** và xoá **6/27** track do nhầm bảng hiệu cửa hàng, chữ chèn hoặc gom cụm biển nhỏ; tình trạng tương tự lặp lại ở `c04` (`160` shape) và `c05` (`11` shape trong hẻm).
+2. **Đứt đoạn và nhận nhầm cao ở `lane` khi có xe máy che (`c03`, `c08`):** Trên `c03`, có tới **5/10** track `lane` phải xoá, **3/10** phải sửa và **2** track bị bỏ sót do vạch bị xe máy che cắt khúc; ở `c08` (giao lộ đông xe máy), Mask2Former bỏ sót hoàn toàn (`0` shape `lane`).
+3. **Nhận nhầm `crosswalk` và `traffic_light` ở giao lộ phức tạp (`c03`, `c01`):** Trên `c03`, phải xoá **4/8** track `crosswalk` và **2/5** track `traffic_light` (đồng thời bổ sung `1` `crosswalk` và `1` `traffic_light` bị sót); ban đêm (`c01`) ánh sáng chói càng làm đường vạch và bó vỉa dễ đứt khúc.
 
 ## 6. Kết luận chọn pre-label cho Round 1
 
-> *(Điền 2 dòng chốt sau khi có bảng số liệu mục 4)*  
-> Ví dụ: Nhóm sử dụng Mask2Former + bộ lọc lane YOLOP làm gợi ý tham khảo cho phần hình học tĩnh (`road_curb`, `crosswalk`, `traffic_light`), đồng thời vẽ track thủ công bằng keyframe + nội suy đối với `lane` bị xe máy che và tự điền toàn bộ thuộc tính theo Guideline v0.
+Nhóm chốt dùng **Mask2Former + bộ lọc lane YOLOP + liên kết track (`lab.shapes_to_tracks`)** làm gợi ý ban đầu cho các đối tượng tĩnh dễ tách như `road_curb` (tỷ lệ giữ `13/19 = 68.4%`), vì tổng tỷ lệ giữ đạt `46.4%` giúp giảm công vẽ lại từ đầu. Tuy nhiên do tỷ lệ sửa + xoá lên tới `53.6%` (`37/69` track) và bỏ sót `10` track (`traffic_sign` 5, `lane` 2), mọi track pre-label bắt buộc phải được người gán kiểm tra, xoá nhận nhầm, vẽ bổ sung bằng keyframe + nội suy và điền tay toàn bộ thuộc tính Road v2.0.
