@@ -4,7 +4,7 @@ Phân công này dùng các vai trong ảnh nhóm gửi: **Nguyễn Anh Tiến (
 
 ## Vai trò chính
 
-| Thành viên | Vai trò | Trách nhiệm chính |
+| Thành viên | Vai trò | Trách nhiệm chính |v
 |---|---|---|
 | **Nguyễn Anh Tiến** | Nhóm trưởng + Guideline owner | Chốt tiến độ; chủ trì guideline v0/v1; quản lý form đề xuất, coach decisions và changelog; tổng hợp kết luận, điều phối nộp bài. |
 | **Bảo Trân** | Reviewer / QA | Kiểm chéo clip được giao; ghi mã QC; hỗ trợ adjudicate overlap thành team-gold; điều phối mẫu QC2 ≥60 nhãn và rà QCD-25…27. |

@@ -19,7 +19,7 @@ Mỗi nhóm tự chọn **10 video khác nhau**; mỗi video chỉ lấy một �
 
 Trong 10 clip cần có ít nhất 2 clip cho mỗi loại cảnh: giao lộ có đèn, đường có vạch rõ, hẻm/vạch mờ/không vạch và đoạn nhiều biển. Hai overlap clip là hai clip khó nhất; chọn ít nhất một giao lộ có đèn và một đoạn vạch mờ hoặc bị xe máy che nhiều. Tám clip còn lại là clip riêng. Video gốc phải từ 720p, quay ngang, camera hướng ra đường; clip không được tua nhanh, rung mạnh, quay dọc, là cảnh tai nạn hoặc bị chữ/logo che quá 10% hình.
 
-Theo Road v2.0, taxonomy là phần tử đường: `lane` (polyline), `road_curb`, `crosswalk`, `drivable` (polygon), `traffic_light` (box + màu), `traffic_sign` (box + nhóm), `stop_line`, `road_arrow`, `road_text`. Không gán xe máy, ô tô, xe tải, xe buýt, người đi bộ hoặc người đi xe đạp; phần tử đường bị che thì ghi `occluded`. Nhóm chỉ chọn 4–5 lớp chính cho guideline v0. Tối đa 2 clip thêm (không tính điểm) có thể dùng cho cảnh fisheye/SVM nếu nhóm làm xong sớm.
+Theo Road v2.0, taxonomy là phần tử đường: `lane` (polyline), `road_curb`, `crosswalk`, `drivable` (polygon), `traffic_light` (box + màu), `traffic_sign` (box, gộp chung không phân nhóm), `stop_line`, `road_arrow`, `road_text`. Không gán xe máy, ô tô, xe tải, xe buýt, người đi bộ hoặc người đi xe đạp; phần tử đường bị che thì ghi `occluded`. Nhóm chỉ chọn 4–5 lớp chính cho guideline v0. Tối đa 2 clip thêm (không tính điểm) có thể dùng cho cảnh fisheye/SVM nếu nhóm làm xong sớm.
 
 ### Nguồn được chấp nhận
 
@@ -227,7 +227,7 @@ Các mẫu trong `templates/` có thể sao chép và điền; không coi dòng 
 - `check_dataset` báo nguồn: sửa `sources.csv`; thiếu thông tin thì Hold, nguồn không hợp lệ thì loại/thay clip.
 - Pre-label đẹp nhưng accept 100%: kiểm từng track; ghi rõ nơi model sai/bỏ sót, không để đồng thuận cao giả.
 - Flicker/ID switch cao: dùng track và interpolation; ghi quy tắc nối track/đổi thuộc tính cụ thể.
-- Kappa thấp nhưng F1 cao: box/hình học khớp nhưng thuộc tính chưa rõ; xem `color`, `group`, `style`.
+- Kappa thấp nhưng F1 cao: box/hình học khớp nhưng thuộc tính chưa rõ; xem `color`, `style`.
 - Form `Need info`: bổ sung ảnh đã làm mờ, clip/frame, quy tắc hiện hành, quy tắc đề xuất và số track bị ảnh hưởng.
 
 ## 10. Exit ticket và retro
