@@ -1,6 +1,6 @@
 # Báo cáo pre-label — teamA
 
-**Trạng thái lịch sử:** model chạy trên 200 frame duy nhất và tạo 2.126 shape nháp; các bản sao overlap từng đưa tổng số lên 2.474 shape trên 12 task. Các số trong bảng dưới đây là trạng thái trước khi dọn annotation ngày 2026-12-04, không phải số live hiện tại. Sau lần dọn, Task 2 của Trinh được giữ nguyên với 12 track; 11 task còn lại không có shape/track/tag. IAA chưa được tính.
+**Trạng thái pre-label lịch sử:** model chạy trên 200 frame duy nhất và tạo 2.126 shape nháp; các bản sao overlap từng đưa tổng số lên 2.474 shape trên 12 task. Các số trong bảng dưới đây là trạng thái trước khi dọn annotation ngày 2026-12-04, không phải số live hiện tại. API hiện có track ở Task 2 (12), 10 (3), 11 (5), 12 (4) và 14 (2); task khác trống. Tất cả task vẫn ở mode `annotation`. Attribute pilot hiện chỉ có trên Task 12/14.
 
 ## Mô hình và bộ lọc
 
@@ -43,7 +43,7 @@ Mask2Former ban đầu tạo 2.406 shape: 1.066 lane, 681 road_curb, 22 crosswal
 | 10 | 12 | `10_teamA_c10_nguyenanhtien` | 20 | 188 | 27 | 0 | 4 | 2 | 221 |
 | **Tổng CVAT (12 task)** |  |  | **240** | **832** | **859** | **22** | **233** | **528** | **2.474** |
 
-Model chỉ chạy một lần trên 10 clip/200 frame. Task 13 và 14 từng là backup-copy của Task 2 và 10. Sau lần dọn, Task 13, 10 và 14 đều trống; Task 2 giữ 12 track. Vì baseline c02 không đồng nhất, không tính IAA c02 cho tới khi được coach thống nhất.
+Model chỉ chạy một lần trên 10 clip/200 frame. Task 13 và 14 từng là backup-copy của Task 2 và 10. Sau lần dọn, track được tạo lại ở một số task: Task 2/13 hiện có 12/0; Task 10/14 có 3/2. Vì baseline c02 không đồng nhất, không tính IAA c02 cho tới khi được coach thống nhất. Các số liệu live đều là track record trong API, dù mode task hiện báo `annotation`.
 
 Ở trạng thái trước cleanup, XML được import ở định dạng `CVAT for images 1.1` vào các task clip gốc; hai task bản sao được tạo từ backup. Bảng trên lưu lại số liệu lịch sử đó. Trạng thái live sau cleanup được ghi ở đầu báo cáo.
 
@@ -64,4 +64,4 @@ Model chỉ chạy một lần trên 10 clip/200 frame. Task 13 và 14 từng l�
 - Checkpoint Mapillary không có `Swin layernorm.weight/bias`; đã xác nhận weight dùng identity `1.0`, bias `0.0`. Buffer `relative_position_index` được bỏ qua. Đây không phải trọng số ngẫu nhiên, nhưng mọi shape vẫn cần con người duyệt.
 - Road v2.0 đầy đủ và enum chính thức chưa được đưa vào repository/CVAT. Phạm vi thuộc tính của guideline hiện gồm `lane.style`, `lane.color`, `traffic_light.color` và `traffic_sign.group`, nhưng output pre-label lịch sử không có thuộc tính; không tự suy diễn giá trị.
 - c05 đã được requester xác nhận có phép chủ kênh; quyền/giấy phép c01–c04 và c06–c10 vẫn cần xác minh trước khi chia sẻ hoặc nộp.
-- Job 3 và 9 cũ đã bị xóa; hai bản sao là Job/Task 13 (c02) và 14 (c08). Task 2 giữ 12 track còn Task 13 trống; cần thống nhất baseline trước IAA c02.
+- Job 3 và 9 cũ đã bị xóa; hai bản sao là Job/Task 13 (c02) và 14 (c08). Task 2/13 có 12/0 track; Task 10/14 có 3/2. Cần thống nhất baseline c02 và chuyển các task sang Track/Interpolation mode trước IAA.

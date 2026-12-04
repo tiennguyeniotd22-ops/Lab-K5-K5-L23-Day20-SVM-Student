@@ -6,7 +6,7 @@ Mẫu kiểm: … nhãn (≥ 60) · lỗi nặng: … · lỗi chính: …% · l
 
 Đồng thuận IAA (nếu có overlap độc lập): F1 … → … · Cohen's κ … → … · ID switch … → …
 
-Với teamA sau cleanup ngày 2026-12-04: Task 2 giữ 12 track, Task 13 trống; c08 Task 10/14 đều trống. Chưa tính IAA c02 cho tới khi thống nhất baseline; chỉ ghi kết quả sau khi đủ export độc lập.
+Trạng thái teamA hiện tại: Task 2/13 có 12/0 track; Task 10/14 có 3/2. Tất cả task vẫn ở mode `annotation`; chưa báo cáo IAA cho tới khi cấu hình Track/Interpolation mode, baseline c02 được xử lý và có đủ export độc lập.
 
 Quyết định: **Release / Hold / Rework** — lý do: …
 

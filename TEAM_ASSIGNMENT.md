@@ -36,7 +36,7 @@ Các cặp được chọn cho overlap: c02 so sánh Task/Job 2 (Vũ Tuyết Tri
 
 ## Trạng thái annotation hiện tại
 
-Sau lần dọn theo yêu cầu ngày 2026-12-04, Task 2 của Trinh được giữ nguyên và có 12 track; 11 task còn lại (gồm Task 13) không còn shape, track hoặc tag. Vì Task 13 đang trống còn Task 2 có nhãn, cặp c02 chưa có cùng baseline để tính IAA. Task 10 và 14 đều trống. Không xem/chia sẻ chỉnh sửa trước khi hoàn tất các lượt gán độc lập; chỉ tính IAA khi hai task trong cặp có baseline phù hợp.
+Trạng thái CVAT API hiện tại: Task 2 có 12 track, Task 10 có 3, Task 11 có 5, Task 12 có 4 và Task 14 có 2; task còn lại không có annotation. Cả 12 task vẫn báo mode `annotation`, chưa đạt Track/Interpolation mode. Attribute pilot đã thêm trên Task 12 và 14; track count sau khi thêm không đổi. Task 13 trống còn Task 2 có 12 track, nên cặp c02 chưa có baseline cân bằng để tính IAA. Không xem/chia sẻ chỉnh sửa trước khi hoàn tất các lượt gán độc lập.
 
 ## Tải công việc và dữ liệu
 
@@ -59,12 +59,12 @@ Cả 12 Task dùng 5 nhãn và hình học dưới đây:
 | traffic_light | bbox (rectangle) |
 | traffic_sign | bbox (rectangle) |
 
-CVAT hiện vẫn ghi mode `annotation` với 20 ảnh rời; đây chưa đạt chuẩn Track/Interpolation mode đã chốt trong guideline. Các thuộc tính `lane.style`, `lane.color`, `traffic_light.color` và `traffic_sign.group` chưa được cấu hình do enum Road v2.0 chưa có trong repo. Không tự đặt hoặc đoán giá trị; cần thêm thuộc tính khi tạo/chuyển task sang đúng mode. Chi tiết nằm trong deliverables/guideline_v0.md.
+CVAT hiện vẫn ghi mode `annotation`; đây chưa đạt chuẩn Track/Interpolation mode đã chốt trong guideline. Thử nghiệm thuộc tính đang có trên Task 12/14: `lane.style` (đơn/đôi), `lane.color` (trắng/vàng), `traffic_light.color` (xanh/vàng/đỏ) và `traffic_sign.group` (5 nhóm QCVN 41:2024, chờ coach xác nhận Road v2.0). Các task khác chưa có bộ thuộc tính này. Chi tiết nằm trong deliverables/guideline_v0.md.
 
 ## Handoff cho nhóm
 
 1. Vũ Tuyết Trinh xác nhận nguồn/frame và theo dõi trạng thái 12 Task/Job.
-2. Trân chỉ rà pre-label sau khi có baseline được thống nhất; không tính IAA c02 khi Task 2 còn 12 track nhưng Task 13 trống. Với c08, nhận hai export độc lập từ Task 10/14 rồi mới tính IAA.
+2. Trân chỉ rà pre-label sau khi có baseline được thống nhất; không tính IAA c02 khi Task 2 còn 12 track nhưng Task 13 trống. Với c08, Task 10/14 hiện có 3/2 track; nhận đủ export độc lập sau khi task chuyển đúng Track mode rồi mới tính IAA.
 3. Mỗi annotator rà hết 20 frame của các Task được giao theo Guideline v0; không xem/chuyển nhãn từ Task của thành viên khác.
 4. Nguyễn Anh Tiến ghi vấn đề Guideline vào form/changelog; chỉ đổi quy tắc sau khi có coach decision.
 5. Với từng cặp overlap, không trao đổi hoặc xem bản sửa của người kia trước khi cả hai export xong. IAA chỉ tính sau đó; image mode không có ID switch/flicker theo thời gian.

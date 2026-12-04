@@ -12,8 +12,9 @@ Tài liệu này thay bản dự thảo cũ theo dữ liệu và cấu hình CVA
 - c05 thay clip cũ bằng đoạn 00:00:05–00:00:09 của video Vietnam Road; đây là hẻm nhỏ ở Hà Nội. Nguồn và mốc gốc ở sources.csv. Người yêu cầu xác nhận đã có phép của chủ kênh.
 - Quyền/giấy phép của c01–c04 và c06–c10 chưa được xác nhận trong sources.csv. Hoàn tất QCD-25 trước khi chia sẻ hoặc nộp dữ liệu.
 - CVAT có 12 Task/Job: 10 task cho 10 clip và 2 bản overlap. ID hiện tại là 1, 2, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14; Job ID trùng Task ID. Job 3/9 cũ đã xóa, bản sao mới là Task/Job 13 (c02) và 14 (c08). Danh sách tên/assignee ở TEAM_ASSIGNMENT.md.
-- Cặp được chọn cho overlap c02: Task 2 của Vũ Tuyết Trinh và Task 13 của Lương Hoàng Bảo Trân. Cặp c08: Task 10 của Lê Trung Sang và Task 14 của Nguyễn Anh Tiến. Hiện Task 2 còn 12 track, Task 13 trống; Task 10/14 đều trống. Chưa tính IAA c02 cho tới khi coach thống nhất baseline.
-- Quy trình lớp yêu cầu gán video bằng Track mode, keyframe và nội suy; export `CVAT for video 1.1`. Tuy nhiên, API hiện ghi cả 12 Task đang ở mode `annotation` (image mode). Task 2 có 12 track record trong API nhưng vẫn ở mode `annotation`; 11 task còn lại đã được xóa annotation. Không coi trạng thái này là đã đáp ứng Track mode; cần chuyển/tạo lại task đúng mode và xác nhận frame trước Round 1.
+- Cặp được chọn cho overlap c02: Task 2 của Vũ Tuyết Trinh và Task 13 của Lương Hoàng Bảo Trân. Cặp c08: Task 10 của Lê Trung Sang và Task 14 của Nguyễn Anh Tiến. API hiện có track ở Task 2 (12), Task 10 (3), Task 11 (5), Task 12 (4) và Task 14 (2); các task khác không có annotation. Task 13 trống nên c02 chưa có baseline cân bằng.
+- Thử nghiệm thuộc tính đã được cấu hình riêng trên Task 12 (c10) và Task 14 (c08); track hiện có vẫn được giữ. Các task còn lại chưa có thuộc tính này.
+- Quy trình lớp yêu cầu gán video bằng Track mode, keyframe và nội suy; export `CVAT for video 1.1`. Tuy nhiên, API hiện ghi cả 12 Task đang ở mode `annotation` (image mode), kể cả các task có track record. Không coi trạng thái này là đã đáp ứng Track mode; cần chuyển/tạo lại task đúng mode và xác nhận frame trước Round 1.
 
 ## 2. Phạm vi và nhãn
 
@@ -21,13 +22,13 @@ Chỉ gán phần tử đường thuộc đúng 5 nhãn trong bảng. Một nhã
 
 | Nhãn CVAT | Hình học | Thuộc tính | Quy tắc gán |
 |---|---|---|---|
-| `lane` | polyline | `lane.style`, `lane.color` | Đi dọc tâm nét vạch phân làn nhìn thấy. Giữ đoạn quan sát được; dừng khi mất dấu/che khuất, không nối theo suy đoán. Không coi mép đường, bóng, vết vá hay chữ sơn là lane. |
+| `lane` | polyline | `lane.style`: `đơn`/`đôi`; `lane.color`: `trắng`/`vàng` | Đi dọc tâm nét vạch phân làn nhìn thấy. Giữ đoạn quan sát được; dừng khi mất dấu/che khuất, không nối theo suy đoán. Không coi mép đường, bóng, vết vá hay chữ sơn là lane. |
 | `road_curb` | polyline | Chưa có thuộc tính được xác nhận | Theo ranh giới bó vỉa nhìn thấy; không theo bóng, mép xe, vũng nước hoặc mép tối không chắc chắn. |
 | `crosswalk` | polygon | Chưa có thuộc tính được xác nhận | Khoanh phần vạch qua đường nhìn thấy; không lấy toàn bộ mặt đường, không gộp stop line. Quy ước một polygon cho cả cụm hay từng vạch phải được coach xác nhận. |
-| `traffic_light` | bbox (rectangle) | `traffic_light.color` | Vẽ bounding box chữ nhật bao sát đầu/cụm đèn theo đơn vị instance được coach xác nhận; không lấy cột hoặc nền. Gán màu theo enum chỉ khi tín hiệu đọc được. |
-| `traffic_sign` | bbox (rectangle) | `traffic_sign.group` | Vẽ bounding box chữ nhật bao sát mặt biển báo giao thông thật; không lấy cột, biển phụ không nhận diện được, bảng thương mại hoặc bảng hiệu cửa hàng. Phân nhóm theo enum Road v2.0. |
+| `traffic_light` | bbox (rectangle) | `traffic_light.color`: `xanh`/`vàng`/`đỏ` | Vẽ bounding box chữ nhật bao sát đầu/cụm đèn theo đơn vị instance được coach xác nhận; không lấy cột hoặc nền. Gán màu chỉ khi tín hiệu đọc được. |
+| `traffic_sign` | bbox (rectangle) | `traffic_sign.group`: 5 nhóm dưới đây | Vẽ bounding box chữ nhật bao sát mặt biển báo giao thông thật; không lấy cột hoặc bảng hiệu cửa hàng. Chọn nhóm theo bằng chứng và danh sách enum, không đoán khi biển quá mờ/nhỏ. |
 
-Tên lớp/thuộc tính trong bảng là phạm vi teamA đã chọn. Enum chính thức của `lane.style`, `lane.color`, `traffic_light.color` và `traffic_sign.group` chưa có trong repo; không tự đặt giá trị. Geometry, đơn vị instance của crosswalk, đơn vị cụm đèn và quy tắc nhóm biển cần đối chiếu Road v2.0/coach trước khi khóa Round 1. Ghi ca chưa rõ vào `edge_cases.csv`; không sửa schema để làm vừa model.
+`traffic_sign.group` được đề xuất theo 5 nhóm cơ bản của QCVN 41:2024/BGTVT, Điều 11: biển báo cấm; biển hiệu lệnh; biển báo nguy hiểm và cảnh báo; biển chỉ dẫn; biển phụ, biển viết bằng chữ ([văn bản QCVN chính thức](https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/11/51-bgtvt-kem.pdf)). Nếu enum Road v2.0 của lớp khác các nhóm này, ưu tiên schema giảng viên cung cấp và sửa pilot trước Round 1. Geometry, đơn vị instance của crosswalk và đơn vị cụm đèn vẫn cần coach xác nhận.
 
 ## 3. Quy tắc gán track và keyframe
 
@@ -40,13 +41,15 @@ Tên lớp/thuộc tính trong bảng là phạm vi teamA đã chọn. Enum chí
 
 ## 4. Thuộc tính
 
-Thuộc tính đã xác định cho phạm vi teamA: `lane.style`, `lane.color`, `traffic_light.color` và `traffic_sign.group`. Tất cả danh sách enum chính thức hiện chưa được cấu hình trên 12 Task CVAT và chưa có trong repository.
+Bốn thuộc tính đang được thử trên Task 12 và 14 dưới dạng dropdown `select`; giá trị mặc định để trống để annotator tự xác nhận. CVAT lưu tên attribute cục bộ trên label (`style`, `color`, `group`); cách ghi `lane.style` là `label.attribute`.
 
-- `traffic_light.color`: ghi màu tín hiệu nhìn thấy theo enum chính thức; không suy màu từ đèn bị tắt, chói hoặc che khuất.
-- `traffic_sign.group`: chọn nhóm biển theo Road v2.0; không suy loại biển từ nội dung quá nhỏ/mờ và không tự tạo `unknown`/`other` nếu enum không có.
-- `lane.style`/`lane.color`: chỉ ghi theo giá trị enum và bằng chứng trong frame; không suy qua đoạn bị che hoặc mất vạch.
-- Gán thuộc tính tại keyframe khi trạng thái thật thay đổi; kiểm tra các frame giữa hai keyframe để tránh flicker giả. Không để model tự gán thuộc tính.
-- Trước Round 1, Guideline Owner phải đưa schema Road v2.0 và enum vào repo/CVAT, ghi điều kiện áp dụng. Nếu thuộc tính bắt buộc mà enum chưa có, dừng khóa Round 1 và hỏi coach.
+- `lane.style`: `đơn`, `đôi` — immutable.
+- `lane.color`: `trắng`, `vàng` — immutable.
+- `traffic_light.color`: `xanh`, `vàng`, `đỏ` — mutable vì tín hiệu có thể đổi theo frame.
+- `traffic_sign.group`: `biển báo cấm`, `biển hiệu lệnh`, `biển báo nguy hiểm và cảnh báo`, `biển chỉ dẫn`, `biển phụ, biển viết bằng chữ` — immutable; đây là đề xuất theo QCVN 41:2024, chờ coach xác nhận có khớp Road v2.0 của lớp.
+- Không suy màu/nhóm từ đèn bị tắt, chói, che khuất hoặc biển quá nhỏ/mờ; không tự thêm giá trị `unknown`/`other`.
+- Attribute mới chưa tự gán giá trị lên track có sẵn. Annotator cần chọn giá trị sau khi xem frame; kiểm tra thay đổi `traffic_light.color` theo frame và tránh flicker giả.
+- Các Task khác ngoài 12/14 chưa có attribute pilot. Trước Round 1, Guideline Owner cần đồng bộ schema đã được coach chốt lên các task còn lại.
 
 ## 5. Cảnh đặc biệt và loại trừ
 
@@ -57,18 +60,18 @@ Thuộc tính đã xác định cho phạm vi teamA: `lane.style`, `lane.color`,
 
 ## 6. Pre-label và review
 
-Pre-label là gợi ý, không phải ground truth. Pipeline Mapillary/YOLOP trước đây sinh shape theo từng frame (2.126 shape trên 200 frame); shape rời **không phải track** và không được nhập như track nếu chưa liên kết cùng instance qua thời gian, gán keyframe/outside/occluded và review. Các shape cũ đã bị xóa khỏi 11 task theo yêu cầu; Task 2 được giữ với 12 track record trong API, nhưng Task 2 vẫn báo mode `annotation`, nên chưa xác nhận đây là track-mode task hợp lệ.
+Pre-label là gợi ý, không phải ground truth. Pipeline Mapillary/YOLOP trước đây sinh shape theo từng frame (2.126 shape trên 200 frame); shape rời **không phải track** và không được nhập như track nếu chưa liên kết cùng instance qua thời gian, gán keyframe/outside/occluded và review. Shape cũ đã bị xóa. API hiện ghi track ở Task 2 (12), 10 (3), 11 (5), 12 (4) và 14 (2), nhưng cả 12 task vẫn báo mode `annotation`; đây chưa phải cấu hình Track mode hợp lệ.
 
-Khi có pre-label đúng track mode, đối chiếu video gốc, kiểm từng frame và sửa geometry/keyframe/thuộc tính. Ghi `accept`, `edit`, `delete` theo track và `missed` cho đối tượng bị bỏ sót; nêu task/clip/frame, lớp, lý do, model/version và cách tạo track. Không tính IAA c02 ở trạng thái hiện nay: Task 2 còn 12 track, Task 13 trống. Task 10/14 đều trống; chỉ bắt đầu sau khi chuyển task sang Track mode và thống nhất baseline.
+Khi có pre-label đúng track mode, đối chiếu video gốc, kiểm từng frame và sửa geometry/keyframe/thuộc tính. Ghi `accept`, `edit`, `delete` theo track và `missed` cho đối tượng bị bỏ sót; nêu task/clip/frame, lớp, lý do, model/version và cách tạo track. IAA c02 chưa sẵn sàng: Task 2 có 12 track, Task 13 trống. C08 đang có 3 track ở Task 10 và 2 ở Task 14; chỉ tính sau khi hai lượt hoàn tất, export và task được chuyển đúng Track mode.
 
 Sau khi review, lưu export CVAT đã sửa và so với XML gốc bằng lab.prelabel_acceptance. Chạy lại model/ngưỡng chỉ khi review tìm được lỗi mà pipeline có thể cải thiện; sau mỗi lần chạy phải lưu phiên bản/report riêng và kiểm lại bằng người.
 
 ## 7. Điều kiện cần xác nhận trước Round 1
 
-1. Đưa schema Road v2.0 vào repo/CVAT, xác nhận geometry, đơn vị instance, thuộc tính bắt buộc và enum, gồm `traffic_light.color` và `traffic_sign.group`.
+1. Coach xác nhận geometry/đơn vị instance cùng enum đã thử; đặc biệt xác nhận đề xuất 5 nhóm cho `traffic_sign.group` có khớp Road v2.0 của lớp.
 2. Tạo/chuyển đủ 12 task sang CVAT Interpolation/Track mode; xác nhận video/chuỗi frame đúng 4 giây, 5 fps, 20 frame 1280×720 và thứ tự khớp frame chuẩn. Nếu tạo task mới, cập nhật ID/assignee trong TEAM_ASSIGNMENT.md.
 3. Xác minh quyền/giấy phép cho c01–c04 và c06–c10; hiện chỉ c05 có xác nhận quyền trong nguồn dữ liệu. QCD-25 chưa đạt thì Hold, không chia sẻ/nộp.
-4. Coach quyết định cách xử lý baseline c02: Task 2 còn 12 track còn Task 13 trống. Không sao chép nhãn của Trinh sang Trân rồi gọi đó là hai lượt độc lập. Với c08, Task 10/14 đều trống; khởi động hai lượt riêng cùng baseline sau khi task vào Track mode.
+4. Coach quyết định cách xử lý baseline c02: Task 2 còn 12 track còn Task 13 trống. Không sao chép nhãn của Trinh sang Trân rồi gọi đó là hai lượt độc lập. C08 hiện có 3 track ở Task 10 và 2 ở Task 14; tiếp tục hai lượt độc lập và không trao đổi trước export.
 5. Chạy pilot trên 3 frame liên tiếp, kiểm nội suy/keyframe, thuộc tính, `outside`/`occluded`, các lớp và edge case; coach/nhóm duyệt v0 trước khi Round 1.
 
 ## 8. Export, review và IAA
