@@ -7,6 +7,8 @@
 
 Giữ nguyên 5 lớp nhãn Road v2.0 và hình học đã chốt ở v0: `lane` (polyline: `style`, `color`), `road_curb` (polyline), `crosswalk` (polygon), `traffic_light` (rectangle: `color`), `traffic_sign` (rectangle: `group` theo QCVN 41:2024). Không thêm quy tắc trái Road v2.0 hoặc QCVN 41.
 
+> **Lưu ý cấu hình CVAT:** Project trên CVAT **không có class `drivable`** (vùng xe chạy), do đó toàn bộ ranh giới mặt đường tiếp giáp lề được gán bằng `road_curb` (polyline) thay cho `drivable`.
+
 ## 2. Quy tắc cập nhật đề xuất (v0 → v1)
 
 | Mã đề xuất | Quy tắc đề xuất trong v1 | Bằng chứng (clip / frame) | Phạm vi ảnh hưởng |
