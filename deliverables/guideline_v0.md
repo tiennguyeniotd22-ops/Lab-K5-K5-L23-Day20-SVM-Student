@@ -24,8 +24,8 @@ Chỉ gán phần tử đường thuộc đúng 5 nhãn trong bảng. Một nhã
 | `lane` | polyline | `lane.style`, `lane.color` | Đi dọc tâm nét vạch phân làn nhìn thấy. Giữ đoạn quan sát được; dừng khi mất dấu/che khuất, không nối theo suy đoán. Không coi mép đường, bóng, vết vá hay chữ sơn là lane. |
 | `road_curb` | polyline | Chưa có thuộc tính được xác nhận | Theo ranh giới bó vỉa nhìn thấy; không theo bóng, mép xe, vũng nước hoặc mép tối không chắc chắn. |
 | `crosswalk` | polygon | Chưa có thuộc tính được xác nhận | Khoanh phần vạch qua đường nhìn thấy; không lấy toàn bộ mặt đường, không gộp stop line. Quy ước một polygon cho cả cụm hay từng vạch phải được coach xác nhận. |
-| `traffic_light` | rectangle | `traffic_light.color` | Box sát đầu/cụm đèn giao thông theo đơn vị instance đã được coach xác nhận; không lấy cột hoặc nền. Gán màu theo enum chỉ khi tín hiệu đọc được. |
-| `traffic_sign` | rectangle | `traffic_sign.group` | Box sát mặt biển báo giao thông thật; không lấy cột, biển phụ không nhận diện được, bảng thương mại hoặc bảng hiệu cửa hàng. Phân nhóm theo enum Road v2.0; không gộp tất cả biển thành một giá trị không phân nhóm. |
+| `traffic_light` | bbox (rectangle) | `traffic_light.color` | Vẽ bounding box chữ nhật bao sát đầu/cụm đèn theo đơn vị instance được coach xác nhận; không lấy cột hoặc nền. Gán màu theo enum chỉ khi tín hiệu đọc được. |
+| `traffic_sign` | bbox (rectangle) | `traffic_sign.group` | Vẽ bounding box chữ nhật bao sát mặt biển báo giao thông thật; không lấy cột, biển phụ không nhận diện được, bảng thương mại hoặc bảng hiệu cửa hàng. Phân nhóm theo enum Road v2.0. |
 
 Tên lớp/thuộc tính trong bảng là phạm vi teamA đã chọn. Enum chính thức của `lane.style`, `lane.color`, `traffic_light.color` và `traffic_sign.group` chưa có trong repo; không tự đặt giá trị. Geometry, đơn vị instance của crosswalk, đơn vị cụm đèn và quy tắc nhóm biển cần đối chiếu Road v2.0/coach trước khi khóa Round 1. Ghi ca chưa rõ vào `edge_cases.csv`; không sửa schema để làm vừa model.
 
@@ -33,7 +33,7 @@ Tên lớp/thuộc tính trong bảng là phạm vi teamA đã chọn. Enum chí
 
 1. Tạo một **track cho mỗi đối tượng/instance** và giữ cùng track ID qua các frame khi nhận diện chắc cùng đối tượng. Không tạo một shape rời mới ở mỗi frame trong quy trình video.
 2. Đặt keyframe khi đối tượng xuất hiện lần đầu; thêm/sửa keyframe khi vị trí, hình học hoặc trạng thái thay đổi đến mức nội suy không còn khớp. Rà các frame trung gian; không mặc định nội suy là đúng.
-3. Với polygon/polyline, giữ nhất quán thứ tự điểm; với polygon giữ cùng điểm bắt đầu và chiều đi để nội suy không xoắn/gãy. Dùng đúng geometry: polyline cho `lane`/`road_curb`, polygon cho `crosswalk`, rectangle cho `traffic_light`/`traffic_sign`.
+3. Với polygon/polyline, giữ nhất quán thứ tự điểm; với polygon giữ cùng điểm bắt đầu và chiều đi để nội suy không xoắn/gãy. Dùng đúng geometry: polyline cho `lane`/`road_curb`, polygon cho `crosswalk`, bbox chữ nhật cho `traffic_light`/`traffic_sign`.
 4. Đánh dấu `occluded` khi đối tượng bị che một phần nhưng vẫn nhận diện được. Đánh dấu `outside` khi đối tượng không còn xuất hiện; nếu trở lại và chắc chắn cùng đối tượng thì tiếp tục/merge track theo CVAT. Nếu không chắc danh tính, không nối track và ghi edge case.
 5. Chỉ vẽ phần nhìn thấy; không kéo geometry qua vùng khuất, ngoài ảnh hoặc frame không có bằng chứng. Nếu lớp/ranh giới không chắc, không đoán; ghi clip/frame/lý do để QA.
 6. Không thêm nhãn cho drivable, stop_line, road_arrow, road_text, xe, người hoặc class Road/SVM ngoài 5 lớp đã chọn.

@@ -56,8 +56,8 @@ Cả 12 Task dùng 5 nhãn và hình học dưới đây:
 | lane | polyline |
 | road_curb | polyline |
 | crosswalk | polygon |
-| traffic_light | rectangle |
-| traffic_sign | rectangle |
+| traffic_light | bbox (rectangle) |
+| traffic_sign | bbox (rectangle) |
 
 CVAT hiện vẫn ghi mode `annotation` với 20 ảnh rời; đây chưa đạt chuẩn Track/Interpolation mode đã chốt trong guideline. Các thuộc tính `lane.style`, `lane.color`, `traffic_light.color` và `traffic_sign.group` chưa được cấu hình do enum Road v2.0 chưa có trong repo. Không tự đặt hoặc đoán giá trị; cần thêm thuộc tính khi tạo/chuyển task sang đúng mode. Chi tiết nằm trong deliverables/guideline_v0.md.
 

@@ -22,8 +22,8 @@ Mask2Former ban đầu tạo 2.406 shape: 1.066 lane, 681 road_curb, 22 crosswal
 | `lane` | 24 | Skeleton mask → polyline; sau đó lọc bằng mask YOLOP |
 | `road_curb` | 2 | Skeleton mask → polyline |
 | `crosswalk` | 8, 23 | Component mask → polygon |
-| `traffic_light` | 48 | Bounding box mask → rectangle |
-| `traffic_sign` | 49, 50 | Bounding box mask → rectangle |
+| `traffic_light` | 48 | Bounding box mask → bbox (rectangle) |
+| `traffic_sign` | 49, 50 | Bounding box mask → bbox (rectangle) |
 
 ## Shape trong CVAT theo task — trước lần dọn 2026-12-04
 
