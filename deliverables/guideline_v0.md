@@ -12,7 +12,7 @@ Tài liệu này thay bản dự thảo cũ theo dữ liệu và cấu hình CVA
 - c05 thay clip cũ bằng đoạn 00:00:05–00:00:09 của video Vietnam Road; đây là hẻm nhỏ ở Hà Nội. Nguồn và mốc gốc ở sources.csv. Người yêu cầu xác nhận đã có phép của chủ kênh.
 - Quyền/giấy phép của c01–c04 và c06–c10 chưa được xác nhận trong sources.csv. Hoàn tất QCD-25 trước khi chia sẻ hoặc nộp dữ liệu.
 - CVAT có 12 Task/Job: 10 task cho 10 clip và 2 bản overlap. ID hiện tại là 1, 2, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14; Job ID trùng Task ID. Job 3/9 cũ đã xóa, bản sao mới là Task/Job 13 (c02) và 14 (c08). Danh sách tên/assignee ở TEAM_ASSIGNMENT.md.
-- Overlap c02: Task 2 của Vũ Tuyết Trinh và Task 13 của Lương Hoàng Bảo Trân. Overlap c08: Task 10 của Lê Trung Sang và Task 14 của Nguyễn Anh Tiến. IAA đang chờ hai người trong mỗi cặp hoàn thành và export độc lập.
+- Cặp được chọn cho overlap c02: Task 2 của Vũ Tuyết Trinh và Task 13 của Lương Hoàng Bảo Trân. Cặp c08: Task 10 của Lê Trung Sang và Task 14 của Nguyễn Anh Tiến. Hiện Task 2 còn 12 track, Task 13 trống; Task 10/14 đều trống. Chưa tính IAA c02 cho tới khi coach thống nhất baseline.
 - Mỗi Task ở CVAT mode annotation, gồm 20 ảnh rời. Export tương ứng là CVAT for images 1.1; ID switch/flicker/track interpolation không áp dụng.
 
 ## 2. Phạm vi và nhãn
@@ -54,7 +54,7 @@ Deliverable nguồn liệt kê lane.style, lane.color và traffic_light.color. C
 
 ## 6. Pre-label và review
 
-Pre-label là gợi ý hình học, không phải ground truth. Các bản overlap là bản sao từ task gốc nên mỗi cặp khởi đầu bằng cùng bộ shape model; hai người không xem/chia sẻ chỉnh sửa của nhau trước khi export. Reviewer phải đối chiếu frame gốc và ghi cho ít nhất 10 shape: accept, edit, delete; ghi missed riêng cho đối tượng model bỏ sót. Nêu rõ task/clip/frame, nhãn, lý do chỉnh và model/version. Ghi rõ pre-label chung khi báo cáo IAA; chưa công bố acceptance/IAA trước khi có export sau review.
+Pre-label là gợi ý hình học, không phải ground truth. Sau lần dọn annotation ngày 2026-12-04, chỉ Task 2 còn 12 track; 11 task khác trống. Vì cặp c02 hiện có baseline khác nhau (Task 2 có track, Task 13 trống), chưa dùng cặp này để tính IAA cho tới khi coach thống nhất cách đồng bộ. Cặp c08 (Task 10/14) đều trống và có thể bắt đầu cùng baseline rỗng. Khi review, đối chiếu frame gốc và ghi accept, edit, delete; ghi missed riêng cho đối tượng bị bỏ sót.
 
 Sau khi review, lưu export CVAT đã sửa và so với XML gốc bằng lab.prelabel_acceptance. Chạy lại model/ngưỡng chỉ khi review tìm được lỗi mà pipeline có thể cải thiện; sau mỗi lần chạy phải lưu phiên bản/report riêng và kiểm lại bằng người.
 
@@ -63,7 +63,7 @@ Sau khi review, lưu export CVAT đã sửa và so với XML gốc bằng lab.pr
 1. Bổ sung schema Road v2.0 chính thức: geometry/đơn vị instance, thuộc tính bắt buộc và enum cho 5 nhãn; đồng bộ với CVAT.
 2. Coach xác nhận mode annotation ảnh rời là chấp nhận được. Nếu cần video/track interpolation, tạo lại task và viết lại quy tắc theo thời gian trước khi bắt đầu.
 3. Xác minh nguồn/giấy phép cho c01–c04 và c06–c10; nguồn thiếu/không phép phải Hold hoặc thay.
-4. Chờ đủ hai export độc lập cho c02 (Task 2/13) và c08 (Task 10/14), sau đó tính IAA theo cùng frame và ghi chú hai người dùng chung pre-label ban đầu. Vì task hiện ở image mode, không báo ID switch/flicker theo thời gian.
+4. Chỉ tính IAA sau khi hai task trong cặp có baseline phù hợp và đủ hai export độc lập. Hiện c02 (Task 2/13) chưa đủ điều kiện vì Task 2 giữ 12 track còn Task 13 trống; c08 (Task 10/14) đều trống. Vì task hiện ở image mode, không báo ID switch/flicker theo thời gian.
 5. Coach/nhóm duyệt pilot, edge case và bản Guideline v0 trước khi đánh dấu Round 1 sẵn sàng.
 
 Guideline v1 chỉ thay đổi sau khi có mã form và coach decision; ghi ngày, phạm vi nhãn/task và căn cứ trong templates/changelog.md.

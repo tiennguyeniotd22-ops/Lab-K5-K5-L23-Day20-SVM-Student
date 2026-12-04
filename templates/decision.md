@@ -6,7 +6,7 @@ Mẫu kiểm: … nhãn (≥ 60) · lỗi nặng: … · lỗi chính: …% · l
 
 Đồng thuận IAA (nếu có overlap độc lập): F1 … → … · Cohen's κ … → … · ID switch … → …
 
-Với teamA, IAA chờ export độc lập cho c02 (Task 2/13) và c08 (Task 10/14). Hai task trong mỗi cặp có cùng pre-label model ban đầu; ghi rõ giới hạn này khi báo cáo.
+Với teamA sau cleanup ngày 2026-12-04: Task 2 giữ 12 track, Task 13 trống; c08 Task 10/14 đều trống. Chưa tính IAA c02 cho tới khi thống nhất baseline; chỉ ghi kết quả sau khi đủ export độc lập.
 
 Quyết định: **Release / Hold / Rework** — lý do: …
 

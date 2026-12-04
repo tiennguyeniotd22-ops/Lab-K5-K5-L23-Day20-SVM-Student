@@ -32,7 +32,11 @@ Thứ tự theo tên task được sắp tăng dần; 10 task cho 10 clip và 2 
 | 09 | 11 | 11 | 09_teamA_c09_luonghoangbaotran | c09 — giao lộ có đèn | Lương Hoàng Bảo Trân |
 | 10 | 12 | 12 | 10_teamA_c10_nguyenanhtien | c10 — đường có vạch rõ | Nguyễn Anh Tiến |
 
-Overlap độc lập: c02 so sánh Task/Job 2 (Vũ Tuyết Trinh) với 13 (Lương Hoàng Bảo Trân); c08 so sánh Task/Job 10 (Lê Trung Sang) với 14 (Nguyễn Anh Tiến). Hai bản sao được tạo từ cùng pre-label của clip để hai người có chung điểm xuất phát; không xem/chia sẻ các chỉnh sửa của nhau trước khi cả hai export xong. Ghi rõ pre-label chung khi báo cáo IAA.
+Các cặp được chọn cho overlap: c02 so sánh Task/Job 2 (Vũ Tuyết Trinh) với 13 (Lương Hoàng Bảo Trân); c08 so sánh Task/Job 10 (Lê Trung Sang) với 14 (Nguyễn Anh Tiến).
+
+## Trạng thái annotation hiện tại
+
+Sau lần dọn theo yêu cầu ngày 2026-12-04, Task 2 của Trinh được giữ nguyên và có 12 track; 11 task còn lại (gồm Task 13) không còn shape, track hoặc tag. Vì Task 13 đang trống còn Task 2 có nhãn, cặp c02 chưa có cùng baseline để tính IAA. Task 10 và 14 đều trống. Không xem/chia sẻ chỉnh sửa trước khi hoàn tất các lượt gán độc lập; chỉ tính IAA khi hai task trong cặp có baseline phù hợp.
 
 ## Tải công việc và dữ liệu
 
@@ -60,7 +64,7 @@ Task mode là annotation với 20 ảnh rời; gán từng frame, không tạo t
 ## Handoff cho nhóm
 
 1. Vũ Tuyết Trinh xác nhận nguồn/frame và theo dõi trạng thái 12 Task/Job.
-2. Trân rà pre-label trên tối thiểu 10 shape, sửa/xóa dự đoán sai và ghi shape bị bỏ sót; sau đó tính IAA c02 (Task 2/13) và c08 (Task 10/14) sau khi nhận đủ hai export cho mỗi cặp.
+2. Trân chỉ rà pre-label sau khi có baseline được thống nhất; không tính IAA c02 khi Task 2 còn 12 track nhưng Task 13 trống. Với c08, nhận hai export độc lập từ Task 10/14 rồi mới tính IAA.
 3. Mỗi annotator rà hết 20 frame của các Task được giao theo Guideline v0; không xem/chuyển nhãn từ Task của thành viên khác.
 4. Nguyễn Anh Tiến ghi vấn đề Guideline vào form/changelog; chỉ đổi quy tắc sau khi có coach decision.
 5. Với từng cặp overlap, không trao đổi hoặc xem bản sửa của người kia trước khi cả hai export xong. IAA chỉ tính sau đó; image mode không có ID switch/flicker theo thời gian.

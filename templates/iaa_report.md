@@ -1,6 +1,6 @@
 # Báo cáo đồng thuận IAA — v0 → v1
 
-Chỉ điền báo cáo sau khi có hai export độc lập trên cùng clip. TeamA dùng c02 Task 2/13 và c08 Task 10/14; hiện kết quả IAA còn chờ annotator hoàn tất. Các task trong mỗi cặp bắt đầu từ cùng pre-label model, cần ghi rõ giới hạn này.
+Chỉ điền báo cáo sau khi có hai export độc lập trên cùng clip và baseline phù hợp. TeamA hiện giữ 12 track ở Task 2 nhưng Task 13 trống; chưa tính IAA c02 cho đến khi baseline được thống nhất. Task 10/14 đều trống.
 
 Ghi kết quả riêng cho từng clip overlap, sau đó tóm tắt thay đổi. So v0 và v1 trên đúng hai clip, cùng frame, cùng người/định nghĩa team-gold.
 

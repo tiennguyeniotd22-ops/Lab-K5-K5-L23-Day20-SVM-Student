@@ -36,7 +36,7 @@ Road v2.0 là nguồn taxonomy của bài. README lab liệt kê các lớp đư
 
 TeamA giữ 10 clip/200 frame duy nhất và 12 Task gồm 10 task gốc + 2 bản overlap. Phủ cảnh sau khi xem frame: giao lộ có đèn c03/c08/c09; đường có vạch rõ c01/c06/c10; nhóm hẻm/vạch mờ/không vạch gồm c02 (đường dưới cầu bộ hành, không có vạch rõ) và c05 (hẻm nhỏ ở Hà Nội); đoạn nhiều biển c04/c07; c01 là cảnh ban đêm. Cả 12 Task dùng năm nhãn CVAT: lane/polyline, road_curb/polyline, crosswalk/polygon, traffic_light/rectangle, traffic_sign/rectangle; xem [Guideline v0 teamA](deliverables/guideline_v0.md). Hình học ghi trong guide là cấu hình CVAT hiện tại; enum Road v2.0 chưa được cung cấp đầy đủ và chưa được cấu hình.
 
-CVAT hiện có 12 Task/Job: 10 task cho 10 clip và hai bản overlap. ID hiện tại là 1, 2, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14. Hai cặp độc lập là c02 (Task 2/13) và c08 (Task 10/14); Task 13 giao Trân, Task 14 giao Tiến. IAA đang chờ đủ export của từng cặp. Không so hai clip khác nhau để tính IAA. Task ở mode annotation với 20 ảnh rời; xuất CVAT for images 1.1. Phân công thành viên/ID đầy đủ ở [TEAM_ASSIGNMENT.md](TEAM_ASSIGNMENT.md).
+CVAT hiện có 12 Task/Job: 10 task cho 10 clip và hai task overlap. ID hiện tại là 1, 2, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14. Các cặp là c02 (Task 2/13) và c08 (Task 10/14); Task 13 giao Trân, Task 14 giao Tiến. Sau lần dọn annotation ngày 2026-12-04, Task 2 còn 12 track; 11 task khác trống. Baseline c02 hiện không cân bằng (Task 13 trống), nên chưa tính IAA c02; c08 Task 10/14 đều trống. Task ở mode annotation với 20 ảnh rời; xuất CVAT for images 1.1. Phân công thành viên/ID đầy đủ ở [TEAM_ASSIGNMENT.md](TEAM_ASSIGNMENT.md).
 
 Data Lead của teamA là Vũ Tuyết Trinh; Nguyễn Anh Tiến giữ vai Team Lead/Guideline Owner; Lương Hoàng Bảo Trân là Reviewer/QA; Lê Trung Sang và Vũ Tuyết Trinh là annotator. Xem TEAM_ASSIGNMENT.md để biết clip từng người.
 
@@ -148,11 +148,11 @@ Quy trình chung chọn 4–5 lớp chính trong Road v2.0 sau khi xem contact s
 
 Chạy model trên một clip riêng 20 frame, ưu tiên cảnh giao lộ, import vào CVAT rồi review tối thiểu 10 shape. Gợi ý cho làn/vùng chạy: YOLOP, CLRNet/UFLD hoặc segmentation trên Mapillary Vistas/BDD; cho đèn/biển có thể dùng YOLO COCO (chỉ nhận diện `traffic light`/`stop sign`, không suy ra màu hay nhóm biển Việt Nam); SAM2/SAM3 video có thể cần GPU và không tự chọn taxonomy. Đây là gợi ý, không bắt buộc. `prelabel_acceptance` đọc CVAT image shape và video track; báo `accept`, `edit`, `delete`, `missed` theo shape/frame hoặc track tùy mode. ID switch và flicker chỉ có ý nghĩa với video track. Ghi model/phiên bản, lớp hỗ trợ, tỷ lệ theo shape/track và các chỗ model bỏ sót vào [mẫu báo cáo](templates/prelabel_report.md). Nếu chưa có enum thuộc tính Road v2.0, không suy diễn chúng từ output model.
 
-**Trạng thái teamA:** đã chạy Mask2Former/Mapillary Vistas, dùng YOLOP kiểm chứng bảo thủ phần lane và import 2.126 shape nháp cho 200 frame duy nhất. Hai task overlap là bản sao task gốc, mỗi bản giữ cùng pre-label; tổng số shape trong 12 task là 2.474. Số lượng đã đối chiếu với XML và database CVAT; chưa có human-reviewed acceptance/IAA. Xem [báo cáo pre-label](deliverables/prelabel_report.md); XML/preview gốc nằm trên server CVAT trong `/home/django/data/prelabel_runs/teamA/ensemble_v2/NN_cXX/`. Mọi shape vẫn là gợi ý cần rà soát, không phải ground truth; enum thuộc tính không được tự suy diễn.
+**Trạng thái pre-label teamA:** trước lần dọn ngày 2026-12-04, pipeline Mask2Former/Mapillary Vistas + bộ lọc lane YOLOP đã tạo 2.126 shape trên 200 frame duy nhất; hai bản sao overlap từng làm tổng CVAT thành 2.474 shape. Theo yêu cầu, annotation đã được xóa khỏi 11 task; Task 2 của Trinh được giữ nguyên và hiện có 12 track. Các số pre-label trong báo cáo là trạng thái lịch sử, không phải số annotation live hiện nay. Xem [báo cáo pre-label](deliverables/prelabel_report.md); XML/preview gốc nằm trên server CVAT trong `/home/django/data/prelabel_runs/teamA/ensemble_v2/NN_cXX/`.
 
 ### IAA v0/v1 (chỉ khi có overlap độc lập)
 
-Chỉ chạy khi có hai file gán độc lập trên cùng clip. TeamA có c02 (Task 2/13) và c08 (Task 10/14); chạy IAA sau khi annotator từng cặp hoàn tất và export. Hai task trong mỗi cặp có cùng pre-label model nên ghi chú điều này trong báo cáo. Vì dữ liệu là image shapes, không báo ID switch hoặc flicker theo thời gian.
+Chỉ chạy khi có hai file gán độc lập trên cùng clip và cùng điểm xuất phát. TeamA có c02 (Task 2/13) và c08 (Task 10/14), nhưng hiện Task 2 giữ 12 track còn Task 13 trống; không tính IAA c02 cho tới khi cặp này được coach đồng bộ. Task 10/14 đều trống và có thể bắt đầu độc lập cùng baseline rỗng. Vì task ở image mode, không báo ID switch hoặc flicker theo thời gian.
 
 Ví dụ so hai annotator trên một clip overlap:
 
@@ -238,7 +238,7 @@ Các mẫu trong `templates/` có thể sao chép và điền; không coi dòng 
 | Guideline v0 → v1, chọn lớp/vùng không gán, changelog có mã form | 10 |
 | IAA đủ F1, kappa, ID switch, flicker; có v0 và v1 | 12 |
 
-TeamA đã khôi phục hai cặp overlap độc lập: c02 Task 2/13 và c08 Task 10/14. Báo cáo IAA sau khi nhận đủ export của từng cặp; ID switch/flicker theo thời gian vẫn không áp dụng vì task đang ở Annotation mode ảnh rời.
+TeamA hiện có hai cặp task overlap: c02 Task 2/13 và c08 Task 10/14. Task 2 giữ 12 track, Task 13 trống; Task 10/14 đều trống. Chỉ báo IAA sau khi hai task trong cặp có baseline phù hợp và đã có export; ID switch/flicker theo thời gian không áp dụng vì task đang ở Annotation mode ảnh rời.
 | Ít nhất 5 edge case và 3 form, có ít nhất 1 form duyệt | 13 |
 | Mẫu ≥60, mã QC/QCD đúng, quyết định và memo phù hợp | 13 |
 | Chất lượng nhãn (F1 ≤0.50: 0 điểm; ≥0.85: 13; tuyến tính ở giữa; lỗi chính ≤5% được 9) | 22 |

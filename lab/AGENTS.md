@@ -50,7 +50,7 @@ Tài liệu này mô tả file và hành vi mong muốn của các script trong 
 - Nhận hai CVAT XML cho một cặp annotator trên một overlap clip; XML image-mode đo đồng thuận theo shape/frame, không báo ID switch/flicker temporal.
 - Match trong cùng label, mỗi hình chỉ ghép một hình ở frame đó; box IoU chính xác, polygon raster 4 px, polyline điểm gần nhau trong dung sai 5 px; mặc định threshold 0.5.
 - Báo F1 theo lớp/micro, Cohen's κ thuộc tính trên cặp khớp, polyline deviation px, ID-switch mapping, và dấu hiệu flicker A→B→A của file reference.
-- Chỉ chạy khi có hai export độc lập trên cùng clip. TeamA dùng c02 Task 2/13 và c08 Task 10/14; ghi rõ hai task trong mỗi cặp cùng bắt đầu từ pre-label model. Image mode không có ID switch/flicker thời gian.
+- Chỉ chạy khi có hai export độc lập trên cùng clip và baseline phù hợp. TeamA dùng c02 Task 2/13 và c08 Task 10/14; sau cleanup, Task 2 có 12 track còn Task 13 trống nên không tính IAA c02 khi chưa đồng bộ. Image mode không có ID switch/flicker thời gian.
 
 ### `check_tracks.py`
 
