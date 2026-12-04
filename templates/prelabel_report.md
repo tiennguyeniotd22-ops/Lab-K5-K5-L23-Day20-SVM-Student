@@ -1,0 +1,23 @@
+# Báo cáo pre-label
+
+- Model / phiên bản: …
+- Lớp model hỗ trợ: …
+- Clip thử: …
+- Pipeline dự phòng của lớp (nếu dùng): có / không
+
+| Kết quả theo track | Số | Tỷ lệ |
+|---|---:|---:|
+| Giữ nguyên (accept) | … | …% |
+| Sửa (edit) | … | …% |
+| Xoá (delete) | … | …% |
+| Bỏ sót, người gán thêm (missed) | … | — |
+
+## Ba chỗ model bỏ sót / hoạt động kém
+
+1. [clip/frame, lớp, lý do] …
+2. …
+3. …
+
+## Quyết định dùng pre-label ở Round 1
+
+…

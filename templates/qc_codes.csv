@@ -1,0 +1,8 @@
+qc_code,group,severity,check
+QCV-21,ID,major,Một vật giữ một ID suốt clip; không gộp hai vật vào một ID
+QCV-22,thuộc tính,major,Thuộc tính chỉ đổi khi ngoài thực tế đổi; không flicker
+QCV-23,hình vẽ,minor,Đường/vùng không nhảy quá 10 px giữa frame liền nhau nếu không do chuyển động xe
+QCV-24,vòng đời track,major,Track bắt đầu/kết thúc đúng lúc; vật bị che được đánh dấu occluded
+QCD-25,nguồn,critical,Mỗi clip có nguồn hợp lệ và giấy phép hoặc xác nhận đồng ý
+QCD-26,quyền riêng tư,major,Ảnh chia sẻ đã làm mờ biển số/mặt người và che GPS
+QCD-27,quy cách,minor,20 frame mỗi clip; rộng 1280 px; tên/thứ tự đúng; không frame trùng
