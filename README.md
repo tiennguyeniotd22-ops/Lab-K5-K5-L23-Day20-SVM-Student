@@ -34,7 +34,7 @@ Road v2.0 là nguồn taxonomy của bài. README lab liệt kê các lớp đư
 
 ### Cấu hình teamA hiện tại
 
-TeamA giữ 10 clip/200 frame duy nhất và 12 Task gồm 10 task gốc + 2 bản overlap. Phủ cảnh sau khi xem frame: giao lộ có đèn c03/c08/c09; đường có vạch rõ c01/c06/c10; nhóm hẻm/vạch mờ/không vạch gồm c02 (đường dưới cầu bộ hành, không có vạch rõ) và c05 (hẻm nhỏ ở Hà Nội); đoạn nhiều biển c04/c07; c01 là cảnh ban đêm. Cả 12 Task dùng năm nhãn CVAT: lane/polyline, road_curb/polyline, crosswalk/polygon, traffic_light/bbox (rectangle), traffic_sign/bbox (rectangle). Attribute pilot đã cấu hình trên Task 12/14; xem [Guideline v0 teamA](deliverables/guideline_v0.md).
+TeamA giữ 10 clip/200 frame duy nhất và 12 Task gồm 10 task gốc + 2 bản overlap. Phủ cảnh sau khi xem frame: giao lộ có đèn c03/c08/c09; đường có vạch rõ c01/c06/c10; nhóm hẻm/vạch mờ/không vạch gồm c02 (đường dưới cầu bộ hành, không có vạch rõ) và c05 (hẻm nhỏ ở Hà Nội); đoạn nhiều biển c04/c07; c01 là cảnh ban đêm. Cả 12 Task dùng năm nhãn CVAT: lane/polyline, road_curb/polyline, crosswalk/polygon, traffic_light/bbox (rectangle), traffic_sign/bbox (rectangle). Attribute pilot đã cấu hình trên Task 12/14; xem [Guideline v0 teamA](templates/guideline_v0.md).
 
 CVAT hiện có 12 Task/Job: 10 task cho 10 clip và hai task overlap. ID hiện tại là 1, 2, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14. Các cặp là c02 (Task 2/13) và c08 (Task 10/14); Task 13 giao Trân, Task 14 giao Tiến. API hiện có 12 track ở Task 2, 3 ở Task 10, 5 ở Task 11, 4 ở Task 12 và 2 ở Task 14; các task khác trống. Attribute pilot chỉ ở Task 12/14. Cả 12 Task vẫn báo mode `annotation`, chưa đúng Track/Interpolation mode. Phân công thành viên/ID đầy đủ ở [TEAM_ASSIGNMENT.md](TEAM_ASSIGNMENT.md).
 
@@ -142,7 +142,7 @@ Nếu Task 0 đến 10:05 có 8–9 clip hợp lệ, giữ 2 overlap và ghi ngo
 
 ### Guideline v0 → v1
 
-Quy trình chung chọn 4–5 lớp chính trong Road v2.0 sau khi xem contact sheet, ghi thuộc tính theo enum chính thức và vùng không gán. Guideline v0 teamA dùng đúng năm class đang có trên CVAT; thuộc tính mới hiện là pilot trên Task 12/14 và enum cần coach xác nhận trước khi đồng bộ. [Mẫu v0](templates/guideline_v0.md) và [mẫu v1](templates/guideline_v1.md) dành cho nhóm/bản mới. Gán thử frame riêng cho từng người theo v0; ghi ít nhất 3 ca chưa rõ. Mỗi thay đổi v1 phải trỏ tới mã form đã được coach duyệt trong [changelog](templates/changelog.md).
+Quy trình chung chọn 4–5 lớp chính trong Road v2.0 sau khi xem contact sheet, ghi thuộc tính theo enum chính thức và vùng không gán. Dùng [Guideline v0 teamA](templates/guideline_v0.md), có đúng năm class CVAT; thuộc tính mới đang thử trên Task 12/14 và enum cần coach xác nhận trước khi đồng bộ. [Mẫu v1](templates/guideline_v1.md) chỉ dùng cho nhóm/bản mới. Gán thử frame riêng cho từng người theo v0; ghi ít nhất 3 ca chưa rõ. Mỗi thay đổi v1 phải trỏ tới mã form đã được coach duyệt trong [changelog](templates/changelog.md).
 
 ### Pre-label
 

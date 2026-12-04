@@ -1,6 +1,6 @@
 # Phân công thành viên và CVAT — teamA
 
-**Cập nhật:** 2026-12-04. Đối chiếu với CVAT live của teamA. Danh sách Task/Job, nhãn và trạng thái dưới đây là cấu hình hiện tại; nếu CVAT đổi, cập nhật bảng này cùng deliverables/guideline_v0.md. Thông tin kết nối server không lưu trong repository.
+**Cập nhật:** 2026-12-04. Đối chiếu với CVAT live của teamA. Danh sách Task/Job, nhãn và trạng thái dưới đây là cấu hình hiện tại; nếu CVAT đổi, cập nhật bảng này cùng templates/guideline_v0.md. Thông tin kết nối server không lưu trong repository.
 
 ## Thành viên và nhiệm vụ
 
@@ -59,7 +59,7 @@ Cả 12 Task dùng 5 nhãn và hình học dưới đây:
 | traffic_light | bbox (rectangle) |
 | traffic_sign | bbox (rectangle) |
 
-CVAT hiện vẫn ghi mode `annotation`; đây chưa đạt chuẩn Track/Interpolation mode đã chốt trong guideline. Thử nghiệm thuộc tính đang có trên Task 12/14: `lane.style` (đơn/đôi), `lane.color` (trắng/vàng), `traffic_light.color` (xanh/vàng/đỏ) và `traffic_sign.group` (5 nhóm QCVN 41:2024, chờ coach xác nhận Road v2.0). Các task khác chưa có bộ thuộc tính này. Chi tiết nằm trong deliverables/guideline_v0.md.
+CVAT hiện vẫn ghi mode `annotation`; đây chưa đạt chuẩn Track/Interpolation mode đã chốt trong guideline. Thử nghiệm thuộc tính đang có trên Task 12/14: `lane.style` (đơn/đôi), `lane.color` (trắng/vàng), `traffic_light.color` (xanh/vàng/đỏ) và `traffic_sign.group` (5 nhóm QCVN 41:2024, chờ coach xác nhận Road v2.0). Các task khác chưa có bộ thuộc tính này. Chi tiết nằm trong templates/guideline_v0.md.
 
 ## Handoff cho nhóm
 

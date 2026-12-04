@@ -1,33 +1,40 @@
-# Guideline v0 — nhóm [mã nhóm]
+# Guideline v0 — teamA
 
-Đây là mẫu trống cho nhóm khác. Guideline teamA đã điền nằm tại [deliverables/guideline_v0.md](../deliverables/guideline_v0.md); không dùng các ô trống bên dưới làm quy tắc đang áp dụng.
+**Ngày:** 2026-12-04 · **Phạm vi:** 10 clip c01–c10, mỗi clip 20 frame (4 giây/5 fps). Danh sách class và geometry dưới đây khớp CVAT. Contact sheet: vạch rõ c01/c06/c10; hẻm/thiếu vạch c02/c05; giao lộ có đèn c03/c08/c09; nhiều biển c04/c07.
 
-## Phạm vi và dữ liệu
+## 1. Năm class đang gắn trên CVAT
 
-- Nhóm / ngày: …
-- Hai overlap clip: … / … (loại cảnh: …)
-- Nguồn guideline: Road v2.0, giữ nguyên taxonomy và quy tắc QCVN 41.
-- Vùng không gán (HUD, GPS, vùng không nhìn rõ): …
-
-## 4–5 lớp chính và lý do chọn
-
-| Lớp | Hình học / thuộc tính | Vì sao cần trong các clip của nhóm |
+| Class | Hình học / thuộc tính | Lý do chọn theo clip |
 |---|---|---|
-| `drivable` | `polygon` (+ `occluded`) | Bao phủ vùng mặt đường xe chạy được; đặc biệt cần cho cảnh hẻm, đường vạch mờ/không vạch và đường phố đông xe máy. |
-| `lane` | `polyline` (+ `style` / màu vạch, `occluded`) | Phủ cảnh đường có vạch rõ; theo dõi liên tục vạch kẻ đường qua các frame khi bị xe che khuất. |
-| `traffic_light` | `box` + màu (`color`, `occluded`) | Phủ cảnh giao lộ có đèn; theo dõi đèn tín hiệu và thay đổi trạng thái màu theo thời gian. |
-| `traffic_sign` | `box` (+ `occluded`, không phân nhóm) | Phủ cảnh đoạn nhiều biển; gộp chung mọi biển báo giao thông đường bộ thành một lớp `traffic_sign` duy nhất. |
-| `crosswalk` | `polygon` (+ `occluded`) | Xuất hiện nhiều ở giao lộ có đèn/đô thị; dễ bị xe cộ che khuất nên giúp kiểm tra quy tắc `occluded` và track. |
+| `lane` | polyline; `lane.style`: đơn/đôi; `lane.color`: trắng/vàng | Vạch rõ c01/c06/c10; hai thuộc tính cố định theo track. |
+| `road_curb` | polyline | Mép bó vỉa nhìn thấy giúp xác định ranh đường ở cảnh đô thị. |
+| `crosswalk` | polygon | Vạch qua đường tại cảnh giao lộ/đô thị c03/c08/c09. |
+| `traffic_light` | bbox chữ nhật; `traffic_light.color`: xanh/vàng/đỏ | Giao lộ c03/c08/c09; màu đèn có thể đổi theo thời gian. |
+| `traffic_sign` | bbox chữ nhật; `traffic_sign.group`: biển báo cấm / biển hiệu lệnh / biển báo nguy hiểm và cảnh báo / biển chỉ dẫn / biển phụ, biển viết bằng chữ | Nhiều biển c04/c07; không nhầm bảng hiệu/chữ chèn. |
 
-## Quy tắc video
+Tên class/geometry khớp CVAT: `lane`/polyline, `road_curb`/polyline, `crosswalk`/polygon, `traffic_light`/bbox, `traffic_sign`/bbox. Thuộc tính dropdown mới được thử trên Task 12/14; task khác chưa có. `traffic_sign.group` là đề xuất theo QCVN 41:2024, coach cần xác nhận trước khi đồng bộ. Giá trị mặc định để trống.
 
-1. ID ổn định: giữ cùng ID cho cùng một đối tượng vật lý xuyên suốt 20 frame của clip (kể cả khi bị che khuất tạm thời hoặc camera rung nhẹ); chỉ tạo ID mới nếu đối tượng bị che vượt ngưỡng tối đa rồi xuất hiện lại.
-2. Bị che: giữ track và đánh dấu `occluded` khi đối tượng bị che khuất trên **20%** diện tích/chiều dài; tối đa **5 frame liên tiếp** (tương đương 1 giây ở 5 fps trong clip 4s / 20 frame). Nếu bị che hoàn toàn quá 5 frame liên tiếp hoặc không thể xác định vị trí thì kết thúc track (`outside`).
-3. Kết thúc / bắt đầu track mới: bắt đầu track ở frame đầu tiên đối tượng xuất hiện rõ trong khung hình; kết thúc track (`outside`) khi đối tượng biến mất hoàn toàn và không còn xuất hiện trong các frame về sau (hoặc bị che quá 5 frame liên tiếp).
-4. Thuộc tính theo thời gian (màu đèn, kiểu/màu vạch): chỉ cập nhật thuộc tính khi trạng thái thực tế ngoài đời thay đổi (ví dụ đèn chuyển pha `red → green → yellow`, vạch đổi nét đứt ↔ nét liền hoặc màu trắng ↔ vàng) để tránh lỗi flicker (`A→B→A`); `traffic_sign` gộp chung một lớp, không gán thuộc tính nhóm. Nếu bị chói/che ở frame lẻ, giữ nguyên giá trị thuộc tính trước đó.
-5. Hình học và nội suy keyframe: dùng interpolation trong CVAT bằng cách đặt keyframe ở frame đầu, frame cuối và định kỳ mỗi **3–5 frame** (hoặc dày hơn khi xe rẽ/tốc độ cao); giữ **cùng loại hình học và cùng số lượng điểm** giữa các keyframe của `polyline`/`polygon` để nội suy tuyến tính mượt, không bị xoắn hoặc nhảy điểm `>10 px` giữa hai frame liền kề.
+## 2. Năm quy tắc track
 
-## Ca còn chưa rõ
+1. **Giữ ID:** một track mỗi instance; giữ ID khi còn nhận diện cùng đối tượng. Không tạo shape rời từng frame.
+2. **Bị che:** bật trạng thái `occluded` nếu che >20% nhưng instance còn nhận diện; vẽ phần thấy được. Giữ tối đa 5 frame liên tiếp bị che hoàn toàn.
+3. **Bắt đầu/kết thúc:** bắt đầu khi thấy rõ; đặt `outside` khi rời hình hoặc khuất hoàn toàn quá 5 frame. Nếu trở lại sau ngưỡng, tạo ID mới.
+4. **Thuộc tính:** chỉ đổi theo trạng thái thật. Màu đèn có thể đổi; kiểu/màu vạch và nhóm biển giữ nguyên. Chói/che không phải đổi thuộc tính; không đoán.
+5. **Keyframe:** đặt lúc đầu, mỗi 3–5 frame và khi hình học đổi mạnh. Giữ loại hình học, thứ tự/số điểm; kiểm nội suy, sửa lệch/nhảy >10 px.
 
-- [clip + frame] …
-- [clip + frame] …
+## 3. Vùng không gán và ca cần log
+
+Không gán HUD/GPS, chữ giờ/tốc độ chèn, nắp capo, vết bẩn/phản chiếu kính, watermark, bảng hiệu, xe/người hoặc lớp ngoài năm class đã chọn.
+
+- c02/c05: ranh bó vỉa với mép đường/lề/chỗ đỗ không rõ.
+- c02/c08 overlap: xe che lane/crosswalk; giữ hay kết thúc ID?
+- c01 ban đêm/chói: màu đèn không rõ.
+- `traffic_sign.group`: biển mờ/nhỏ khó phân nhóm; cần coach phân xử.
+
+Log clip/frame, người gán, cách hiểu và lý do tại [`edge_cases.csv`](edge_cases.csv). Chỉ sửa v1 sau khi coach duyệt form.
+
+## 4. Pilot và tự kiểm tra
+
+Gán thử ≥3 frame khác nhau, mỗi người một frame; đủ 4 frame nếu cả nhóm tham gia, gồm frame khó ở c02/c08. CVAT đang ở mode `annotation`; cần task video/Track mode để thử track và nội suy. Ghi điểm phân vân vào edge-case log.
+
+**Tự kiểm tra:** Quy tắc nào khiến hai người có thể gán khác nhau? Thử frame overlap khó nhất và ghi câu hỏi trước khi chốt v0.
