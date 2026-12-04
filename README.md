@@ -111,6 +111,8 @@ Tạo task CVAT từ từng thư mục `frames/cXX` theo thứ tự tên file. V
 
 **Vai Round 1:** Data lead (một annotator kiêm) giữ nguồn/clip/task; annotator gán độc lập cả hai overlap clip trên task riêng trước, rồi mới làm clip riêng; Reviewer kiểm chéo và chuẩn bị team-gold; Guideline owner giữ v0/v1, form và changelog. Round 2 đổi vai. Mọi thay đổi quy tắc phải qua form, không sửa miệng.
 
+Phân công theo thành viên của nhóm trong [TEAM_ASSIGNMENT.md](TEAM_ASSIGNMENT.md).
+
 Nếu Task 0 đến 10:05 có 8–9 clip hợp lệ, giữ 2 overlap và ghi ngoại lệ; dưới 8 thì dùng bộ dự phòng coach (điểm thu thập tối đa 3/10). Nếu trễ Task 3 quá 5 phút, giảm clip riêng, không giảm overlap hoặc bỏ Task 4/5.
 
 ## 5. Nhiệm vụ, file và cách ghi kết quả
@@ -231,3 +233,4 @@ Các mẫu trong `templates/` có thể sao chép và điền; không coi dòng 
 ## 10. Exit ticket và retro
 
 Cuối buổi, mỗi người làm 3 câu qua form lớp: tính F1 từ số nhãn khớp, đếm flicker trong một chuỗi thuộc tính, và chọn nguồn video hợp lệ. Retro gồm: chỉ số nào làm nhóm bất ngờ nhất; quy tắc nào thay đổi nhiều nhất v0→v1; điều gì nhóm sẽ làm khác khi thu thập lại dữ liệu.
+
