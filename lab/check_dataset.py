@@ -128,10 +128,11 @@ def check_dataset(root: str | Path = ".", *, team: str, expected_clips: int = 10
             permission_pending = any(marker in normalized_licence for marker in (
                 "pending", "not confirmed", "not verified", "not recorded",
                 "chua xac nhan", "chua xac minh", "chua duoc xac nhan",
+                "chua co minh chung phan hoi chap thuan",
             ))
             permission_confirmed = any(marker in normalized_licence for marker in (
                 "permission confirmed", "permission granted", "permission received",
-                "da xin phep", "chu kenh dong y", "da xac nhan", "dong y dung noi bo",
+                "chu kenh dong y", "da xac nhan", "dong y dung noi bo",
             ))
             if permission_pending or not permission_confirmed:
                 findings.append(("QCD-25", clip_id,

@@ -33,7 +33,7 @@ Theo hướng dẫn bài lab, bộ dữ liệu gồm **10 clip × 20 frame = 200
 - **Đoạn nhiều biển báo (2):** `c04`, `c07`
 
 Hai **overlap clip** được chọn là **`c02`** (đường không có vạch rõ) và **`c08`** (giao lộ có đèn).
-- **Nguồn dữ liệu:** Toàn bộ 10 clip đã được ghi nhận việc xin phép chủ kênh dưới phần bình luận (like và theo dõi kênh) để dùng nội bộ trong lớp học tại [`sources.csv`](sources.csv). Nhóm cần lưu ảnh chụp minh chứng trong Drive khi nộp để phục vụ kiểm tra `QCD-25`.
+- **Nguồn dữ liệu:** [`sources.csv`](sources.csv) ghi lại 10 clip YouTube và việc xin phép qua bình luận. Theo `Lab_Day_20.html`, video online cần giấy phép Creative Commons; chưa có giấy phép CC hoặc coach xác nhận ngoại lệ owner permission, nên QCD-25 vẫn đang chờ xác minh và chưa được xem là đạt.
 - **Phân công thành viên & Task CVAT:** Chi tiết vai trò 4 thành viên, danh sách 10 clip và cặp overlap Round 1 (`c02`: Task 13/17; `c08`: Task 10/14) được cập nhật tại [`TEAM_ASSIGNMENT.md`](TEAM_ASSIGNMENT.md).
 - **Bộ 5 lớp nhãn (theo Road v2.0):** `lane` (polyline), `road_curb` (polyline), `crosswalk` (polygon), `traffic_light` (rectangle), `traffic_sign` (rectangle). Không gán xe, người, bảng hiệu cửa hàng hay chữ chèn. Chi tiết xem tại [`templates/guideline_v0.md`](templates/guideline_v0.md).
 

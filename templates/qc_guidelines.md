@@ -8,7 +8,7 @@ Tài liệu này hướng dẫn cách thực hiện kiểm tra chất lượng (
 
 - **Mục tiêu:** Đảm bảo dữ liệu đầu vào hợp lệ về nguồn gốc/quyền riêng tư và nhãn tracking trên video đạt độ chính xác, nhất quán trước khi chốt giao nộp (`Release`).
 - **Phân công kiểm tra:**
-  - **Round 1:** Reviewer kiểm chéo các clip riêng, ghi nhận lỗi theo mã QC vào phiếu kiểm, **không tự ý sửa nhãn thay Annotator**. Với 2 overlap clip (`c01`, `c02`), Reviewer không xem bài làm của 2 annotator trước khi họ hoàn tất export.
+  - **Round 1:** Reviewer kiểm chéo các clip riêng, ghi nhận lỗi theo mã QC vào phiếu kiểm, **không tự ý sửa nhãn thay Annotator**. Với 2 overlap clip (`c02`, `c08`), Reviewer không xem bài làm của 2 annotator trước khi họ hoàn tất export.
   - **Round 2 (sau khi đổi vai):** Reviewer mới chịu trách nhiệm chốt `team-gold`, thực hiện kiểm mẫu **QC 2 (tối thiểu 60 nhãn)** trên các clip riêng và rà soát toàn bộ lỗi dữ liệu.
 - **Nguyên tắc công cụ:** Các script tự động (`check_dataset`, `check_tracks`, `gold_compare`) chỉ đóng vai trò **gắn cờ gợi ý**. Người làm QC bắt buộc phải **mở video/frame xem trực tiếp** để xác nhận lỗi thực tế (ví dụ phân biệt rung camera với lỗi nhảy điểm).
 
@@ -20,7 +20,7 @@ Thực hiện trước khi đưa ảnh lên CVAT (Task 0) và kiểm tra lại l
 
 | Mã QC | Mức độ | Nội dung kiểm tra cụ thể | Cách kiểm tra |
 |---|---|---|---|
-| **QCD-25** | **Nặng (Critical)** | Mỗi clip trong `sources.csv` phải có nguồn hợp lệ (tự quay không phải người lái, dashcam có sự đồng ý, hoặc Creative Commons), đầy đủ URL/chủ sở hữu và giấy phép. | Chạy `python -m lab.check_dataset` + Reviewer đọc rà lại cột `source_type`, `licence_or_consent`. |
+| **QCD-25** | **Nặng (Critical)** | Mỗi clip trong `sources.csv` phải có nguồn hợp lệ: `tu_quay`, `dashcam_nguoi_than` có đồng ý, hoặc video online ghi rõ Creative Commons CC BY/tương đương; đủ URL/chủ sở hữu và giấy phép/đồng ý. Việc gửi bình luận xin phép không tự chứng minh giấy phép CC; lưu ảnh chụp phản hồi/giấy phép làm minh chứng. | Chạy `python -m lab.check_dataset` + Reviewer đối chiếu `source_type`, `licence_or_consent` và minh chứng. Nếu cần ngoại lệ `owner_permission` cho video online, phải có coach xác nhận trước khi Release. |
 | **QCD-26** | **Chính (Major)** | Không gán nhãn lên biển số xe, mặt người, thông tin GPS. Mọi hình ảnh đưa ra ngoài Drive riêng của nhóm (vào slide, form đề xuất, báo cáo) **bắt buộc phải làm mờ biển số/mặt người và che GPS**. | **Kiểm tra thủ công 100%** toàn bộ ảnh minh họa trước khi chia sẻ. |
 | **QCD-27** | **Nhẹ (Minor)** | Đúng 20 frame/clip, chiều rộng 1280 px, đặt tên đúng thứ tự `_001.jpg` … `_020.jpg`, không có frame trùng lặp byte hoặc mờ/chói hỏng hoàn toàn. | Chạy `python -m lab.check_dataset` và xem qua `contact_sheets/`. |
 
@@ -41,12 +41,12 @@ Dùng `python -m lab.check_tracks <file.xml>` để rà soát nhanh các dấu h
 - **Áp dụng cho từng loại thuộc tính:**
   - `traffic_light` (`color`): Chỉ đổi khi đèn thực sự chuyển pha (`red → green → yellow`). Nếu 1 frame lẻ bị chói nắng hoặc dây điện che không nhìn rõ màu, giữ nguyên màu của frame trước đó.
   - `lane` (`style` / màu vạch): Chỉ đổi khi vạch chuyển từ nét đứt sang nét liền hoặc trắng sang vàng.
-  - `traffic_sign`: Đã thống nhất **gộp chung thành một lớp duy nhất**, không phân loại thuộc tính `group` (không cần kiểm thuộc tính nhóm biển).
+  - `traffic_sign` (`group`): Nhóm biển theo QCVN 41:2024 là thuộc tính tĩnh, giữ nguyên suốt track; phải điền giá trị hợp lệ theo guideline v0. Không bỏ thuộc tính `group`.
 
 ### 3.3. `QCV-23` — Độ mượt hình học & Nội suy keyframe (Mức: Nhẹ / Minor)
 - **Yêu cầu:** Đường vẽ (`polyline`) hoặc vùng (`polygon`) không bị nhảy đột ngột **quá 10 px** giữa 2 frame liên tiếp (nếu không phải do chuyển động thật của xe quay).
 - **Cách kiểm tra trên CVAT:**
-  - Kiểm tra các frame trung gian được tạo từ **interpolation**: đảm bảo hai keyframe liên tiếp giữ **cùng số lượng điểm** để polygon/polyline (`drivable`, `lane`, `crosswalk`) không bị xoắn hoặc biến dạng.
+  - Kiểm tra các frame trung gian được tạo từ **interpolation**: đảm bảo hai keyframe liên tiếp giữ **cùng số lượng điểm** để polyline/polygon (`road_curb`, `lane`, `crosswalk`) không bị xoắn hoặc biến dạng.
   - Với khung `box` (`traffic_light`, `traffic_sign`), hộp phải ôm sát viền vật thể, không dư quá rộng khi xe tiến lại gần.
 
 ### 3.4. `QCV-24` — Vòng đời Track & Che khuất `occluded` (Mức: Chính / Major)
@@ -59,14 +59,14 @@ Dùng `python -m lab.check_tracks <file.xml>` để rà soát nhanh các dấu h
 
 ## 4. Điểm cần soi kỹ theo từng lớp trên Đường phố Việt Nam
 
-1. **`drivable` (polygon):**
-   - Kiểm tra tại **hẻm nhỏ / đường không vạch**: vùng `drivable` không được lấn lên vỉa hè, bậc thềm nhà dân hoặc vùng xe đỗ cố định sát lề.
-   - Với xe máy/ô tô đang lưu thông trên mặt đường: không khoét lỗ xung quanh xe đang chạy, vẫn phủ mặt đường liên tục và bật `occluded` nếu bị che quá 20%.
+1. **`road_curb` (polyline):**
+   - Project không có lớp `drivable`; không tạo nhãn vùng mặt đường. Tại **hẻm nhỏ / đường không vạch**, vẽ `road_curb` dọc chân bó vỉa tiếp giáp mặt đường theo guideline hiện hành; không kéo đường sang bậc thềm hay khu vực ngoài lề.
+   - Khi xe máy/ô tô che khuất đường biên, giữ đúng hình học phần nhìn thấy và dùng `occluded` theo ngưỡng của guideline.
 2. **`lane` (polyline):**
    - Với đoạn vạch mờ hoặc đứt quãng tại giao lộ: đối chiếu đúng quy tắc trong `guideline_v0` (không tự ý vẽ nối suy đoán nếu vạch đã biến mất hoàn toàn trong giao lộ).
 3. **`traffic_light` (box + màu):**
    - Chú ý cụm đèn mũi tên, đèn dành riêng cho xe máy hoặc đèn bị tán cây/dây điện che một phần ở ngã tư Việt Nam.
-4. **`traffic_sign` (box, không phân nhóm):**
+4. **`traffic_sign` (box + `group`):**
    - Kiểm tra để chắc chắn annotator **không gắn nhầm** biển quảng cáo, bảng hiệu cửa hàng, băng rôn bên đường vào lớp `traffic_sign`.
    - Biển quá nhỏ ở xa bị mờ nhòe khi resize về 1280 px thuộc *vùng không gán* thì không chấm thiếu nhãn nếu đã quy định trong guideline.
 5. **`crosswalk` (polygon):**
