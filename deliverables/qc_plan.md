@@ -1,6 +1,6 @@
 # Kế hoạch QC chung — Day 20
 
-Tài liệu này mô tả quy trình chung của lớp; không phải báo cáo trạng thái teamA. TeamA hiện có 10 task CVAT ở Annotation mode, 200 frame, không có overlap độc lập; trạng thái thật, phân công và các ngoại lệ nằm trong [TEAM_ASSIGNMENT.md](../TEAM_ASSIGNMENT.md), [Guideline v0 teamA](guideline_v0.md), [báo cáo pre-label](prelabel_report.md) và [README deliverables](README.md). Không dùng checklist track/IAA dưới đây để suy ra trạng thái teamA.
+Tài liệu này mô tả quy trình chung của lớp; không phải báo cáo kết quả QC teamA. TeamA hiện có 12 task CVAT ở Annotation mode trên 200 frame duy nhất, với hai cặp overlap: c02 Task 2/13 và c08 Task 10/14. Trạng thái thật, phân công và ngoại lệ nằm trong [TEAM_ASSIGNMENT.md](../TEAM_ASSIGNMENT.md), [Guideline v0 teamA](guideline_v0.md), [báo cáo pre-label](prelabel_report.md) và [README deliverables](README.md). Không dùng checklist track/IAA dưới đây để suy ra kết quả teamA.
 
 Ngưỡng và mã lỗi chung theo README, `templates/qc_codes.csv`, `templates/decision.md` và `lab/gold_compare.py`. Chỉ ghi số liệu/coach approval sau khi có bằng chứng thực tế.
 

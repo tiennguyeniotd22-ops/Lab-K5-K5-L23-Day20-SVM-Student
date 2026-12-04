@@ -22,7 +22,7 @@ Tài liệu này mô tả file và hành vi mong muốn của các script trong 
 ### `check_dataset.py`
 
 - Mặc định mong 10 dòng nguồn/clip và 20 frame mỗi clip; cho phép coach truyền `--expected-clips 8` nếu áp dụng ngoại lệ lúc 10:05.
-- Kiểm cột `sources.csv`, số clip, `clip_id` duy nhất, cặp (`video_file`, `start_time`) duy nhất (cùng video được dùng ở các mốc khác nhau), source_type, URL/chủ xe, license/consent, metadata video gốc 720p+, số overlap theo `--expected-overlaps` (mặc định 2), tối thiểu 2 clip trong từng loại cảnh, frame count, basename/thứ tự 001…020, JPEG, width 1280 và duplicate file byte. Cấu hình teamA hiện tại truyền `--expected-overlaps 0`.
+- Kiểm cột `sources.csv`, số clip, `clip_id` duy nhất, cặp (`video_file`, `start_time`) duy nhất (cùng video được dùng ở các mốc khác nhau), source_type, URL/chủ xe, license/consent, metadata video gốc 720p+, số overlap theo `--expected-overlaps` (mặc định 2), tối thiểu 2 clip trong từng loại cảnh, frame count, basename/thứ tự 001…020, JPEG, width 1280 và duplicate file byte. Cấu hình teamA hiện tại truyền `--expected-overlaps 2` cho c02/c08.
 - Mã lỗi: QCD-25 cho nguồn/giấy phép; QCD-27 cho số lượng, metadata, tên/thứ tự/kích thước/duplicate. QCD-26 là kiểm tra thủ công và phải được nêu trong báo cáo.
 - Nguồn không được phép phải loại/thay; thiếu thông tin nguồn giữ trạng thái Hold. Script không có khả năng xác nhận video thật sự là CC hoặc phát hiện người đang lái.
 
@@ -50,7 +50,7 @@ Tài liệu này mô tả file và hành vi mong muốn của các script trong 
 - Nhận hai CVAT XML cho một cặp annotator trên một overlap clip; XML image-mode đo đồng thuận theo shape/frame, không báo ID switch/flicker temporal.
 - Match trong cùng label, mỗi hình chỉ ghép một hình ở frame đó; box IoU chính xác, polygon raster 4 px, polyline điểm gần nhau trong dung sai 5 px; mặc định threshold 0.5.
 - Báo F1 theo lớp/micro, Cohen's κ thuộc tính trên cặp khớp, polyline deviation px, ID-switch mapping, và dấu hiệu flicker A→B→A của file reference.
-- Chỉ chạy khi có hai export độc lập trên cùng clip. Quy trình chung dùng hai overlap clip; teamA hiện không có overlap độc lập và ghi IAA là N/A.
+- Chỉ chạy khi có hai export độc lập trên cùng clip. TeamA dùng c02 Task 2/13 và c08 Task 10/14; ghi rõ hai task trong mỗi cặp cùng bắt đầu từ pre-label model. Image mode không có ID switch/flicker thời gian.
 
 ### `check_tracks.py`
 
@@ -83,4 +83,4 @@ Tài liệu này mô tả file và hành vi mong muốn của các script trong 
 
 `source_type` chấp nhận `tu_quay`, `dashcam_nguoi_than`, `creative_commons` hoặc `owner_permission`. Với `owner_permission`, chỉ ghi nhận khi người dùng xác nhận đã được chủ kênh cho phép; ghi chi tiết/bằng chứng cấp quyền vào `note`.
 
-Source types: `tu_quay`, `dashcam_nguoi_than`, `creative_commons`, `owner_permission`. Scene categories: giao lộ có đèn, đường có vạch rõ, hẻm/vạch mờ/không vạch, đoạn nhiều biển; mỗi loại tối thiểu hai clip. Số overlap do cấu hình dataset chỉ định; quy trình chung mặc định hai, teamA hiện tại bằng không sau khi gộp job trùng.
+Source types: `tu_quay`, `dashcam_nguoi_than`, `creative_commons`, `owner_permission`. Scene categories: giao lộ có đèn, đường có vạch rõ, hẻm/vạch mờ/không vạch, đoạn nhiều biển; mỗi loại tối thiểu hai clip. Số overlap do cấu hình dataset chỉ định; quy trình chung mặc định hai, teamA hiện tại có hai cặp trên c02 (Task 2/13) và c08 (Task 10/14).

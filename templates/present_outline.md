@@ -2,7 +2,7 @@
 
 1. **Dữ liệu + pre-label:** nguồn, 4 loại cảnh, số clip bị loại, model, accept/edit/delete/missed.
 2. **Quy trình + vai:** người làm gì, overlap độc lập (nếu có), cách đổi vai round 2.
-3. **Đồng thuận:** F1, kappa, ID switch, flicker trước/sau guideline v1; nếu không có overlap, nêu IAA là N/A.
+3. **Đồng thuận:** F1/kappa trên đúng clip overlap; chỉ báo ID switch/flicker khi có video tracks. Với teamA, so c02 Task 2/13 và c08 Task 10/14, ghi rõ hai bên dùng chung pre-label khởi đầu.
 4. **Hai edge case:** clip/frame, mã form, coach duyệt gì.
 5. **QA + bài học:** Release/Hold/Rework, mẫu ≥60, lỗi QCV/QCD, rủi ro còn lại.
 

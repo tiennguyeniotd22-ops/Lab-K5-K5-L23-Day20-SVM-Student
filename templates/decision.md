@@ -6,7 +6,7 @@ Mẫu kiểm: … nhãn (≥ 60) · lỗi nặng: … · lỗi chính: …% · l
 
 Đồng thuận IAA (nếu có overlap độc lập): F1 … → … · Cohen's κ … → … · ID switch … → …
 
-Với teamA theo cấu hình hiện tại, IAA là **N/A** vì mỗi clip chỉ có một task; không điền số liệu đồng thuận.
+Với teamA, IAA chờ export độc lập cho c02 (Task 2/13) và c08 (Task 10/14). Hai task trong mỗi cặp có cùng pre-label model ban đầu; ghi rõ giới hạn này khi báo cáo.
 
 Quyết định: **Release / Hold / Rework** — lý do: …
 

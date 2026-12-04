@@ -1,6 +1,6 @@
 # Báo cáo pre-label — teamA
 
-**Trạng thái:** đã chạy đủ 200 frame và import vào 10 task CVAT. Có 2.126 shape nháp đã được đối chiếu với XML nguồn và số lượng trong cơ sở dữ liệu CVAT. Chưa có shape nào được reviewer/annotator xác nhận; đây không phải ground truth và chưa có acceptance metrics.
+**Trạng thái:** model chạy trên 200 frame duy nhất và tạo 2.126 shape nháp. Đã import vào 10 task clip gốc, sau đó sao chép task 2 và 10 thành hai task overlap; CVAT hiện có 2.474 shape trên 12 task (348 shape lặp lại nguyên trạng ở hai bản sao). Số lượng đã đối chiếu với XML/backup và database. Chưa có shape nào được reviewer/annotator xác nhận; đây không phải ground truth và chưa có acceptance/IAA metrics.
 
 ## Mô hình và bộ lọc
 
@@ -25,23 +25,27 @@ Mask2Former ban đầu tạo 2.406 shape: 1.066 lane, 681 road_curb, 22 crosswal
 | `traffic_light` | 48 | Bounding box mask → rectangle |
 | `traffic_sign` | 49, 50 | Bounding box mask → rectangle |
 
-## Shape đã import theo task
+## Shape trong CVAT theo task
 
 | STT | Job/Task ID | Tên Task | Frame | lane | road_curb | crosswalk | traffic_light | traffic_sign | Tổng |
 |---:|---:|---|---:|---:|---:|---:|---:|---:|---:|
 | 01 | 1 | `01_teamA_c01_vutuyettrinh` | 20 | 108 | 60 | 2 | 0 | 73 | 243 |
-| 02 | 2 | `02_teamA_c02_vutuyettrinh` | 20 | 46 | 130 | 0 | 2 | 34 | 212 |
+| 02a | 2 | `02_teamA_c02_vutuyettrinh` | 20 | 46 | 130 | 0 | 2 | 34 | 212 |
+| 02b | 13 | `02b_teamA_c02_luonghoangbaotran_overlap` | 20 | 46 | 130 | 0 | 2 | 34 | 212 |
 | 03 | 4 | `03_teamA_c03_vutuyettrinh` | 20 | 24 | 87 | 11 | 5 | 35 | 162 |
 | 04 | 5 | `04_teamA_c04_vutuyettrinh` | 20 | 99 | 70 | 9 | 77 | 160 | 415 |
 | 05 | 6 | `05_teamA_c05_letrungsang` | 20 | 0 | 57 | 0 | 0 | 11 | 68 |
 | 06 | 7 | `06_teamA_c06_letrungsang` | 20 | 133 | 77 | 0 | 2 | 4 | 216 |
 | 07 | 8 | `07_teamA_c07_letrungsang` | 20 | 110 | 68 | 0 | 7 | 35 | 220 |
-| 08 | 10 | `08_teamA_c08_letrungsang` | 20 | 0 | 48 | 0 | 46 | 42 | 136 |
+| 08a | 10 | `08_teamA_c08_letrungsang` | 20 | 0 | 48 | 0 | 46 | 42 | 136 |
+| 08b | 14 | `08b_teamA_c08_nguyenanhtien_overlap` | 20 | 0 | 48 | 0 | 46 | 42 | 136 |
 | 09 | 11 | `09_teamA_c09_luonghoangbaotran` | 20 | 78 | 57 | 0 | 42 | 56 | 233 |
 | 10 | 12 | `10_teamA_c10_nguyenanhtien` | 20 | 188 | 27 | 0 | 4 | 2 | 221 |
-| **Tổng** |  |  | **200** | **786** | **681** | **22** | **185** | **452** | **2.126** |
+| **Tổng CVAT (12 task)** |  |  | **240** | **832** | **859** | **22** | **233** | **528** | **2.474** |
 
-Import vào CVAT dùng XML `CVAT for images 1.1` ở chế độ `append`. Trước import, cả 10 task đều không có annotation. Sau import, số `LabeledShape` từng task khớp tổng box/polygon/polyline trong XML; không phát sinh track, tag hoặc image annotation. Task ID 1 đã được thử trước; 9 task còn lại được nạp lần lượt và kiểm số lượng sau mỗi lần.
+Model chỉ chạy một lần trên 10 clip/200 frame; Task 13 và 14 là backup-copy của Task 2 và 10, gồm cùng 20 frame, 5 class và cùng pre-label. Task 2/13 là overlap c02 (Trinh/Trân); Task 10/14 là overlap c08 (Sang/Tiến). Hai người trong mỗi cặp không được xem/chia sẻ chỉnh sửa cho tới khi cả hai export xong. Báo cáo IAA phải nêu pre-label chung, vì điều này có thể làm tăng tương đồng.
+
+XML gốc được import ở định dạng `CVAT for images 1.1`, chế độ `append`, vào 10 task khi chúng còn trống. Sau đó hai task bản sao được tạo từ backup task để giữ đúng media, label và pre-label. Sau import/copy, số `LabeledShape` từng task khớp XML/backup; không phát sinh track, tag hoặc image annotation.
 
 ## Điểm cần reviewer chú ý
 
@@ -51,7 +55,7 @@ Import vào CVAT dùng XML `CVAT for images 1.1` ở chế độ `append`. Trư�
 - c01 là ban đêm. Rà đứt đoạn/nhầm lane với mép đường; không nối qua vùng bị che.
 - Các shape khác của curb, crosswalk, đèn và biển cũng phải đối chiếu từng frame. Ghi `accept`, `edit`, `delete` cho shape pre-label và ghi `missed` riêng cho đối tượng bị bỏ sót.
 
-Đã xem preview grid của đủ 10 clip ở mức rà soát tổng quan; việc này không thay thế rà từng shape/frame. Chưa tính tỷ lệ accept/edit/delete/missed. Sau khi người gán sửa và export lại CVAT, so với XML ban đầu bằng `lab.prelabel_acceptance` rồi cập nhật acceptance metrics.
+Đã xem preview grid của đủ 10 clip duy nhất ở mức rà soát tổng quan; việc này không thay thế rà từng shape/frame. Chưa tính tỷ lệ accept/edit/delete/missed hoặc IAA. Sau khi người gán sửa và export lại CVAT, so với XML ban đầu bằng `lab.prelabel_acceptance`; tính IAA trên đúng hai cặp overlap sau khi đủ export.
 
 ## File và giới hạn
 
@@ -60,4 +64,4 @@ Import vào CVAT dùng XML `CVAT for images 1.1` ở chế độ `append`. Trư�
 - Checkpoint Mapillary không có `Swin layernorm.weight/bias`; đã xác nhận weight dùng identity `1.0`, bias `0.0`. Buffer `relative_position_index` được bỏ qua. Đây không phải trọng số ngẫu nhiên, nhưng mọi shape vẫn cần con người duyệt.
 - Road v2.0 đầy đủ và enum chính thức chưa được đưa vào repository/CVAT. Không tự suy ra thuộc tính lane.style, lane.color hay traffic_light.color. `traffic_sign` là một lớp chung, không chia nhóm.
 - c05 đã được requester xác nhận có phép chủ kênh; quyền/giấy phép c01–c04 và c06–c10 vẫn cần xác minh trước khi chia sẻ hoặc nộp.
-- Task 3 và 9 đã bị xóa nên hiện không có overlap độc lập; IAA là N/A.
+- Job 3 và 9 cũ đã bị xóa; hai bản sao mới là Job/Task 13 (c02) và 14 (c08). IAA chờ hai export độc lập cho từng cặp.
