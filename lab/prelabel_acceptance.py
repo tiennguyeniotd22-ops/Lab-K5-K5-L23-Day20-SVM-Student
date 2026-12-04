@@ -95,7 +95,7 @@ def main() -> None:
     before = read_cvat(args.prelabel)
     after = read_cvat(args.reviewed)
     result = count_acceptance(before, after, args.match_score)
-    unit = "shape/frame instance" if before.annotation_mode == "annotation" or after.annotation_mode == "annotation" else "track"
+    unit = "track" if (before.has_tracks and after.has_tracks) else "shape/frame instance"
     c = result["counts"]
     summary = [(key, c[key], f'{c[key + "_rate"]:.1%}') for key in ("accept", "edit", "delete")]
     summary_headers = ["Hành động", "Số " + unit, "Tỷ lệ trên " + unit + " pre-label"]

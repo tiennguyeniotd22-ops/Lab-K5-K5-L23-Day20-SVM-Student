@@ -33,6 +33,7 @@ class VideoAnnotations:
     height: int | None = None
     labels: tuple[str, ...] = ()
     annotation_mode: str = "interpolation"
+    has_tracks: bool = True
 
     @property
     def tracks(self) -> dict[str, list[Shape]]:
@@ -129,7 +130,7 @@ def read_cvat(path: str | Path, *, interpolate: bool = True) -> VideoAnnotations
                                     node.get("label", "unknown"), {})
                 frames[frame].append(Shape(frame, shape.track_id, shape.label, shape.kind,
                                            shape.points, shape.attributes, shape.occluded, shape.outside))
-        return VideoAnnotations(frames, count, width, height, label_names, annotation_mode)
+        return VideoAnnotations(frames, count, width, height, label_names, annotation_mode, has_tracks=False)
 
     tracks = []
     for track_node in root.findall("track"):
@@ -171,7 +172,7 @@ def read_cvat(path: str | Path, *, interpolate: bool = True) -> VideoAnnotations
                     frames[frame].append(Shape(frame, start.track_id, start.label, start.kind,
                                                start.points, dict(current_attributes), start.occluded, False))
     return VideoAnnotations(frames, count, width, height, label_names,
-                            annotation_mode or "interpolation")
+                            annotation_mode or "interpolation", has_tracks=bool(tracks))
 
 
 def bbox(shape: Shape) -> tuple[float, float, float, float] | None:
@@ -353,7 +354,7 @@ def f1_counts(tp: int, expected: int, actual: int) -> tuple[float, float, float]
 
 
 def kappa(values: list[tuple[str, str]]) -> float | None:
-    if not values:
+    if not values or not any(a or b for a, b in values):
         return None
     observed = sum(a == b for a, b in values) / len(values)
     categories = {value for pair in values for value in pair}
@@ -413,9 +414,14 @@ def compare(reference: VideoAnnotations, candidate: VideoAnnotations, *, thresho
             attr_pairs.setdefault(f"{a.label}.{name}", []).append((a.attributes.get(name, ""), b.attributes.get(name, "")))
     kappas = {name: kappa(values) for name, values in attr_pairs.items()}
     transitions, flicker_events, flicker_transitions = flicker_summary(reference)
+    populated_ref_attrs = sum(
+        1 for shapes in reference.tracks.values() for shape in shapes
+        for value in shape.attributes.values() if value
+    )
     return {
         "frames_compared": math.ceil(max(reference.frame_count, candidate.frame_count) / max(1, sample_every)),
         "annotation_modes": (reference.annotation_mode, candidate.annotation_mode),
+        "has_tracks": (reference.has_tracks, candidate.has_tracks),
         "iou_threshold": threshold,
         "overall": total,
         "per_label": per_label,
@@ -423,7 +429,8 @@ def compare(reference: VideoAnnotations, candidate: VideoAnnotations, *, thresho
         "mean_polyline_deviation_px": (sum(polyline_distances) / len(polyline_distances)) if polyline_distances else None,
         "id_switches": switches,
         "reference_flicker": {"attribute_transitions": transitions, "reversal_events": flicker_events,
-                               "suspicious_transitions": flicker_transitions},
+                               "suspicious_transitions": flicker_transitions,
+                               "populated_attribute_values": populated_ref_attrs},
     }
 
 

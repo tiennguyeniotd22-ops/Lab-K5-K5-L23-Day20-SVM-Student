@@ -1,22 +1,26 @@
-# Báo cáo đồng thuận IAA — v0 → v1
+# Báo cáo đồng thuận (IAA) — mẫu ghi kết quả v0 → v1
 
-Chỉ điền báo cáo sau khi có hai export độc lập trên cùng clip và baseline phù hợp. TeamA hiện có 12/0 track ở c02 Task 2/13 và 3/2 ở c08 Task 10/14; các task vẫn ở mode `annotation`, nên chưa coi là IAA track hợp lệ.
+> **Lưu ý cho teamA:** Bản báo cáo có số liệu thực tế Round 1 (v0) hiện nằm tại [`deliverables/iaa_report.md`](../deliverables/iaa_report.md). File này là mẫu tham khảo chuẩn để điền và đối chiếu v0 → v1.
 
-Ghi kết quả riêng cho từng clip overlap, sau đó tóm tắt thay đổi. So v0 và v1 trên đúng hai clip, cùng frame, cùng người/định nghĩa team-gold.
+Ghi kết quả riêng cho từng overlap clip, sau đó tóm tắt thay đổi từ v0 sang v1 trên đúng hai clip, cùng số frame và cùng cặp annotator.
 
-| Phiên bản | Clip | Người A/B | Lớp | F1 (IoU ≥ 0.5) | Polyline px | Cohen's κ | ID switch | Flicker |
-|---|---|---|---|---:|---:|---:|---:|---:|
-| v0 | clip overlap 1 | … | … | … | … | … | … | … |
-| v0 | clip overlap 2 | … | … | … | … | … | … | … |
-| v1 | clip overlap 1 | … | … | … | … | … | … | … |
-| v1 | clip overlap 2 | … | … | … | … | … | … | … |
+## 1. Bảng tổng hợp v0 → v1
 
-## Ba điểm đồng thuận thấp nhất
+| Clip | Loại cảnh | Cặp annotator | Phiên bản | Micro F1 | Độ lệch polyline (px) | Cohen's κ | ID switch | Flicker |
+|---|---|---|---|---:|---:|---|---:|---|
+| `c02` | … | … vs. … | v0 | … | … | … | … | … |
+| `c02` | … | … vs. … | v1 | … | … | … | … | … |
+| `c08` | … | … vs. … | v0 | … | … | … | … | … |
+| `c08` | … | … vs. … | v1 | … | … | … | … | … |
+
+## 2. Ba điểm đồng thuận thấp nhất (ở v0)
 
 1. …
 2. …
 3. …
 
-## Diễn giải thay đổi v0 → v1
+## 3. Nhận xét cải thiện v0 → v1
 
-… Ghi cả chỉ số tăng/giảm và lý do trong guideline; không kết luận chỉ từ F1 tổng.
+- **Cải thiện rõ nhất:** …
+- **Bất đồng còn tồn tại:** …
+- **Liên kết tới các form đã duyệt:** …

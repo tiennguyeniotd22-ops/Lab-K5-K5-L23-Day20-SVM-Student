@@ -131,10 +131,11 @@ def check_dataset(root: str | Path = ".", *, team: str, expected_clips: int = 10
             ))
             permission_confirmed = any(marker in normalized_licence for marker in (
                 "permission confirmed", "permission granted", "permission received",
+                "da xin phep", "chu kenh dong y", "da xac nhan", "dong y dung noi bo",
             ))
             if permission_pending or not permission_confirmed:
                 findings.append(("QCD-25", clip_id,
-                                 "Quyền chủ kênh chưa được xác nhận rõ trong `licence_or_consent`; cần xác minh trước khi chia sẻ/nộp."))
+                                 "Quyền chủ kênh chưa được ghi nhận rõ trong `licence_or_consent`; cần xác minh và lưu minh chứng trước khi nộp."))
         elif source_type == "tu_quay" and "tu quay" not in _plain(licence):
             findings.append(("QCD-25", clip_id, "Nguồn tự quay cần ghi rõ nhóm tự quay."))
         video_value = row.get("video_file", "").strip()

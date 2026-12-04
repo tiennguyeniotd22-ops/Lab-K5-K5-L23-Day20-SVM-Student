@@ -1,19 +1,17 @@
-# Guideline v1 — nhóm [mã nhóm]
+# Guideline v1 — teamA
 
-Giữ nguyên các class đã chọn ở guideline v0 và không thêm quy tắc trái Road v2.0/QCVN 41. Chỉ thêm cách xử lý đã có bằng chứng và được coach duyệt.
+Giữ nguyên 5 lớp nhãn đã chọn ở [`guideline_v0.md`](guideline_v0.md) và không thêm quy tắc trái với Road v2.0 hoặc QCVN 41:2024. Chỉ bổ sung hoặc điều chỉnh các quy tắc đã có bằng chứng (clip/frame) và được coach duyệt qua Google Form (`Approve`).
 
-Đây là mẫu thay đổi, không phải quy tắc áp dụng ngay. Với teamA, dùng guideline trong guideline_v0.md cùng thư mục làm bản nền; đổi v0 → v1 chỉ khi có mã form và coach decision.
+## 1. Quy tắc đã cập nhật (v0 → v1)
 
-## Quy tắc đã cập nhật
-
-| Quy tắc v1 | Bằng chứng (clip/frame) | Mã form đã duyệt | Shape/track/nhãn bị ảnh hưởng |
+| Quy tắc v1 | Bằng chứng (clip/frame) | Mã form đã duyệt | Track / nhãn bị ảnh hưởng |
 |---|---|---|---|
-| … | … | CR-teamA-… | … |
+| … | … | `CR-teamA-…` | … |
 
-## Quy tắc không thay đổi
+## 2. Quy tắc giữ nguyên từ v0
 
 - …
 
-## Vùng không gán
+## 3. Vùng không gán (bổ sung lỗi dữ liệu loại D nếu có)
 
 - …

@@ -1,30 +1,34 @@
-# Thư mục nộp của nhóm
+# Thư mục sản phẩm nộp — teamA
 
-## Cấu hình teamA hiện tại — 2026-12-04
+Tài liệu này đối chiếu danh mục sản phẩm nộp theo mục **7. Sản phẩm nộp & mẫu** của hướng dẫn bài lab (`Lab_Day_20.html`). Gói nộp chính thức được đặt trên **thư mục Drive của nhóm**; repository GitHub chỉ lưu mã nguồn, báo cáo, biểu mẫu và các file XML đã ẩn thông tin máy chủ (không đẩy video gốc hay ảnh có biển số, mặt người, toạ độ GPS).
 
-- Có 12 Task/Job: 10 task cho 10 clip và hai task overlap. ID CVAT hiện tại là 1, 2, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14. Overlap c02 là Task 2/13; c08 là Task 10/14. Assignee được đặt ở cấp Task và ở hai Job overlap; xem TEAM_ASSIGNMENT.md.
-- API hiện có track ở Task 2 (12), 10 (3), 11 (5), 12 (4), 14 (2); task khác trống. Tất cả task vẫn ở mode `annotation`. Attribute pilot chỉ có trên Task 12/14.
-- Guideline vận hành hiện tại: guideline_v0.md. Mỗi Task có 20 ảnh rời ở mode annotation; export là CVAT for images 1.1.
-- Cả 12 Task dùng đúng 5 nhãn CVAT: lane/polyline, road_curb/polyline, crosswalk/polygon, traffic_light/bbox (rectangle), traffic_sign/bbox (rectangle). Attribute pilot đã cấu hình trên Task 12/14; các task khác chưa có.
-- Report pre-label ghi lại số liệu lịch sử trước lần dọn: 2.126 shape trên 200 frame duy nhất và 2.474 shape tính cả bản sao overlap. API hiện có track ở Task 2 (12), 10 (3), 11 (5), 12 (4), 14 (2). Chi tiết mô hình, revision, checkpoint SHA-256, ngưỡng và giới hạn ở prelabel_report.md; XML/preview nằm trên server tại /home/django/data/prelabel_runs/teamA/ensemble_v2/NN_cXX/.
-- c05 là nguồn duy nhất hiện có xác nhận quyền chủ kênh trong sources.csv. Xác minh các nguồn khác trước khi chia sẻ/nộp.
+## 1. Cấu trúc gói nộp trên Drive nhóm
 
-Tạo thư mục riêng trên Drive lớp theo mã nhóm. Dùng cấu trúc dưới đây; raw video và dữ liệu cá nhân chỉ lưu trong vùng Drive được lớp cho phép.
+```text
+teamA/
+├── sources.csv                  # Đủ 10 clip, ghi nhận nguồn và việc xin phép chủ kênh
+├── contact_sheet.jpg            # Ảnh tổng quan 10 clip
+├── contact_sheets/              # Contact sheet 20 frame cho từng clip (c01…c10)
+├── frames/                      # 10 clip × 20 ảnh JPG rộng 1280 px
+├── guideline_v0.pdf             # Xuất từ templates/guideline_v0.md
+├── guideline_v1.pdf             # Cập nhật sau khi coach duyệt form ở Task 5
+├── changelog.md                 # Nhật ký thay đổi v0 → v1 kèm mã form
+├── cvat_export/                 # File CVAT for video 1.1 của từng clip + team-gold
+├── iaa_report.md                # Đồng thuận v0 → v1 (đã có số liệu v0)
+├── prelabel_report.md           # Model, thống kê giữ/sửa/xoá/bỏ sót và 3 ca bỏ sót
+├── edge_cases.csv               # Ít nhất 5 ca khó (phân loại A–D)
+├── qc2_sheet.csv                # Phiếu QC 2 (≥ 60 nhãn thực tế đã kiểm)
+├── decision.md                  # Memo 5 dòng quyết định Release / Hold / Rework
+└── present.pdf                  # Khuôn 5 slide (ảnh đã làm mờ biển số, mặt người, che GPS)
+```
 
-    teamA/
-    ├── sources.csv
-    ├── contact_sheet.jpg
-    ├── contact_sheets/
-    ├── frames/                  # c01…c10, mỗi thư mục 20 ảnh JPG 1280×720
-    ├── guideline_v0.pdf
-    ├── guideline_v1.pdf
-    ├── changelog.md
-    ├── cvat_export/             # CVAT for images 1.1 cho mode annotation hiện tại
-    ├── iaa_report.md            # c02 Task 2/13 và c08 Task 10/14; điền sau hai export/cặp
-    ├── prelabel_report.md
-    ├── edge_cases.csv
-    ├── qc2_sheet.csv
-    ├── decision.md
-    └── present.pdf              # 5 slide, ảnh đã được làm mờ
+## 2. Trạng thái hiện có trong `deliverables/`
 
-Không commit video nguồn, frame có dữ liệu cá nhân, token CVAT hoặc mật khẩu vào repository công khai.
+| Tệp / thư mục | Trạng thái | Ghi chú |
+|---|---|---|
+| [`guideline_v0.md`](guideline_v0.md) | Trỏ về [`templates/guideline_v0.md`](../templates/guideline_v0.md) | Đủ 1 trang, 5 class, 5 quy tắc track; cần xuất `guideline_v0.pdf` khi nộp Drive. |
+| [`prelabel_report.md`](prelabel_report.md) | Đã có mô hình & thống kê lịch sử | Cần chạy `lab/run_prelabel_task2.sh` trên 1 clip riêng (`c03`), review ≥ 10 track/shape và điền bảng giữ/sửa/xoá/bỏ sót. |
+| [`task3_round1.md`](task3_round1.md) | Hoàn thiện cho 2 overlap clip | Kiểm kê 4 bản export độc lập `c02` (#13/#17) và `c08` (#10/#14). |
+| [`cvat_export/`](cvat_export/) | Đã có 4 XML overlap (đã ẩn IP server) | Cần bổ sung 8 clip riêng, Round 2 và `team-gold` sau Task 5–6. |
+| [`iaa_report.md`](iaa_report.md) + `iaa_c02_v0.*`, `iaa_c08_v0.*` | Hoàn thiện phần v0 | Đã sửa lỗi `κ = 1.000` giả trên thuộc tính rỗng và ghi nhận `ID switch = 0` từ thẻ `<track>`; chờ bổ sung IAA v1 sau Round 2. |
+| [`qc_plan.md`](qc_plan.md) | Sẵn sàng cho Task 6 | Quy trình lấy mẫu ≥ 60 nhãn, mã lỗi `QCV-21…24`, `QCD-25…27` và quy tắc quyết định QA. |

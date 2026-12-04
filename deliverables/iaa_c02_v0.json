@@ -1,0 +1,50 @@
+{
+  "frames_compared": 20,
+  "annotation_modes": [
+    "annotation",
+    "annotation"
+  ],
+  "has_tracks": [
+    true,
+    true
+  ],
+  "iou_threshold": 0.5,
+  "overall": {
+    "expected": 55,
+    "actual": 57,
+    "matched": 38,
+    "precision": 0.6666666666666666,
+    "recall": 0.6909090909090909,
+    "f1": 0.6785714285714286
+  },
+  "per_label": {
+    "lane": {
+      "expected": 15,
+      "actual": 17,
+      "matched": 1,
+      "precision": 0.058823529411764705,
+      "recall": 0.06666666666666667,
+      "f1": 0.0625
+    },
+    "road_curb": {
+      "expected": 40,
+      "actual": 40,
+      "matched": 37,
+      "precision": 0.925,
+      "recall": 0.925,
+      "f1": 0.925
+    }
+  },
+  "attribute_kappa": {
+    "lane.color": null,
+    "lane.style": null
+  },
+  "mean_polyline_deviation_px": 7.282050637144236,
+  "id_switches": 0,
+  "reference_flicker": {
+    "attribute_transitions": 0,
+    "reversal_events": 0,
+    "suspicious_transitions": 0,
+    "populated_attribute_values": 0
+  }
+}

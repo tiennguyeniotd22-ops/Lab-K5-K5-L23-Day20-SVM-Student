@@ -1,21 +1,21 @@
-# Memo quyết định QA
+# Memo quyết định QA — teamA
 
-Nhóm: … · Guideline: v1 · Ngày: … · Dữ liệu: … clip / … frame (… tự quay, … Creative Commons)
+Nhóm: teamA · Guideline: v1 · Ngày: … · Dữ liệu: 10 clip / 200 frame (xin phép chủ kênh dùng nội bộ)
 
-Mẫu kiểm: … nhãn (≥ 60) · lỗi nặng: … · lỗi chính: …% · lỗi nhẹ: … · lỗi dữ liệu QCD-25…27: …
+Mẫu kiểm: … nhãn (≥ 60) · lỗi nặng: … · lỗi chính: …% · lỗi nhẹ: … · lỗi dữ liệu (`QCD-25…27`): …
 
-Đồng thuận IAA (nếu có overlap độc lập): F1 … → … · Cohen's κ … → … · ID switch … → …
-
-Trạng thái teamA hiện tại: Task 2/13 có 12/0 track; Task 10/14 có 3/2. Tất cả task vẫn ở mode `annotation`; chưa báo cáo IAA cho tới khi cấu hình Track/Interpolation mode, baseline c02 được xử lý và có đủ export độc lập.
+Đồng thuận (2 overlap clip `c02`, `c08`): F1 `0.679` / `0.200` → … · Cohen's κ N/A → … · ID switch `0` / `0` → …
 
 Quyết định: **Release / Hold / Rework** — lý do: …
 
 Rủi ro còn lại: …
 
-## Quy tắc áp dụng
+---
 
-1. Mẫu dưới 60 nhãn: kiểm thêm cho đủ.
-2. Có lỗi nặng: Rework; riêng QCD-25 thiếu thông tin nguồn: Hold. Nguồn không được phép: loại/thay clip rồi kiểm lại.
-3. Lỗi chính vượt 5% số nhãn kiểm: Rework.
-4. Còn ca chưa rõ chờ coach duyệt: Hold.
-5. Còn lại: Release.
+## Quy tắc quyết định (xét đúng theo thứ tự trong `Lab_Day_20.html`)
+
+1. Mẫu kiểm `< 60` nhãn → kiểm thêm cho đủ.
+2. Có từ `1` lỗi nặng trở lên → **Rework** *(riêng `QCD-25` do thiếu thông tin/minh chứng nguồn → **Hold**; nguồn không hợp lệ → loại/thay clip rồi kiểm lại)*.
+3. Lỗi chính vượt `5%` số nhãn đã kiểm → **Rework**.
+4. Còn ca chưa rõ đang chờ coach duyệt (hoặc còn lỗi `QCD-26`/`QCD-27` chưa sửa) → **Hold**.
+5. Đạt toàn bộ điều kiện trên → **Release**.

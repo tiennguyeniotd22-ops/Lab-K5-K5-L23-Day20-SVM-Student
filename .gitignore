@@ -3,14 +3,21 @@ raw/
 frames/
 contact_sheet.jpg
 contact_sheets/
-cvat_export/
+/cvat_export/
 dataset_check.md
-iaa_*.md
-iaa_*.json
-prelabel_report.md
+/iaa_*.md
+/iaa_*.json
+/prelabel_report.md
 track_qc_report.md
 gold_compare.md
 __pycache__/
 *.py[cod]
 
+# Track curated team deliverables (reports and sanitized XML exports).
 !deliverables/prelabel_report.md
+!deliverables/iaa_report.md
+!deliverables/iaa_*.md
+!deliverables/iaa_*.json
+!deliverables/task3_round1.md
+!deliverables/cvat_export/
+!deliverables/cvat_export/*.xml

@@ -11,28 +11,35 @@ from .cvat_video import compare, markdown_table, read_cvat
 
 def render_report(reference_name: str, candidate_name: str, result: dict) -> str:
     reference_mode, candidate_mode = result["annotation_modes"]
-    has_tracks = reference_mode == candidate_mode == "interpolation"
+    has_tracks = all(result.get("has_tracks", (reference_mode == "interpolation", candidate_mode == "interpolation")))
     overall = result["overall"]
     rows = []
     for label, values in sorted(result["per_label"].items()):
         rows.append((label, values["expected"], values["actual"], values["matched"],
                      f'{values["precision"]:.3f}', f'{values["recall"]:.3f}', f'{values["f1"]:.3f}'))
-    attrs = [(name, "—" if value is None else f"{value:.3f}")
+    attrs = [(name, "N/A (chưa điền giá trị)" if value is None else f"{value:.3f}")
              for name, value in sorted(result["attribute_kappa"].items())]
     deviation = result["mean_polyline_deviation_px"]
     flicker = result["reference_flicker"]
     if has_tracks:
         id_switch_summary = str(result["id_switches"])
-        flicker_text = (f"{flicker['reversal_events']} chuỗi nghi vấn, "
-                        f"{flicker['suspicious_transitions']} chuyển tiếp")
+        if flicker.get("populated_attribute_values", 1) == 0:
+            flicker_text = "N/A (chưa điền giá trị thuộc tính trên file A)"
+        else:
+            flicker_text = (f"{flicker['reversal_events']} chuỗi nghi vấn, "
+                            f"{flicker['suspicious_transitions']} chuyển tiếp")
+        mode_note = (f"Export CVAT video 1.1 (`<track>`); metadata task ghi `{reference_mode}` / `{candidate_mode}` "
+                     "(CVAT đặt `annotation` khi tạo task từ ảnh JPG).")
     else:
-        id_switch_summary = "N/A (shape theo frame, không có track thời gian)"
-        flicker_text = "N/A (shape theo frame, không có track thời gian)"
+        id_switch_summary = "N/A (export dạng ảnh rời, không có track thời gian)"
+        flicker_text = "N/A (export dạng ảnh rời, không có track thời gian)"
+        mode_note = f"Mode metadata: `{reference_mode}` / `{candidate_mode}`."
     return f"""# Báo cáo đồng thuận IAA
 
 **File A (chuẩn so sánh):** `{reference_name}`  
 **File B:** `{candidate_name}`  
-**Khung đã so:** {result['frames_compared']} · **Ngưỡng IoU/độ khớp:** {result['iou_threshold']:.2f} · **Mode:** {reference_mode} / {candidate_mode}
+**Khung đã so:** {result['frames_compared']} · **Ngưỡng IoU/độ khớp:** {result['iou_threshold']:.2f}  
+**Định dạng:** {mode_note}
 
 ## F1 theo lớp
 
@@ -52,15 +59,15 @@ def render_report(reference_name: str, candidate_name: str, result: dict) -> str
 
 ## Diễn giải và hành động
 
-- F1 thấp ở lớp nào thì xem lại quy tắc hình học/lớp đó và các frame bất đồng.
-- Kappa thấp trong khi F1 cao thường chỉ ra bất đồng về thuộc tính như `color` hoặc `group`.
-- ID switch và flicker cần được kiểm tra trên clip; ghi ca khó vào `edge_cases.csv` trước khi đề xuất thay đổi guideline.
+- Lớp có F1 thấp cần xem lại quy tắc hình học/phạm vi lớp và đối chiếu các frame bất đồng.
+- Kappa hiển thị `N/A (chưa điền giá trị)` nghĩa là cả hai bên đều để trống thuộc tính trên các cặp khớp; cần bổ sung thuộc tính theo guideline trước khi tính lại.
+- ID switch và flicker cần được xác nhận trực tiếp trên clip; ghi ca khó vào `edge_cases.csv` trước khi gửi form đề xuất sửa guideline.
 
 ## Thông tin phương pháp
 
 - Box dùng IoU hình chữ nhật chính xác; polygon dùng ước lượng raster bước 4 px; polyline dùng F1 khoảng cách đối xứng với dung sai 5 px.
 - Mỗi frame ghép nhãn một-một bằng Hungarian assignment trong cùng lớp. Chỉ cặp đạt ngưỡng mới được tính khớp.
-- Kappa tính trên thuộc tính của cặp đã khớp. Thiếu giá trị thuộc tính được tính là chuỗi rỗng.
+- Kappa chỉ tính trên cặp khớp khi có ít nhất một giá trị thuộc tính không rỗng.
 """
 
 

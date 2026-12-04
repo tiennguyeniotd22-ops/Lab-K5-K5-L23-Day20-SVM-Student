@@ -1,76 +1,68 @@
-# Phân công thành viên và CVAT — teamA
+# Phân công thành viên và cấu hình CVAT — teamA
 
-**Cập nhật:** 2026-12-04. Đối chiếu với CVAT live của teamA. Danh sách Task/Job, nhãn và trạng thái dưới đây là cấu hình hiện tại; nếu CVAT đổi, cập nhật bảng này cùng templates/guideline_v0.md. Thông tin kết nối server không lưu trong repository.
+**Cập nhật:** 2026-12-04 · **Nhóm:** teamA (4 thành viên)  
+Tài liệu này ghi nhận phân công vai trò Round 1, danh sách task CVAT và quy chuẩn nhãn đang vận hành. Không lưu địa chỉ máy chủ, mật khẩu hoặc token CVAT trong repository công khai.
 
-## Thành viên và nhiệm vụ
+## 1. Phân công vai trò (Round 1)
 
-| Thành viên | Username CVAT | Vai trò | Nhiệm vụ |
+| Thành viên | Tài khoản CVAT | Vai trò | Nhiệm vụ chính |
 |---|---|---|---|
-| Nguyễn Anh Tiến | nguyenanhtien | Nhóm trưởng, Guideline Owner | Theo dõi tiến độ; giữ Guideline v0/v1, form thay đổi và changelog; xin coach duyệt thay đổi; điều phối nộp bài; gán nhãn c10 và overlap c08 (Task/Job 14). |
-| Lương Hoàng Bảo Trân | luonghoangbaotran | Reviewer / QA | Review ít nhất 10 shape pre-label, ghi accept/edit/delete/missed sau khi đối chiếu bản đã sửa; rà QCD-25…27, quyền riêng tư, edge case và QC2; gán nhãn c09 và overlap c02 (Task/Job 13). |
-| Vũ Tuyết Trinh | vutuyettrinh | Annotator + Data Lead | Gán nhãn c01–c04; quản lý sources.csv, nguồn/bằng chứng, frame/contact sheet và registry Task; kiểm tên/thứ tự frame, theo dõi import pre-label và lưu log. |
-| Lê Trung Sang | letrungsang | Annotator | Gán nhãn c05–c08; ghi edge case; rà kỹ c05 để loại chữ/logo chèn và bảng hiệu cửa hàng khỏi traffic_sign. |
+| Nguyễn Anh Tiến | `nguyenanhtien` | Nhóm trưởng, Guideline Owner | Theo dõi tiến độ; quản lý Guideline v0/v1, form đề xuất thay đổi và `changelog.md`; làm việc với coach khi duyệt form; điều phối gói nộp; phụ trách clip riêng `c10`. |
+| Lương Hoàng Bảo Trân | `luonghoangbaotran` | Reviewer / QA | Review tối thiểu 10 track/shape pre-label (Task 2); rà soát `QCD-25…27`, quyền riêng tư, edge case và Phiếu QC 2 (Task 6); chốt `team-gold` cho 2 overlap clip; phụ trách clip riêng `c09`. |
+| Vũ Tuyết Trinh | `vutuyettrinh` | Annotator kiêm Data Lead | Quản lý `sources.csv`, minh chứng xin phép nguồn, 10 clip × 20 frame và contact sheet; gán độc lập 2 overlap clip (`c02` Task 13, `c08` Task 14) và các clip riêng `c01`, `c03`, `c04`. |
+| Lê Trung Sang | `letrungsang` | Annotator | Gán độc lập 2 overlap clip (`c02` Task 17, `c08` Task 10) và các clip riêng `c05`, `c06`, `c07`; ghi nhận edge case (đặc biệt loại bảng hiệu cửa hàng và chữ chèn trên `c05`). |
 
-Data Lead là Vũ Tuyết Trinh (tương ứng vai “bạn” trong phân công ban đầu). Bốn tài khoản CVAT đã được tạo; không đưa mật khẩu hoặc token vào Git.
+*Ở Round 2 (Task 6), nhóm đổi vai (Annotator ↔ Reviewer ↔ Guideline Owner) theo đúng quy trình bài lab.*
 
-## Danh sách 12 Task/Job hiện hành
+## 2. Danh sách clip và task CVAT
 
-Thứ tự theo tên task được sắp tăng dần; 10 task cho 10 clip và 2 task sao chép cho overlap. Job 3 và 9 cũ đã xóa; task/job bản sao mới nhận ID 13 và 14. Task ID và Job ID hiện trùng nhau trong cấu hình 1 Task = 1 Job.
+Bộ dữ liệu gồm **10 clip × 20 frame = 200 ảnh** (1280×720, 5 fps, 4 giây/clip), phủ đủ 4 nhóm cảnh bắt buộc:
+- **Giao lộ có đèn (3):** `c03`, `c08`, `c09`
+- **Đường có vạch rõ (3):** `c01` *(ban đêm)*, `c06`, `c10`
+- **Hẻm / vạch mờ / không vạch (2):** `c02` *(đường dưới cầu bộ hành, không có vạch rõ)*, `c05` *(hẻm nhỏ Hà Nội)*
+- **Đoạn nhiều biển báo (2):** `c04`, `c07`
 
-| STT | Job ID | Task ID | Tên Task CVAT | Clip / loại cảnh | Người được giao |
-|---:|---:|---:|---|---|---|
-| 01 | 1 | 1 | 01_teamA_c01_vutuyettrinh | c01 — đường có vạch rõ, ban đêm | Vũ Tuyết Trinh |
-| 02a | 2 | 2 | 02_teamA_c02_vutuyettrinh | c02 — đường dưới cầu bộ hành, không có vạch rõ (overlap A) | Vũ Tuyết Trinh |
-| 02b | 13 | 13 | 02b_teamA_c02_luonghoangbaotran_overlap | c02 — bản overlap độc lập | Lương Hoàng Bảo Trân |
-| 03 | 4 | 4 | 03_teamA_c03_vutuyettrinh | c03 — giao lộ có đèn | Vũ Tuyết Trinh |
-| 04 | 5 | 5 | 04_teamA_c04_vutuyettrinh | c04 — đoạn nhiều biển | Vũ Tuyết Trinh |
-| 05 | 6 | 6 | 05_teamA_c05_letrungsang | c05 — hẻm nhỏ ở Hà Nội, clip thay thế | Lê Trung Sang |
-| 06 | 7 | 7 | 06_teamA_c06_letrungsang | c06 — đường có vạch rõ | Lê Trung Sang |
-| 07 | 8 | 8 | 07_teamA_c07_letrungsang | c07 — đoạn nhiều biển | Lê Trung Sang |
-| 08a | 10 | 10 | 08_teamA_c08_letrungsang | c08 — giao lộ có đèn (overlap B) | Lê Trung Sang |
-| 08b | 14 | 14 | 08b_teamA_c08_nguyenanhtien_overlap | c08 — bản overlap độc lập | Nguyễn Anh Tiến |
-| 09 | 11 | 11 | 09_teamA_c09_luonghoangbaotran | c09 — giao lộ có đèn | Lương Hoàng Bảo Trân |
-| 10 | 12 | 12 | 10_teamA_c10_nguyenanhtien | c10 — đường có vạch rõ | Nguyễn Anh Tiến |
+### Cặp overlap Round 1 (đã xuất CVAT for video 1.1)
 
-Các cặp được chọn cho overlap: c02 so sánh Task/Job 2 (Vũ Tuyết Trinh) với 13 (Lương Hoàng Bảo Trân); c08 so sánh Task/Job 10 (Lê Trung Sang) với 14 (Nguyễn Anh Tiến).
+| Clip | Loại cảnh | Task ID | Tên task trên CVAT | Người gán | Trạng thái Round 1 |
+|---|---|---:|---|---|---|
+| `c02` | Đường không có vạch rõ | 13 | `02b_teamA_c02__vutuyettrinh` | Vũ Tuyết Trinh | Đã xuất `teamA_c02_vutuyettrinh.xml` (4 track) |
+| `c02` | Đường không có vạch rõ | 17 | `02c_teamA_c02_letrungsang_overlap` | Lê Trung Sang | Đã xuất `teamA_c02_letrungsang.xml` (3 track) |
+| `c08` | Giao lộ có đèn | 10 | `08_teamA_c08_letrungsang` | Lê Trung Sang | Đã xuất `teamA_c08_letrungsang.xml` (3 track) |
+| `c08` | Giao lộ có đèn | 14 | `08b_teamA_c08__vutuyettrinh_overlap` | Vũ Tuyết Trinh | Đã xuất `teamA_c08_vutuyettrinh.xml` (7 track) |
 
-## Trạng thái annotation hiện tại
+### 8 clip riêng
 
-Trạng thái CVAT API hiện tại: Task 2 có 12 track, Task 10 có 3, Task 11 có 5, Task 12 có 4 và Task 14 có 2; task còn lại không có annotation. Cả 12 task vẫn báo mode `annotation`, chưa đạt Track/Interpolation mode. Attribute pilot đã thêm trên Task 12 và 14; track count sau khi thêm không đổi. Task 13 trống còn Task 2 có 12 track, nên cặp c02 chưa có baseline cân bằng để tính IAA. Không xem/chia sẻ chỉnh sửa trước khi hoàn tất các lượt gán độc lập.
+| Clip | Loại cảnh | Task ID | Tên task trên CVAT | Người phụ trách |
+|---|---|---:|---|---|
+| `c01` | Đường có vạch rõ (ban đêm) | 1 | `01_teamA_c01_vutuyettrinh` | Vũ Tuyết Trinh |
+| `c03` | Giao lộ có đèn *(đề xuất thử pre-label Task 2)* | 4 | `03_teamA_c03_vutuyettrinh` | Vũ Tuyết Trinh |
+| `c04` | Đoạn nhiều biển | 5 | `04_teamA_c04_vutuyettrinh` | Vũ Tuyết Trinh |
+| `c05` | Hẻm nhỏ Hà Nội | 6 | `05_teamA_c05_letrungsang` | Lê Trung Sang |
+| `c06` | Đường có vạch rõ | 7 | `06_teamA_c06_letrungsang` | Lê Trung Sang |
+| `c07` | Đoạn nhiều biển | 8 | `07_teamA_c07_letrungsang` | Lê Trung Sang |
+| `c09` | Giao lộ có đèn | 11 | `09_teamA_c09_luonghoangbaotran` | Lương Hoàng Bảo Trân |
+| `c10` | Đường có vạch rõ | 12 | `10_teamA_c10_nguyenanhtien` | Nguyễn Anh Tiến |
 
-## Tải công việc và dữ liệu
+*Ghi chú:* Task 2 (`02_teamA_c02_vutuyettrinh`) trước đây là bản làm việc cũ của `c02`; ở Round 1 hiện hành, cặp overlap chính thức của `c02` là Task 13 và Task 17.
 
-- Tổng dữ liệu: 10 clip × 20 frame = 200 ảnh; mỗi ảnh 1280×720.
-- Phân công: Vũ Tuyết Trinh 4 Job / 80 frame; Lê Trung Sang 4 Job / 80 frame; Lương Hoàng Bảo Trân 2 Job / 40 frame; Nguyễn Anh Tiến 2 Job / 40 frame. Hai clip overlap làm tổng số task-frame là 240 cho 200 frame nguồn duy nhất.
-- Phủ cảnh sau khi xem frame: giao lộ có đèn c03/c08/c09; đường có vạch rõ c01/c06/c10; nhóm hẻm/vạch mờ/không vạch gồm c02 (đường không vạch rõ) và c05 (hẻm nhỏ); đoạn nhiều biển c04/c07. c01 là cảnh ban đêm.
-- c05 thay clip cũ bằng đoạn 00:00:05–00:00:09 trong video Vietnam Road. Người yêu cầu xác nhận đã có phép của chủ kênh; tệp cục bộ là clip 4 giây và mốc nguồn ghi trong sources.csv.
-- sources.csv mới ghi nhận xác nhận quyền chủ kênh cho c05. Quyền/giấy phép của c01–c04 và c06–c10 còn chờ xác minh; xử lý QCD-25 trước khi chia sẻ hoặc nộp.
-- Bảng hiệu cửa hàng, chữ/logo chèn, xe và người không thuộc năm nhãn CVAT.
+## 3. Bộ nhãn và thuộc tính trên CVAT
 
-## Schema CVAT hiện tại
+Cả 5 lớp nhãn đều theo hệ phân loại Road v2.0 (chi tiết quy tắc xem tại [`templates/guideline_v0.md`](templates/guideline_v0.md)):
 
-Cả 12 Task dùng 5 nhãn và hình học dưới đây:
+| Nhãn | Hình học | Thuộc tính |
+|---|---|---|
+| `lane` | Polyline | `style` (`đơn`, `đôi`) · `color` (`trắng`, `vàng`) |
+| `road_curb` | Polyline | — |
+| `crosswalk` | Polygon | — |
+| `traffic_light` | Rectangle (bbox) | `color` (`xanh`, `vàng`, `đỏ`) |
+| `traffic_sign` | Rectangle (bbox) | `group` (5 nhóm biển theo QCVN 41:2024) |
 
-| Nhãn | Hình học |
-|---|---|
-| lane | polyline |
-| road_curb | polyline |
-| crosswalk | polygon |
-| traffic_light | bbox (rectangle) |
-| traffic_sign | bbox (rectangle) |
+Không gán xe máy, ô tô, người đi bộ, bảng hiệu cửa hàng, chữ/logo chèn hay thông tin cá nhân. Khi xe che phần tử đường, bật thuộc tính `occluded`.
 
-CVAT hiện vẫn ghi mode `annotation`; đây chưa đạt chuẩn Track/Interpolation mode đã chốt trong guideline. Thử nghiệm thuộc tính đang có trên Task 12/14: `lane.style` (đơn/đôi), `lane.color` (trắng/vàng), `traffic_light.color` (xanh/vàng/đỏ) và `traffic_sign.group` (5 nhóm QCVN 41:2024, chờ coach xác nhận Road v2.0). Các task khác chưa có bộ thuộc tính này. Chi tiết nằm trong templates/guideline_v0.md.
+## 4. Quy tắc phối hợp
 
-## Handoff cho nhóm
-
-1. Vũ Tuyết Trinh xác nhận nguồn/frame và theo dõi trạng thái 12 Task/Job.
-2. Trân chỉ rà pre-label sau khi có baseline được thống nhất; không tính IAA c02 khi Task 2 còn 12 track nhưng Task 13 trống. Với c08, Task 10/14 hiện có 3/2 track; nhận đủ export độc lập sau khi task chuyển đúng Track mode rồi mới tính IAA.
-3. Mỗi annotator rà hết 20 frame của các Task được giao theo Guideline v0; không xem/chuyển nhãn từ Task của thành viên khác.
-4. Nguyễn Anh Tiến ghi vấn đề Guideline vào form/changelog; chỉ đổi quy tắc sau khi có coach decision.
-5. Với từng cặp overlap, không trao đổi hoặc xem bản sửa của người kia trước khi cả hai export xong. IAA chỉ tính sau đó; image mode không có ID switch/flicker theo thời gian.
-
-Kiểm tra nguồn/frame cho cấu hình teamA:
-
-    python -m lab.check_dataset --root . --team teamA --expected-overlaps 2
-
-`sources.csv` đánh dấu c02 và c08 là hai clip overlap; mỗi cặp có hai task độc lập như bảng trên.
+1. **Độc lập ở Round 1:** Hai annotator hoàn thành cả 2 overlap clip (`c02`, `c08`) trên task riêng và xuất định dạng **CVAT for video 1.1** trước khi trao đổi ở Task 5.
+2. **Điền đủ thuộc tính:** Mọi track có trường thuộc tính bắt buộc phải được chọn giá trị hợp lệ (không để trống) để tính Cohen's κ và kiểm tra flicker.
+3. **Sửa quy tắc qua form:** Mọi thay đổi từ Guideline v0 sang v1 phải ghi vào `edge_cases.csv`, gửi Google Form và chờ coach duyệt trước khi cập nhật `changelog.md`.
+4. **Quyền nguồn và quyền riêng tư:** Toàn bộ 10 clip đã ghi nhận việc xin phép chủ kênh dưới phần bình luận (like và theo dõi kênh) trong [`sources.csv`](sources.csv); lưu ảnh chụp minh chứng trong thư mục Drive của nhóm và làm mờ biển số, mặt người, che toạ độ GPS trước khi đưa ảnh vào slide hoặc form chung.
