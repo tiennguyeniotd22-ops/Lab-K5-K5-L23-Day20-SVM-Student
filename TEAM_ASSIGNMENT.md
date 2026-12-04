@@ -44,7 +44,9 @@ Bộ dữ liệu gồm **10 clip × 20 frame = 200 ảnh** (1280×720, 5 fps, 4 
 | `c09` | Giao lộ có đèn | 11 | `09_teamA_c09_luonghoangbaotran` | Lương Hoàng Bảo Trân |
 | `c10` | Đường có vạch rõ | 12 | `10_teamA_c10_nguyenanhtien` | Nguyễn Anh Tiến |
 
-*Ghi chú:* Task 2 (`02_teamA_c02_vutuyettrinh`) trước đây là bản làm việc cũ của `c02`; ở Round 1 hiện hành, cặp overlap chính thức của `c02` là Task 13 và Task 17.
+*Ghi chú:*
+- Task `#2` (`02_teamA_c02_vutuyettrinh`) là bản làm việc cũ của `c02`; ở Round 1 hiện hành, cặp overlap chính thức của `c02` là Task `#13` và Task `#17`.
+- **Task `#19`** (`task2_teamA_c03_prelabel_tracks`, Job `#16`, chế độ **`interpolation`**, giao cho `luonghoangbaotran`) là task kiểm thử **Task 2 pre-label dạng track** cho clip `c03` (20 frame, 69 track từ Mask2Former + YOLOP + `lab.shapes_to_tracks`).
 
 ## 3. Bộ nhãn và thuộc tính trên CVAT
 

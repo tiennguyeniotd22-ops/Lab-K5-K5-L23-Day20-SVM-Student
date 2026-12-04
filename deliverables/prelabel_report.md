@@ -41,27 +41,27 @@ Trước đợt dọn dữ liệu ngày 2026-12-04, Mask2Former đề xuất `2.
 | `c10` | Đường có vạch rõ | 20 | 188 | 27 | 0 | 4 | 2 | 221 |
 | **Tổng (10 clip duy nhất)** | | **200** | **786** | **681** | **22** | **185** | **452** | **2.126** |
 
-## 3. Quy trình tạo task kiểm thử Task 2 trên server
+## 3. Task kiểm thử pre-label dạng track trên CVAT (Task 2 — đã triển khai)
 
-Theo hướng dẫn bài lab (`Task 2`), nhóm chạy pre-label trên **1 clip riêng 20 frame có giao lộ** (đề xuất **`c03`** — Task 4), import vào **1 task CVAT mới**, kiểm tra tối thiểu **10 track/shape đầu tiên**, rồi chạy `lab.prelabel_acceptance` để lấy số liệu giữ / sửa / xoá / bỏ sót:
+Đáp ứng yêu cầu của Guideline v0 và Task 2 (`Lab_Day_20.html`), nhóm đã chạy lại toàn bộ pipeline **Mask2Former + YOLOP + liên kết track (`lab.shapes_to_tracks`)** trên GPU NVIDIA L4 cho clip riêng **`c03`** (20 frame, giao lộ có đèn), dựng tệp video 5 fps 1280×720 để tạo task ở chế độ **`interpolation` (Video/Track mode)** thực thụ và nhập toàn bộ track vào CVAT:
+
+- **CVAT Task / Job:** Task `#19` (`task2_teamA_c03_prelabel_tracks`) · Job `#16` · Chế độ: **`interpolation`** · Số frame: **20** (`0–19`) · Giao cho Reviewer: `luonghoangbaotran`
+- **Tổng số track đã nhập:** **69 track** (`0` shape rời), liên kết từ `162` shape ensemble (`lane`: 10, `road_curb`: 19, `crosswalk`: 8, `traffic_light`: 5, `traffic_sign`: 27)
+- **File chuẩn trước review (baseline):** [`deliverables/cvat_export/teamA_c03_prelabel_tracks.xml`](cvat_export/teamA_c03_prelabel_tracks.xml) (bản đầy đủ cùng preview grid lưu trên server tại `/home/django/data/prelabel_runs/teamA/task2_c03_tracks/`)
+- **Script tái lập trên server:** [`lab/run_prelabel_task2.sh`](../lab/run_prelabel_task2.sh)
+
+Sau khi Reviewer mở Job `#16` trên CVAT, kiểm tra và sửa tối thiểu **10 track đầu tiên** rồi export định dạng **CVAT for video 1.1** thành `reviewed_c03.xml`, chạy lệnh sau để xuất bảng số liệu giữ / sửa / xoá / bỏ sót:
 
 ```bash
-# 1. Chạy trên server GPU đã cài sẵn model (mặc định dùng clip c03)
-bash lab/run_prelabel_task2.sh
-
-# 2. Tạo task mới trên CVAT (ví dụ: task2_teamA_c03_prelabel_pilot) từ 20 ảnh c03,
-#    sau đó Upload Annotations bằng file annotations.xml vừa sinh ra.
-
-# 3. Sau khi reviewer kiểm tra & sửa tối thiểu 10 track/shape đầu rồi Export thành reviewed_c03.xml:
 python3 -m lab.prelabel_acceptance \
-  /home/django/data/prelabel_runs/teamA/task2_c03/ensemble/01_c03/annotations.xml \
+  deliverables/cvat_export/teamA_c03_prelabel_tracks.xml \
   reviewed_c03.xml \
   --output deliverables/prelabel_acceptance_c03.md
 ```
 
-## 4. Bảng đánh giá giữ / sửa / xoá / bỏ sót (điền sau khi review task mới)
+## 4. Bảng đánh giá giữ / sửa / xoá / bỏ sót (điền sau khi review Task #19)
 
-*Clip kiểm thử: `c03` (20 frame — giao lộ có đèn) · Người review: Lương Hoàng Bảo Trân · Trạng thái: chờ kết quả sau khi chạy `lab/run_prelabel_task2.sh` và review trên CVAT.*
+*Clip kiểm thử: `c03` (Task `#19` / Job `#16`, chế độ `interpolation`, 69 track) · Người review: Lương Hoàng Bảo Trân · Trạng thái: sẵn sàng review trên CVAT.*
 
 | Hành động | Số lượng | Tỷ lệ trên pre-label | Ghi chú |
 |---|---:|---:|---|
