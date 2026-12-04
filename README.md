@@ -142,7 +142,7 @@ Nếu Task 0 đến 10:05 có 8–9 clip hợp lệ, giữ 2 overlap và ghi ngo
 
 ### Guideline v0 → v1
 
-Quy trình chung chọn 4–5 lớp chính trong Road v2.0 sau khi xem contact sheet, ghi thuộc tính theo enum chính thức và vùng không gán. TeamA đã chọn cố định năm nhãn CVAT hiện có; dùng [Guideline v0 teamA](deliverables/guideline_v0.md). Cấu hình/enum chưa có trong repo cần được xác nhận trước Round 1. [Mẫu v0](templates/guideline_v0.md) và [mẫu v1](templates/guideline_v1.md) dành cho nhóm/bản mới. Gán thử 3 frame khác nhau theo v0; ghi ít nhất 3 ca chưa rõ. Mỗi thay đổi v1 phải trỏ tới mã form đã được coach duyệt trong [changelog](templates/changelog.md).
+Quy trình chung chọn 4–5 lớp chính trong Road v2.0 sau khi xem contact sheet, ghi thuộc tính theo enum chính thức và vùng không gán. Guideline v0 teamA đang đề xuất bộ lớp theo [mẫu](deliverables/guideline_v0.md); bộ lớp/thuộc tính này chưa khớp schema đang có trên CVAT và cần coach xác nhận trước Round 1. [Mẫu v0](templates/guideline_v0.md) và [mẫu v1](templates/guideline_v1.md) dành cho nhóm/bản mới. Gán thử frame riêng cho từng người theo v0; ghi ít nhất 3 ca chưa rõ. Mỗi thay đổi v1 phải trỏ tới mã form đã được coach duyệt trong [changelog](templates/changelog.md).
 
 ### Pre-label
 
