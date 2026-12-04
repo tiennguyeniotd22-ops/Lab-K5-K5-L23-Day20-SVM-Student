@@ -176,7 +176,6 @@ python -m lab.gold_compare cvat_export/teamA_c01_team-gold.xml cvat_export/teamA
 | `lab.iaa_video` | Task 4/6 | Markdown + JSON IAA cho một cặp export |
 | `lab.check_tracks` | Task 3/6 | `track_qc_report.md`, gợi ý QCV-21…24 |
 | `lab.gold_compare` | Task 6 | So annotator với gold, tính F1 và đề xuất quyết định QA |
-| `lab.selftest` | Tự kiểm cài đặt | Kiểm tra nhanh trên XML tổng hợp, không cần dữ liệu lớp |
 
 Chạy trợ giúp của các lệnh:
 
@@ -188,8 +187,6 @@ python -m lab.iaa_video --help
 python -m lab.check_tracks --help
 python -m lab.gold_compare --help
 ```
-
-Tự kiểm khi cần: `python -m lab.selftest`; nếu máy có GNU Make dùng `make selftest`, hoặc PowerShell dùng `./make.ps1 selftest`.
 
 ## 7. Gói nộp
 

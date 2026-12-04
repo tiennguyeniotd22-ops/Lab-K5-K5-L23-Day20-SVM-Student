@@ -55,10 +55,6 @@ Tài liệu này mô tả file và hành vi mong muốn của các script trong 
 - Báo IAA với gold và áp quy tắc: mẫu <60 → Hold/kiểm thêm; QCD-25 thiếu nguồn → Hold; nguồn không phép → loại/thay clip (Hold cho tới khi sửa); lỗi nặng khác ≥1 → Rework; lỗi chính >5% → Rework; lỗi riêng tư/quy cách chưa sửa hoặc case chưa duyệt → Hold; còn lại Release.
 - `critical-errors` là lỗi nặng ngoài hai tình huống QCD-25 được xử lý riêng. `major-errors` tính trên `sample-size` nhãn đã kiểm.
 
-### `selftest.py`
-
-Tạo XML tổng hợp tạm thời và kiểm đọc/interpolation, IAA, pre-label classification và ngưỡng QA. Chạy `python -m lab.selftest` hoặc `make selftest`.
-
 ## CVAT/XML semantics
 
 - Dùng `<meta><task><size>` làm số frame, `<original_size>` cho kích thước và `<track id label>` cho track.
