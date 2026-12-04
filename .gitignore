@@ -1,0 +1,14 @@
+# Keep source video and generated/private student data out of Git.
+raw/
+frames/
+contact_sheet.jpg
+contact_sheets/
+cvat_export/
+dataset_check.md
+iaa_*.md
+iaa_*.json
+prelabel_report.md
+track_qc_report.md
+gold_compare.md
+__pycache__/
+*.py[cod]
