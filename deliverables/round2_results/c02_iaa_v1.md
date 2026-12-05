@@ -19,7 +19,9 @@
 | Thuộc tính | Cohen's κ |
 | --- | --- |
 | lane.color | 1.000 |
+| lane.pattern | 1.000 |
 | lane.style | 1.000 |
+| road_curb.type | 1.000 |
 
 - Độ lệch polyline trung bình đối xứng: 5.36 px.
 - ID switch giữa A và B: **0**.

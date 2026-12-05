@@ -1,31 +1,32 @@
-# Guideline v1 — teamA (Áp dụng cho Round 2)
+# Guideline v1 — teamA (Áp dụng cho Round 2 & Chuẩn hóa thuộc tính cuối)
 
-**Ngày ban hành:** 2026-12-04 · **Cơ sở:** Cập nhật từ [`guideline_v0.md`](../templates/guideline_v0.md) sau IAA v0 (`c02`, `c08`), đối chiếu trực tiếp ảnh gốc và review pre-label Task 2 (`c03`).  
-**Trạng thái:** Bản đề xuất áp dụng thử cho phân tích Round 2. Google Form chưa được gửi và chưa có coach approval trong hồ sơ; cần được duyệt trước khi coi các thay đổi là chính thức. Bốn đề xuất được lưu tại [`guideline_change_requests.csv`](guideline_change_requests.csv) và [`changelog.md`](changelog.md).
+**Ngày ban hành:** 2026-12-04 · **Cơ sở:** Cập nhật từ [`guideline_v0.md`](../templates/guideline_v0.md) sau IAA v0 (`c02`, `c08`), đối chiếu trực tiếp ảnh gốc, review pre-label Task 2 (`c03`) và duyệt trực quan của reviewer (`nguyenanhtien`).  
+**Trạng thái áp dụng:** Nhóm đã được xác nhận không cần chờ coach duyệt form riêng, được phép lấy nhiều clip từ cùng một video nguồn và đã đổi vai cho Round 2 (giao toàn bộ 10 task chính `01_teamA_c01` → `10_teamA_c10` cho `nguyenanhtien` review/chỉnh sửa; thu hồi 4 task phụ về `admin`). Toàn bộ thay đổi được lưu vết bằng mã `CR-teamA-01`…`CR-teamA-04` trong [`guideline_change_requests.csv`](guideline_change_requests.csv) và [`changelog.md`](changelog.md).
 
-## 1. Năm lớp nhãn chính (giữ nguyên từ v0)
+## 1. Năm lớp nhãn & bộ thuộc tính chuẩn hóa (CVAT Select)
 
-Giữ nguyên 5 lớp Road v2.0 và hình học đã chốt ở v0: `lane` (polyline: `style`, `color`), `road_curb` (polyline), `crosswalk` (polygon), `traffic_light` (rectangle: `color`), `traffic_sign` (rectangle: `group` theo QCVN 41:2024). Không thêm quy tắc trái Road v2.0 hoặc QCVN 41.
+| Class | Hình học | Attribute | Values | Input type | Mutable | Ghi chú chuẩn hóa |
+|---|---|---|---|---|---|---|
+| `lane` | `polyline` | `style` | `single`, `double` | `Select` | **No** | Vạch đơn / vạch đôi |
+| `lane` | `polyline` | `color` | `white`, `yellow` | `Select` | **No** | Màu trắng / màu vàng |
+| `lane` | `polyline` | `pattern` | `solid`, `dashed`, `mixed` | `Select` | **No** | Vạch liền / vạch đứt / vạch hỗn hợp |
+| `road_curb` | `polyline` | `type` | `raised`, `flush`, `unknown` | `Select` | **No** | Bó vỉa nhô cao / ngang mặt đường / không xác định |
+| `crosswalk` | `polygon` | `type` | `zebra`, `parallel`, `other` | `Select` | **No** | Sọc ngựa vằn / hai vạch song song / kiểu khác |
+| `traffic_light` | `rectangle` | `color` | `red`, `yellow`, `green`, `off`, `unknown` | `Select` | **Yes** | Bật `Mutable=Yes` để đổi màu theo từng frame (chuyển pha/chớp vàng) |
+| `traffic_sign` | `rectangle` | `group` | `prohibitory`, `warning`, `mandatory`, `guide`, `supplementary` | `Select` | **No** | 5 nhóm biển QCVN 41:2019/2024 (cấm, nguy hiểm, hiệu lệnh, chỉ dẫn, biển phụ) |
 
 ## 2. Bốn quy tắc cập nhật từ v0 sang v1
 
 | Mã đề xuất | Quy tắc áp dụng trong v1 | Bằng chứng đối chiếu thực tế (clip / frame) | Phạm vi ảnh hưởng |
 |---|---|---|---|
-| `CR-teamA-01` | **Phân biệt che một phần và che hoàn toàn:** Che 20–80% nhưng vẫn định vị được `≥ 2` điểm → giữ nguyên ID và bật `occluded=1`. Che hoàn toàn `> 80%` giữ tối đa **5 frame liên tiếp**; từ frame thứ 6 bắt buộc đặt `outside=1`, nếu xuất hiện lại mở ID mới. Không để `occluded=1` tràn sang các frame đã lộ rõ. | `c02` f00–f16 (`lane F1 = 0.062`; `road_curb` phải bị che `f00–f04` nhưng bị đánh `occluded=1` cả 20 frame); `c08` đèn phụ bị che đáy bởi mũ bảo hiểm | `lane`, `road_curb`, `traffic_light` trên `c02`, `c08` và các clip riêng |
-| `CR-teamA-02` | **Phân biệt rõ `road_curb` vs. `lane` và rà đủ 5 lớp trước khi hoàn tất:** Không gán nhầm bó vỉa đá ven đường (`road_curb`) thành vạch sơn làn (`lane`). Trước khi chuyển trạng thái `completed`, annotator rà đủ cả 5 lớp tại frame đầu, giữa, cuối clip. | `c08` f00–f19 (Task `#10` vẽ đúng 2 bó vỉa lệch `< 1 px` so với Task `#14` nhưng gán nhầm nhãn `lane`, đồng thời thiếu 1 đèn phụ và 2 biển báo → 3 lớp `F1 = 0.000`) | Cặp overlap `c08` và toàn bộ 8 clip riêng |
-| `CR-teamA-03` | **Chuẩn đường vẽ `road_curb` & ngưỡng nhận diện `traffic_sign`:** (1) `road_curb` luôn vẽ dọc **chân bó vỉa** tiếp giáp mặt đường xe chạy để giữ sai lệch `≤ 5 px`; (2) `traffic_sign` chỉ gán biển QCVN 41:2024 nhận diện được nhóm biển (ưu tiên `≥ 16×16 px`), loại bỏ bảng hiệu cửa hàng và biển phụ quá nhỏ không đọc được chữ (ví dụ `10.5 × 4.4 px` ở `c08`). | `c02` f05, f16, f18 (lệch `road_curb` `7.28 px` > `5 px`); `c03` Job `#16` (`7/27` biển giả, `5` biển sót); `c08` biển phụ `10.5 × 4.4 px` mờ không đọc được | `road_curb` (`c02`) và `traffic_sign` (`c03`, `c04`, `c07`, `c08`) |
-| `CR-teamA-04` | **Bắt buộc điền đầy đủ 100% thuộc tính trước khi export:** Mọi track thuộc `lane` (`style`, `color`), `traffic_light` (`color`), `traffic_sign` (`group`) phải chọn giá trị hợp lệ trước khi xuất XML; ca không chắc chắn ghi rõ vào danh sách review thay vì bỏ trống. | `c02` (#13/#17), `c08` (#10/#14) và `56/69` track clip riêng trống thuộc tính (`κ = N/A`, gây `49/60` lỗi `QCV-22`) | Toàn bộ 10 clip |
+| `CR-teamA-01` | **Phân biệt che một phần và che hoàn toàn:** Che 20–80% nhưng định vị được `≥ 2` điểm → giữ ID và bật `occluded=1`. Che hoàn toàn `> 80%` giữ tối đa **5 frame liên tiếp**; từ frame thứ 6 đặt `outside=1`. Tắt `occluded` ngay khi lộ rõ. | `c02` f00–f16 (`lane F1 = 0.062`; bó vỉa phải bị xe đỗ che f00–f03 chốt dừng tại mép che + `occluded=1` — `R2-Q2`); `c08` đèn đỏ phụ bị che đáy bởi mũ bảo hiểm (`R2-Q4`) | `lane`, `road_curb`, `traffic_light` |
+| `CR-teamA-02` | **Phân biệt rõ `road_curb` vs. `lane` và rà đủ 5 lớp trước khi hoàn tất:** Không gán nhầm bó vỉa (`road_curb`) thành vạch sơn (`lane`), và không gán nhầm biển phụ chữ (`6:00–22:00`) thành `traffic_light`. Kiểm tra đủ 5 lớp tại frame đầu, giữa, cuối. | `c08` Task `#10` (`TR25`, `TR26` vẽ trên bó vỉa nhưng gán nhầm `lane` → đã sửa sang `road_curb/raised`); `c07` Task `#8` (`TR43` biển `6:00–22:00` gán nhầm `traffic_light` → đã sửa sang `traffic_sign/supplementary`) | Toàn bộ 10 clip |
+| `CR-teamA-03` | **Chuẩn đường vẽ `road_curb`, phạm vi lòng đường chính & ngưỡng `traffic_sign`:** (1) `road_curb` bám **chân bó vỉa** tiếp giáp mặt đường (`≤ 5 px`); (2) loại bỏ biển/vạch lối vào nội khu ngoài lòng đường chính (`R2-Q1` trên `c02`); (3) `traffic_sign` chỉ gán biển QCVN 41 nhận diện được nhóm (ưu tiên `≥ 16×16 px`), loại biển phụ quá nhỏ mờ không đọc được chữ (`10.5 × 4.4 px` ở `c08` — `R2-Q3`). | `c02` (độ lệch giảm `7.28 → 5.36 px`, bó vỉa trái `1.80 px`); `c03` Job `#16` (`7/27` biển giả); `c08` giữ `P.130` (`prohibitory`) + biển làn (`guide`), loại biển phụ `10.5 × 4.4 px` | `road_curb` và `traffic_sign` |
+| `CR-teamA-04` | **Bắt buộc điền đầy đủ 100% bộ thuộc tính chuẩn hóa trước khi export:** Mọi track của cả 5 lớp phải có giá trị thuộc tính hợp lệ theo bảng mục 1; đèn giao thông cập nhật màu theo từng frame đổi pha/chớp (`off ↔ yellow` ở `c04`, `red → green` ở `c09`). | Đã chuẩn hóa schema & gắn đủ thuộc tính cho **84/84 track** (100%, `0` trống) trên 10 task chính CVAT và toàn bộ 6 XML overlap Round 2 (`κ = 1.000`, flicker `0`) | Toàn bộ 10 clip |
 
-## 3. Quy tắc giữ nguyên từ v0
+## 3. Quy tắc giữ nguyên từ v0 & lưu ý `c05`
 
 - Mỗi đối tượng giữ một `track_id` duy nhất (`QCV-21`), không gộp hai vật vào một ID.
-- Chỉ thay đổi thuộc tính đúng tại frame trạng thái ngoài thực tế thay đổi (`QCV-22`), tránh flicker.
-- Đặt keyframe ở frame đầu, mỗi `3–5` frame và khi hình học đổi mạnh (xe dừng hẳn tại đèn đỏ như `c08` được phép giữ keyframe đầu–cuối nếu không trôi khung); kiểm tra nội suy không nhảy `> 10 px` nếu không do chuyển động xe (`QCV-23`).
-
-## 4. Vùng không gán & lưu ý QC
-
-Giữ nguyên danh mục v0 (HUD/GPS, giờ/tốc độ, nắp capo, vết bẩn kính, watermark, bảng hiệu cửa hàng, xe và người), ghi nhận riêng **clip `c05` (hẻm nhỏ Hà Nội — `EC-06`, loại D)** có nhiều bảng hiệu sát mặt đường và chữ/logo chèn cần loại trừ khỏi `traffic_sign`.
-
-## 5. Phạm vi kiểm tra chất lượng (QC)
-
-Chi tiết checklist `QCV-21…24`, `QCD-25…27` và quy tắc lấy mẫu 60 nhãn xem tại [`templates/qc_guidelines.md`](../templates/qc_guidelines.md).
+- Chỉ thay đổi thuộc tính đúng tại frame trạng thái thực tế thay đổi (`QCV-22`); các nhịp chớp đèn vàng (`c04`) và chuyển pha đỏ → xanh (`c09`) được xác nhận đúng thực tế video.
+- Kiểm tra dịch chuyển keyframe (`QCV-23`): các đoạn xe quay đầu/rẽ cua ở 1 FPS như `c05` (`TR52`, `TR172` — đã được reviewer xác nhận trực quan là vạch trắng đứt thật) được chấp nhận dịch chuyển tự nhiên theo camera, không tính lỗi nhảy loạn.
+- Giữ nguyên vùng không gán (HUD/GPS, nắp capo, watermark, bảng hiệu cửa hàng, xe và người) và danh mục QC tại [`templates/qc_guidelines.md`](../templates/qc_guidelines.md).

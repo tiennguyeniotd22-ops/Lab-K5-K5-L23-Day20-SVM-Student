@@ -42,16 +42,25 @@
               <mutable>False</mutable>
               <input_type>select</input_type>
               <default_value />
-              <values>đơn
-đôi</values>
+              <values>single
+double</values>
             </attribute>
             <attribute>
               <name>color</name>
               <mutable>False</mutable>
               <input_type>select</input_type>
               <default_value />
-              <values>trắng
-vàng</values>
+              <values>white
+yellow</values>
+            </attribute>
+            <attribute>
+              <name>pattern</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value />
+              <values>solid
+dashed
+mixed</values>
             </attribute>
           </attributes>
         </label>
@@ -60,6 +69,15 @@ vàng</values>
           <color>#00a36c</color>
           <type>polyline</type>
           <attributes>
+            <attribute>
+              <name>type</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value />
+              <values>raised
+flush
+unknown</values>
+            </attribute>
           </attributes>
         </label>
         <label>
@@ -67,6 +85,15 @@ vàng</values>
           <color>#f6bd16</color>
           <type>polygon</type>
           <attributes>
+            <attribute>
+              <name>type</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value />
+              <values>zebra
+parallel
+other</values>
+            </attribute>
           </attributes>
         </label>
         <label>
@@ -79,9 +106,11 @@ vàng</values>
               <mutable>True</mutable>
               <input_type>select</input_type>
               <default_value />
-              <values>xanh
-vàng
-đỏ</values>
+              <values>red
+yellow
+green
+off
+unknown</values>
             </attribute>
           </attributes>
         </label>
@@ -95,11 +124,11 @@ vàng
               <mutable>False</mutable>
               <input_type>select</input_type>
               <default_value />
-              <values>biển báo cấm
-biển hiệu lệnh
-biển báo nguy hiểm và cảnh báo
-biển chỉ dẫn
-biển phụ, biển viết bằng chữ</values>
+              <values>prohibitory
+warning
+mandatory
+guide
+supplementary</values>
             </attribute>
           </attributes>
         </label>
@@ -108,130 +137,186 @@ biển phụ, biển viết bằng chữ</values>
     <dumped>2026-12-04 11:54:36.505371+00:00</dumped>
   </meta>
   <track id="0" label="road_curb" source="manual">
-    <polyline frame="0" keyframe="1" outside="0" occluded="0" z_order="0" points="404.20,717.57;551.61,542.63;588.34,487.12;575.27,459.80" />
-    <polyline frame="3" keyframe="1" outside="0" occluded="0" z_order="0" points="396.50,717.60;543.80,532.40;572.90,490.90;566.60,460.00" />
-    <polyline frame="5" keyframe="1" outside="0" occluded="0" z_order="0" points="375.20,718.00;539.40,525.70;565.70,482.40;555.80,456.50" />
-    <polyline frame="8" keyframe="1" outside="0" occluded="0" z_order="0" points="356.00,718.90;538.40,525.00;558.50,480.10;549.10,465.10" />
-    <polyline frame="10" keyframe="1" outside="0" occluded="0" z_order="0" points="347.00,716.90;534.80,522.50;554.50,477.80;546.60,465.70" />
-    <polyline frame="13" keyframe="1" outside="0" occluded="0" z_order="0" points="331.70,718.90;531.80,519.70;555.90,477.70;547.80,460.00" />
-    <polyline frame="16" keyframe="1" outside="0" occluded="0" z_order="0" points="352.50,718.90;540.10,525.70;571.90,481.20;567.00,457.20" />
-    <polyline frame="18" keyframe="1" outside="0" occluded="0" z_order="0" points="369.50,718.90;547.20,537.00;584.30,483.80;581.80,455.40" />
-    <polyline frame="19" keyframe="1" outside="0" occluded="0" z_order="0" points="387.90,718.90;554.20,537.70;591.80,482.80;588.60,457.20" />
+    <polyline frame="0" keyframe="1" outside="0" occluded="0" z_order="0" points="404.20,717.57;551.61,542.63;588.34,487.12;575.27,459.80">
+      <attribute name="type">raised</attribute>
+    </polyline>
+    <polyline frame="3" keyframe="1" outside="0" occluded="0" z_order="0" points="396.50,717.60;543.80,532.40;572.90,490.90;566.60,460.00">
+      <attribute name="type">raised</attribute>
+    </polyline>
+    <polyline frame="5" keyframe="1" outside="0" occluded="0" z_order="0" points="375.20,718.00;539.40,525.70;565.70,482.40;555.80,456.50">
+      <attribute name="type">raised</attribute>
+    </polyline>
+    <polyline frame="8" keyframe="1" outside="0" occluded="0" z_order="0" points="356.00,718.90;538.40,525.00;558.50,480.10;549.10,465.10">
+      <attribute name="type">raised</attribute>
+    </polyline>
+    <polyline frame="10" keyframe="1" outside="0" occluded="0" z_order="0" points="347.00,716.90;534.80,522.50;554.50,477.80;546.60,465.70">
+      <attribute name="type">raised</attribute>
+    </polyline>
+    <polyline frame="13" keyframe="1" outside="0" occluded="0" z_order="0" points="331.70,718.90;531.80,519.70;555.90,477.70;547.80,460.00">
+      <attribute name="type">raised</attribute>
+    </polyline>
+    <polyline frame="16" keyframe="1" outside="0" occluded="0" z_order="0" points="352.50,718.90;540.10,525.70;571.90,481.20;567.00,457.20">
+      <attribute name="type">raised</attribute>
+    </polyline>
+    <polyline frame="18" keyframe="1" outside="0" occluded="0" z_order="0" points="369.50,718.90;547.20,537.00;584.30,483.80;581.80,455.40">
+      <attribute name="type">raised</attribute>
+    </polyline>
+    <polyline frame="19" keyframe="1" outside="0" occluded="0" z_order="0" points="387.90,718.90;554.20,537.70;591.80,482.80;588.60,457.20">
+      <attribute name="type">raised</attribute>
+    </polyline>
   </track>
   <track id="1" label="road_curb" source="manual">
     <polyline frame="0" keyframe="1" outside="0" occluded="1" points="1048.10,558.69;839.96,500.33;791.82,488.66" z_order="0">
+      <attribute name="type">raised</attribute>
     </polyline>
     <polyline frame="1" keyframe="0" outside="0" occluded="1" points="1116.45,579.19;874.43,509.31;848.06,502.50;792.74,488.53" z_order="0">
+      <attribute name="type">raised</attribute>
     </polyline>
     <polyline frame="2" keyframe="1" outside="0" occluded="1" points="1184.80,599.70;908.90,518.30;856.16,504.67;793.66,488.39" z_order="0">
+      <attribute name="type">raised</attribute>
     </polyline>
     <polyline frame="3" keyframe="0" outside="0" occluded="1" points="1230.05,613.05;942.45,529.05;856.16,504.67;795.93,489.35" z_order="0">
+      <attribute name="type">raised</attribute>
     </polyline>
     <polyline frame="4" keyframe="1" outside="0" occluded="1" points="1275.30,626.40;976.00,539.80;856.16,504.67;798.20,490.30" z_order="0">
+      <attribute name="type">raised</attribute>
     </polyline>
     <polyline frame="5" keyframe="0" outside="0" occluded="0" points="1275.30,626.40;976.00,539.80;853.03,505.74;797.35,491.75" z_order="0">
+      <attribute name="type">raised</attribute>
     </polyline>
     <polyline frame="6" keyframe="1" outside="0" occluded="0" points="1275.30,626.40;976.00,539.80;849.90,506.80;796.50,493.20" z_order="0">
+      <attribute name="type">raised</attribute>
     </polyline>
     <polyline frame="7" keyframe="1" outside="0" occluded="0" points="1275.30,626.40;976.00,539.80;844.40,512.70;806.20,502.40" z_order="0">
+      <attribute name="type">raised</attribute>
     </polyline>
     <polyline frame="8" keyframe="1" outside="0" occluded="0" points="1280.00,643.20;975.60,550.30;842.30,516.50;808.30,508.70" z_order="0">
+      <attribute name="type">raised</attribute>
     </polyline>
     <polyline frame="9" keyframe="0" outside="0" occluded="0" points="1280.00,643.20;974.15,554.90;842.95,521.95;811.25,513.30" z_order="0">
+      <attribute name="type">raised</attribute>
     </polyline>
     <polyline frame="10" keyframe="1" outside="0" occluded="0" points="1280.00,643.20;972.70,559.50;843.60,527.40;814.20,517.90" z_order="0">
+      <attribute name="type">raised</attribute>
     </polyline>
     <polyline frame="11" keyframe="1" outside="0" occluded="0" points="1280.00,646.90;972.70,559.50;843.60,527.40;814.20,517.90" z_order="0">
+      <attribute name="type">raised</attribute>
     </polyline>
     <polyline frame="12" keyframe="0" outside="0" occluded="0" points="1280.00,646.90;972.70,559.50;867.80,531.60;829.65,521.55" z_order="0">
+      <attribute name="type">raised</attribute>
     </polyline>
     <polyline frame="13" keyframe="1" outside="0" occluded="0" points="1280.00,646.90;972.70,559.50;892.00,535.80;845.10,525.20" z_order="0">
+      <attribute name="type">raised</attribute>
     </polyline>
     <polyline frame="14" keyframe="0" outside="0" occluded="0" points="1280.00,646.90;1256.55,638.90;916.20,539.75;855.68,521.98;820.50,514.03" z_order="0">
+      <attribute name="type">raised</attribute>
     </polyline>
     <polyline frame="15" keyframe="0" outside="0" occluded="0" points="1280.00,646.90;1233.10,630.90;859.70,520.00;819.35,508.15;795.90,502.85" z_order="0">
+      <attribute name="type">raised</attribute>
     </polyline>
     <polyline frame="16" keyframe="0" outside="0" occluded="0" points="1280.00,646.90;1209.65,622.90;803.20,500.25;771.30,491.68" z_order="0">
+      <attribute name="type">raised</attribute>
     </polyline>
     <polyline frame="17" keyframe="1" outside="0" occluded="0" points="1280.00,646.90;1186.20,614.90;746.70,480.50" z_order="0">
+      <attribute name="type">raised</attribute>
     </polyline>
     <polyline frame="18" keyframe="1" outside="0" occluded="0" points="1280.00,646.90;1186.20,614.90;687.90,464.20" z_order="0">
+      <attribute name="type">raised</attribute>
     </polyline>
     <polyline frame="19" keyframe="0" outside="0" occluded="0" points="1280.00,646.90;1186.20,614.90;687.90,464.20" z_order="0">
+      <attribute name="type">raised</attribute>
     </polyline>
   </track>
   <track id="2" label="lane" source="manual">
     <polyline frame="0" keyframe="1" outside="0" occluded="0" points="984.40,716.74;787.44,560.63" z_order="0">
-      <attribute name="style">đơn</attribute>
-      <attribute name="color">trắng</attribute>
+      <attribute name="style">single</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="pattern">dashed</attribute>
     </polyline>
     <polyline frame="1" keyframe="0" outside="0" occluded="0" points="984.40,716.74;787.59,562.10" z_order="0">
-      <attribute name="style">đơn</attribute>
-      <attribute name="color">trắng</attribute>
+      <attribute name="style">single</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="pattern">dashed</attribute>
     </polyline>
     <polyline frame="2" keyframe="0" outside="0" occluded="0" points="984.40,716.74;787.73,563.57" z_order="0">
-      <attribute name="style">đơn</attribute>
-      <attribute name="color">trắng</attribute>
+      <attribute name="style">single</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="pattern">dashed</attribute>
     </polyline>
     <polyline frame="3" keyframe="0" outside="0" occluded="0" points="984.40,716.74;787.88,565.04" z_order="0">
-      <attribute name="style">đơn</attribute>
-      <attribute name="color">trắng</attribute>
+      <attribute name="style">single</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="pattern">dashed</attribute>
     </polyline>
     <polyline frame="4" keyframe="0" outside="0" occluded="0" points="984.40,716.74;788.02,566.52" z_order="0">
-      <attribute name="style">đơn</attribute>
-      <attribute name="color">trắng</attribute>
+      <attribute name="style">single</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="pattern">dashed</attribute>
     </polyline>
     <polyline frame="5" keyframe="0" outside="0" occluded="0" points="984.40,716.74;788.17,567.99" z_order="0">
-      <attribute name="style">đơn</attribute>
-      <attribute name="color">trắng</attribute>
+      <attribute name="style">single</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="pattern">dashed</attribute>
     </polyline>
     <polyline frame="6" keyframe="0" outside="0" occluded="0" points="984.40,716.74;788.31,569.46" z_order="0">
-      <attribute name="style">đơn</attribute>
-      <attribute name="color">trắng</attribute>
+      <attribute name="style">single</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="pattern">dashed</attribute>
     </polyline>
     <polyline frame="7" keyframe="0" outside="0" occluded="0" points="984.40,716.74;788.46,570.93" z_order="0">
-      <attribute name="style">đơn</attribute>
-      <attribute name="color">trắng</attribute>
+      <attribute name="style">single</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="pattern">dashed</attribute>
     </polyline>
     <polyline frame="8" keyframe="1" outside="0" occluded="0" points="984.40,716.74;788.60,572.40" z_order="0">
-      <attribute name="style">đơn</attribute>
-      <attribute name="color">trắng</attribute>
+      <attribute name="style">single</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="pattern">dashed</attribute>
     </polyline>
     <polyline frame="9" keyframe="1" outside="0" occluded="1" points="984.40,716.74;783.00,581.40" z_order="0">
-      <attribute name="style">đơn</attribute>
-      <attribute name="color">trắng</attribute>
+      <attribute name="style">single</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="pattern">dashed</attribute>
     </polyline>
     <polyline frame="10" keyframe="1" outside="0" occluded="1" points="984.40,716.74;784.70,582.00" z_order="0">
-      <attribute name="style">đơn</attribute>
-      <attribute name="color">trắng</attribute>
+      <attribute name="style">single</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="pattern">dashed</attribute>
     </polyline>
     <polyline frame="11" keyframe="0" outside="0" occluded="1" points="960.53,717.82;784.70,582.00" z_order="0">
-      <attribute name="style">đơn</attribute>
-      <attribute name="color">trắng</attribute>
+      <attribute name="style">single</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="pattern">dashed</attribute>
     </polyline>
     <polyline frame="12" keyframe="0" outside="0" occluded="1" points="936.67,718.91;784.70,582.00" z_order="0">
-      <attribute name="style">đơn</attribute>
-      <attribute name="color">trắng</attribute>
+      <attribute name="style">single</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="pattern">dashed</attribute>
     </polyline>
     <polyline frame="13" keyframe="1" outside="0" occluded="1" points="912.80,720.00;784.70,582.00" z_order="0">
-      <attribute name="style">đơn</attribute>
-      <attribute name="color">trắng</attribute>
+      <attribute name="style">single</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="pattern">dashed</attribute>
     </polyline>
     <polyline frame="14" keyframe="0" outside="0" occluded="1" points="912.80,720.00;784.70,582.00" z_order="0">
-      <attribute name="style">đơn</attribute>
-      <attribute name="color">trắng</attribute>
+      <attribute name="style">single</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="pattern">dashed</attribute>
     </polyline>
     <polyline frame="15" keyframe="0" outside="0" occluded="1" points="912.80,720.00;784.70,582.00" z_order="0">
-      <attribute name="style">đơn</attribute>
-      <attribute name="color">trắng</attribute>
+      <attribute name="style">single</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="pattern">dashed</attribute>
     </polyline>
     <polyline frame="16" keyframe="0" outside="0" occluded="1" points="912.80,720.00;784.70,582.00" z_order="0">
-      <attribute name="style">đơn</attribute>
-      <attribute name="color">trắng</attribute>
+      <attribute name="style">single</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="pattern">dashed</attribute>
     </polyline>
     <polyline frame="17" keyframe="1" outside="1" occluded="0" points="912.80,720.00;784.70,582.00" z_order="0">
-      <attribute name="style">đơn</attribute>
-      <attribute name="color">trắng</attribute>
+      <attribute name="style">single</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="pattern">dashed</attribute>
     </polyline>
   </track>
 </annotations>

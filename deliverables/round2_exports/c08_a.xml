@@ -42,16 +42,25 @@
               <mutable>False</mutable>
               <input_type>select</input_type>
               <default_value />
-              <values>đơn
-đôi</values>
+              <values>single
+double</values>
             </attribute>
             <attribute>
               <name>color</name>
               <mutable>False</mutable>
               <input_type>select</input_type>
               <default_value />
-              <values>trắng
-vàng</values>
+              <values>white
+yellow</values>
+            </attribute>
+            <attribute>
+              <name>pattern</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value />
+              <values>solid
+dashed
+mixed</values>
             </attribute>
           </attributes>
         </label>
@@ -60,6 +69,15 @@ vàng</values>
           <color>#00a36c</color>
           <type>polyline</type>
           <attributes>
+            <attribute>
+              <name>type</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value />
+              <values>raised
+flush
+unknown</values>
+            </attribute>
           </attributes>
         </label>
         <label>
@@ -67,6 +85,15 @@ vàng</values>
           <color>#f6bd16</color>
           <type>polygon</type>
           <attributes>
+            <attribute>
+              <name>type</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value />
+              <values>zebra
+parallel
+other</values>
+            </attribute>
           </attributes>
         </label>
         <label>
@@ -79,9 +106,11 @@ vàng</values>
               <mutable>True</mutable>
               <input_type>select</input_type>
               <default_value />
-              <values>xanh
-vàng
-đỏ</values>
+              <values>red
+yellow
+green
+off
+unknown</values>
             </attribute>
           </attributes>
         </label>
@@ -95,11 +124,11 @@ vàng
               <mutable>False</mutable>
               <input_type>select</input_type>
               <default_value />
-              <values>biển báo cấm
-biển hiệu lệnh
-biển báo nguy hiểm và cảnh báo
-biển chỉ dẫn
-biển phụ, biển viết bằng chữ</values>
+              <values>prohibitory
+warning
+mandatory
+guide
+supplementary</values>
             </attribute>
           </attributes>
         </label>
@@ -109,172 +138,212 @@ biển phụ, biển viết bằng chữ</values>
   </meta>
   <track id="0" label="traffic_light" source="manual">
     <box frame="0" keyframe="1" outside="0" occluded="0" xtl="848.29" ytl="293.67" xbr="870.20" ybr="371.05" rotation="358.10" z_order="0">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
     <box frame="1" keyframe="0" outside="0" occluded="0" xtl="848.29" ytl="293.67" xbr="870.20" ybr="371.05" rotation="358.10" z_order="0">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
     <box frame="2" keyframe="0" outside="0" occluded="0" xtl="848.29" ytl="293.67" xbr="870.20" ybr="371.05" rotation="358.10" z_order="0">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
     <box frame="3" keyframe="0" outside="0" occluded="0" xtl="848.29" ytl="293.67" xbr="870.20" ybr="371.05" rotation="358.10" z_order="0">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
     <box frame="4" keyframe="0" outside="0" occluded="0" xtl="848.29" ytl="293.67" xbr="870.20" ybr="371.05" rotation="358.10" z_order="0">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
     <box frame="5" keyframe="0" outside="0" occluded="0" xtl="848.29" ytl="293.67" xbr="870.20" ybr="371.05" rotation="358.10" z_order="0">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
     <box frame="6" keyframe="0" outside="0" occluded="0" xtl="848.29" ytl="293.67" xbr="870.20" ybr="371.05" rotation="358.10" z_order="0">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
     <box frame="7" keyframe="0" outside="0" occluded="0" xtl="848.29" ytl="293.67" xbr="870.20" ybr="371.05" rotation="358.10" z_order="0">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
     <box frame="8" keyframe="0" outside="0" occluded="0" xtl="848.29" ytl="293.67" xbr="870.20" ybr="371.05" rotation="358.10" z_order="0">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
     <box frame="9" keyframe="0" outside="0" occluded="0" xtl="848.29" ytl="293.67" xbr="870.20" ybr="371.05" rotation="358.10" z_order="0">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
     <box frame="10" keyframe="0" outside="0" occluded="0" xtl="848.29" ytl="293.67" xbr="870.20" ybr="371.05" rotation="358.10" z_order="0">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
     <box frame="11" keyframe="0" outside="0" occluded="0" xtl="848.29" ytl="293.67" xbr="870.20" ybr="371.05" rotation="358.10" z_order="0">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
     <box frame="12" keyframe="0" outside="0" occluded="0" xtl="848.29" ytl="293.67" xbr="870.20" ybr="371.05" rotation="358.10" z_order="0">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
     <box frame="13" keyframe="0" outside="0" occluded="0" xtl="848.29" ytl="293.67" xbr="870.20" ybr="371.05" rotation="358.10" z_order="0">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
     <box frame="14" keyframe="0" outside="0" occluded="0" xtl="848.29" ytl="293.67" xbr="870.20" ybr="371.05" rotation="358.10" z_order="0">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
     <box frame="15" keyframe="0" outside="0" occluded="0" xtl="848.29" ytl="293.67" xbr="870.20" ybr="371.05" rotation="358.10" z_order="0">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
     <box frame="16" keyframe="0" outside="0" occluded="0" xtl="848.29" ytl="293.67" xbr="870.20" ybr="371.05" rotation="358.10" z_order="0">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
     <box frame="17" keyframe="0" outside="0" occluded="0" xtl="848.29" ytl="293.67" xbr="870.20" ybr="371.05" rotation="358.10" z_order="0">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
     <box frame="18" keyframe="0" outside="0" occluded="0" xtl="848.29" ytl="293.67" xbr="870.20" ybr="371.05" rotation="358.10" z_order="0">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
     <box frame="19" keyframe="0" outside="0" occluded="0" xtl="848.29" ytl="293.67" xbr="870.20" ybr="371.05" rotation="358.10" z_order="0">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
   </track>
   <track id="1" label="road_curb" source="manual">
     <polyline frame="0" keyframe="1" outside="0" occluded="0" points="0.00,633.06;29.51,630.20;62.26,626.83;94.54,622.49;126.14,617.05;156.87,611.65;187.60,604.62;221.13,596.77;251.43,588.97;278.94,578.71;301.43,569.07;324.31,560.98;340.16,552.21" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="1" keyframe="0" outside="0" occluded="0" points="0.00,633.06;29.51,630.20;62.26,626.83;94.54,622.49;126.14,617.05;156.87,611.65;187.60,604.62;221.13,596.77;251.43,588.97;278.94,578.71;301.43,569.07;324.31,560.98;340.16,552.21" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="2" keyframe="0" outside="0" occluded="0" points="0.00,633.06;29.51,630.20;62.26,626.83;94.54,622.49;126.14,617.05;156.87,611.65;187.60,604.62;221.13,596.77;251.43,588.97;278.94,578.71;301.43,569.07;324.31,560.98;340.16,552.21" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="3" keyframe="0" outside="0" occluded="0" points="0.00,633.06;29.51,630.20;62.26,626.83;94.54,622.49;126.14,617.05;156.87,611.65;187.60,604.62;221.13,596.77;251.43,588.97;278.94,578.71;301.43,569.07;324.31,560.98;340.16,552.21" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="4" keyframe="0" outside="0" occluded="0" points="0.00,633.06;29.51,630.20;62.26,626.83;94.54,622.49;126.14,617.05;156.87,611.65;187.60,604.62;221.13,596.77;251.43,588.97;278.94,578.71;301.43,569.07;324.31,560.98;340.16,552.21" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="5" keyframe="0" outside="0" occluded="0" points="0.00,633.06;29.51,630.20;62.26,626.83;94.54,622.49;126.14,617.05;156.87,611.65;187.60,604.62;221.13,596.77;251.43,588.97;278.94,578.71;301.43,569.07;324.31,560.98;340.16,552.21" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="6" keyframe="0" outside="0" occluded="0" points="0.00,633.06;29.51,630.20;62.26,626.83;94.54,622.49;126.14,617.05;156.87,611.65;187.60,604.62;221.13,596.77;251.43,588.97;278.94,578.71;301.43,569.07;324.31,560.98;340.16,552.21" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="7" keyframe="0" outside="0" occluded="0" points="0.00,633.06;29.51,630.20;62.26,626.83;94.54,622.49;126.14,617.05;156.87,611.65;187.60,604.62;221.13,596.77;251.43,588.97;278.94,578.71;301.43,569.07;324.31,560.98;340.16,552.21" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="8" keyframe="0" outside="0" occluded="0" points="0.00,633.06;29.51,630.20;62.26,626.83;94.54,622.49;126.14,617.05;156.87,611.65;187.60,604.62;221.13,596.77;251.43,588.97;278.94,578.71;301.43,569.07;324.31,560.98;340.16,552.21" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="9" keyframe="0" outside="0" occluded="0" points="0.00,633.06;29.51,630.20;62.26,626.83;94.54,622.49;126.14,617.05;156.87,611.65;187.60,604.62;221.13,596.77;251.43,588.97;278.94,578.71;301.43,569.07;324.31,560.98;340.16,552.21" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="10" keyframe="0" outside="0" occluded="0" points="0.00,633.06;29.51,630.20;62.26,626.83;94.54,622.49;126.14,617.05;156.87,611.65;187.60,604.62;221.13,596.77;251.43,588.97;278.94,578.71;301.43,569.07;324.31,560.98;340.16,552.21" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="11" keyframe="0" outside="0" occluded="0" points="0.00,633.06;29.51,630.20;62.26,626.83;94.54,622.49;126.14,617.05;156.87,611.65;187.60,604.62;221.13,596.77;251.43,588.97;278.94,578.71;301.43,569.07;324.31,560.98;340.16,552.21" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="12" keyframe="0" outside="0" occluded="0" points="0.00,633.06;29.51,630.20;62.26,626.83;94.54,622.49;126.14,617.05;156.87,611.65;187.60,604.62;221.13,596.77;251.43,588.97;278.94,578.71;301.43,569.07;324.31,560.98;340.16,552.21" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="13" keyframe="0" outside="0" occluded="0" points="0.00,633.06;29.51,630.20;62.26,626.83;94.54,622.49;126.14,617.05;156.87,611.65;187.60,604.62;221.13,596.77;251.43,588.97;278.94,578.71;301.43,569.07;324.31,560.98;340.16,552.21" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="14" keyframe="0" outside="0" occluded="0" points="0.00,633.06;29.51,630.20;62.26,626.83;94.54,622.49;126.14,617.05;156.87,611.65;187.60,604.62;221.13,596.77;251.43,588.97;278.94,578.71;301.43,569.07;324.31,560.98;340.16,552.21" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="15" keyframe="0" outside="0" occluded="0" points="0.00,633.06;29.51,630.20;62.26,626.83;94.54,622.49;126.14,617.05;156.87,611.65;187.60,604.62;221.13,596.77;251.43,588.97;278.94,578.71;301.43,569.07;324.31,560.98;340.16,552.21" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="16" keyframe="1" outside="0" occluded="1" points="0.00,633.06;29.51,630.20;62.26,626.83;94.54,622.49;126.14,617.05;156.87,611.65;187.60,604.62;221.13,596.77;251.43,588.97;278.94,578.71;301.43,569.07;324.31,560.98;340.16,552.21" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="17" keyframe="0" outside="0" occluded="1" points="0.00,633.06;29.51,630.20;62.26,626.83;94.54,622.49;126.14,617.05;156.87,611.65;187.60,604.62;221.13,596.77;251.43,588.97;278.94,578.71;301.43,569.07;324.31,560.98;340.16,552.21" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="18" keyframe="0" outside="0" occluded="1" points="0.00,633.06;29.51,630.20;62.26,626.83;94.54,622.49;126.14,617.05;156.87,611.65;187.60,604.62;221.13,596.77;251.43,588.97;278.94,578.71;301.43,569.07;324.31,560.98;340.16,552.21" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="19" keyframe="0" outside="0" occluded="1" points="0.00,633.06;29.51,630.20;62.26,626.83;94.54,622.49;126.14,617.05;156.87,611.65;187.60,604.62;221.13,596.77;251.43,588.97;278.94,578.71;301.43,569.07;324.31,560.98;340.16,552.21" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
   </track>
   <track id="2" label="road_curb" source="manual">
     <polyline frame="0" keyframe="1" outside="0" occluded="0" points="1088.46,628.89;1108.76,637.58;1129.41,645.72;1190.32,672.01;1219.72,683.10;1240.13,691.95;1255.86,697.95;1280.00,708.65" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="1" keyframe="1" outside="0" occluded="0" points="1068.00,620.30;1108.76,637.58;1129.41,645.72;1190.32,672.01;1219.72,683.10;1240.13,691.95;1255.86,697.95;1280.00,708.65" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="2" keyframe="1" outside="0" occluded="0" points="1050.90,613.70;1108.76,637.58;1129.41,645.72;1190.32,672.01;1219.72,683.10;1240.13,691.95;1255.86,697.95;1280.00,708.65" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="3" keyframe="1" outside="0" occluded="0" points="1039.00,608.70;1108.76,637.58;1129.41,645.72;1190.32,672.01;1219.72,683.10;1240.13,691.95;1255.86,697.95;1280.00,708.65" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="4" keyframe="1" outside="0" occluded="0" points="1028.90,605.10;1108.76,637.58;1129.41,645.72;1190.32,672.01;1219.72,683.10;1240.13,691.95;1255.86,697.95;1280.00,708.65" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="5" keyframe="1" outside="0" occluded="0" points="1023.90,603.30;1108.76,637.58;1129.41,645.72;1190.32,672.01;1219.72,683.10;1240.13,691.95;1255.86,697.95;1280.00,708.65" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="6" keyframe="0" outside="0" occluded="0" points="1023.90,603.30;1108.76,637.58;1129.41,645.72;1190.32,672.01;1219.72,683.10;1240.13,691.95;1255.86,697.95;1280.00,708.65" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="7" keyframe="0" outside="0" occluded="0" points="1023.90,603.30;1108.76,637.58;1129.41,645.72;1190.32,672.01;1219.72,683.10;1240.13,691.95;1255.86,697.95;1280.00,708.65" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="8" keyframe="0" outside="0" occluded="0" points="1023.90,603.30;1108.76,637.58;1129.41,645.72;1190.32,672.01;1219.72,683.10;1240.13,691.95;1255.86,697.95;1280.00,708.65" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="9" keyframe="0" outside="0" occluded="0" points="1023.90,603.30;1108.76,637.58;1129.41,645.72;1190.32,672.01;1219.72,683.10;1240.13,691.95;1255.86,697.95;1280.00,708.65" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="10" keyframe="0" outside="0" occluded="0" points="1023.90,603.30;1108.76,637.58;1129.41,645.72;1190.32,672.01;1219.72,683.10;1240.13,691.95;1255.86,697.95;1280.00,708.65" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="11" keyframe="0" outside="0" occluded="0" points="1023.90,603.30;1108.76,637.58;1129.41,645.72;1190.32,672.01;1219.72,683.10;1240.13,691.95;1255.86,697.95;1280.00,708.65" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="12" keyframe="0" outside="0" occluded="0" points="1023.90,603.30;1108.76,637.58;1129.41,645.72;1190.32,672.01;1219.72,683.10;1240.13,691.95;1255.86,697.95;1280.00,708.65" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="13" keyframe="0" outside="0" occluded="0" points="1023.90,603.30;1108.76,637.58;1129.41,645.72;1190.32,672.01;1219.72,683.10;1240.13,691.95;1255.86,697.95;1280.00,708.65" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="14" keyframe="0" outside="0" occluded="0" points="1023.90,603.30;1108.76,637.58;1129.41,645.72;1190.32,672.01;1219.72,683.10;1240.13,691.95;1255.86,697.95;1280.00,708.65" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="15" keyframe="0" outside="0" occluded="0" points="1023.90,603.30;1108.76,637.58;1129.41,645.72;1190.32,672.01;1219.72,683.10;1240.13,691.95;1255.86,697.95;1280.00,708.65" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="16" keyframe="0" outside="0" occluded="0" points="1023.90,603.30;1108.76,637.58;1129.41,645.72;1190.32,672.01;1219.72,683.10;1240.13,691.95;1255.86,697.95;1280.00,708.65" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="17" keyframe="0" outside="0" occluded="0" points="1023.90,603.30;1108.76,637.58;1129.41,645.72;1190.32,672.01;1219.72,683.10;1240.13,691.95;1255.86,697.95;1280.00,708.65" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="18" keyframe="0" outside="0" occluded="0" points="1023.90,603.30;1108.76,637.58;1129.41,645.72;1190.32,672.01;1219.72,683.10;1240.13,691.95;1255.86,697.95;1280.00,708.65" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
     <polyline frame="19" keyframe="0" outside="0" occluded="0" points="1023.90,603.30;1108.76,637.58;1129.41,645.72;1190.32,672.01;1219.72,683.10;1240.13,691.95;1255.86,697.95;1280.00,708.65" z_order="0">
-      </polyline>
+      <attribute name="type">raised</attribute>
+    </polyline>
   </track>
   <track id="3" label="traffic_light" source="manual">
     <box frame="0" keyframe="1" outside="0" occluded="1" z_order="0" xtl="859.00" ytl="407.50" xbr="868.00" ybr="429.00">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
     <box frame="19" keyframe="1" outside="0" occluded="1" z_order="0" xtl="859.00" ytl="407.50" xbr="868.00" ybr="429.00">
-      <attribute name="color">đỏ</attribute>
+      <attribute name="color">red</attribute>
     </box>
   </track>
   <track id="4" label="traffic_sign" source="manual">
     <box frame="0" keyframe="1" outside="0" occluded="0" z_order="0" xtl="688.50" ytl="396.80" xbr="700.80" ybr="408.60">
-      <attribute name="group">biển báo cấm</attribute>
+      <attribute name="group">prohibitory</attribute>
     </box>
     <box frame="19" keyframe="1" outside="0" occluded="0" z_order="0" xtl="688.50" ytl="396.80" xbr="700.80" ybr="408.60">
-      <attribute name="group">biển báo cấm</attribute>
+      <attribute name="group">prohibitory</attribute>
     </box>
   </track>
   <track id="5" label="traffic_sign" source="manual">
     <box frame="0" keyframe="1" outside="0" occluded="0" z_order="0" xtl="685.20" ytl="413.80" xbr="704.80" ybr="425.20">
-      <attribute name="group">biển chỉ dẫn</attribute>
+      <attribute name="group">guide</attribute>
     </box>
     <box frame="19" keyframe="1" outside="0" occluded="0" z_order="0" xtl="685.20" ytl="413.80" xbr="704.80" ybr="425.20">
-      <attribute name="group">biển chỉ dẫn</attribute>
+      <attribute name="group">guide</attribute>
     </box>
   </track>
 </annotations>

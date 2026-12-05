@@ -37,7 +37,9 @@
   },
   "attribute_kappa": {
     "lane.color": 1.0,
-    "lane.style": 1.0
+    "lane.pattern": 1.0,
+    "lane.style": 1.0,
+    "road_curb.type": 1.0
   },
   "mean_polyline_deviation_px": 5.3587891669859165,
   "id_switches": 0,
@@ -45,6 +47,6 @@
     "attribute_transitions": 0,
     "reversal_events": 0,
     "suspicious_transitions": 0,
-    "populated_attribute_values": 34
+    "populated_attribute_values": 91
   }
 }

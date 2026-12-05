@@ -18,7 +18,7 @@
     "f1": 1.0
   },
   "per_label": {
-    "traffic_light": {
+    "traffic_sign": {
       "expected": 40,
       "actual": 40,
       "matched": 40,
@@ -26,7 +26,7 @@
       "recall": 1.0,
       "f1": 1.0
     },
-    "traffic_sign": {
+    "traffic_light": {
       "expected": 40,
       "actual": 40,
       "matched": 40,
@@ -44,6 +44,7 @@
     }
   },
   "attribute_kappa": {
+    "road_curb.type": 1.0,
     "traffic_light.color": 1.0,
     "traffic_sign.group": 1.0
   },
@@ -53,6 +54,6 @@
     "attribute_transitions": 0,
     "reversal_events": 0,
     "suspicious_transitions": 0,
-    "populated_attribute_values": 80
+    "populated_attribute_values": 120
   }
 }

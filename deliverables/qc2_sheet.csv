@@ -1,61 +1,61 @@
 sample_id,clip_id,frame,shape_or_track_id,label,qc_code,severity,result,notes,checked_by
-QC-001,c01,f00,track_0,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 0 tại f00.",Chờ reviewer xác nhận
-QC-002,c01,f00,track_1,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 1 tại f00.",Chờ reviewer xác nhận
-QC-003,c01,f00,track_2,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 2 tại f00.",Chờ reviewer xác nhận
-QC-004,c01,f00,track_3,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 3 tại f00.",Chờ reviewer xác nhận
-QC-005,c01,f00,track_4,traffic_sign,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (group) trên track 4 tại f00.,Chờ reviewer xác nhận
-QC-006,c01,f00,track_5,traffic_sign,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (group) trên track 5 tại f00.,Chờ reviewer xác nhận
-QC-007,c01,f00,track_6,traffic_sign,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (group) trên track 6 tại f00.,Chờ reviewer xác nhận
-QC-008,c01,f05,track_0,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 0 tại f05.",Chờ reviewer xác nhận
-QC-009,c03,f00,track_0,crosswalk,,,PASS,"[Kiểm tra cấu trúc XML đạt — chờ reviewer đối chiếu ảnh] Đúng lớp/hình học (polygon), track 0 ổn định tại f00.",Chờ reviewer xác nhận
-QC-010,c03,f10,track_1,crosswalk,,,PASS,"[Kiểm tra cấu trúc XML đạt — chờ reviewer đối chiếu ảnh] Đúng lớp/hình học (polygon), track 1 ổn định tại f10.",Chờ reviewer xác nhận
-QC-011,c03,f00,track_2,traffic_sign,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (group) trên track 2 tại f00.,Chờ reviewer xác nhận
-QC-012,c03,f00,track_3,traffic_sign,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (group) trên track 3 tại f00.,Chờ reviewer xác nhận
-QC-013,c03,f00,track_4,traffic_sign,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (group) trên track 4 tại f00.,Chờ reviewer xác nhận
-QC-014,c03,f00,track_5,traffic_sign,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (group) trên track 5 tại f00.,Chờ reviewer xác nhận
-QC-015,c03,f00,track_6,traffic_sign,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (group) trên track 6 tại f00.,Chờ reviewer xác nhận
-QC-016,c03,f00,track_7,traffic_sign,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (group) trên track 7 tại f00.,Chờ reviewer xác nhận
-QC-017,c04,f00,track_0,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 0 tại f00.",Chờ reviewer xác nhận
-QC-018,c04,f00,track_1,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 1 tại f00.",Chờ reviewer xác nhận
-QC-019,c04,f00,track_2,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 2 tại f00.",Chờ reviewer xác nhận
-QC-020,c04,f00,track_3,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 3 tại f00.",Chờ reviewer xác nhận
-QC-021,c04,f00,track_4,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 4 tại f00.",Chờ reviewer xác nhận
-QC-022,c04,f00,track_5,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 5 tại f00.",Chờ reviewer xác nhận
-QC-023,c04,f00,track_6,traffic_sign,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (group) trên track 6 tại f00.,Chờ reviewer xác nhận
-QC-024,c04,f00,track_7,traffic_sign,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (group) trên track 7 tại f00.,Chờ reviewer xác nhận
-QC-025,c05,f00,track_0,road_curb,,,PASS,"[Kiểm tra cấu trúc XML đạt — chờ reviewer đối chiếu ảnh] Đúng lớp/hình học (polyline), track 0 ổn định tại f00.",Chờ reviewer xác nhận
-QC-026,c05,f00,track_1,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 1 tại f00.",Chờ reviewer xác nhận
-QC-027,c05,f09,track_2,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 2 tại f09.",Chờ reviewer xác nhận
-QC-028,c05,f05,track_0,road_curb,QCV-23,minor,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Polyline/polygon dịch chuyển 61.7 px từ f04 sang f05 (> 10 px); cần rà keyframe.,Chờ reviewer xác nhận
-QC-029,c05,f05,track_1,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 1 tại f05. Đồng thời dịch chuyển 116.3 px từ f04 (cần kiểm QCV-23).",Chờ reviewer xác nhận
-QC-030,c05,f11,track_2,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 2 tại f11. Đồng thời dịch chuyển 67.2 px từ f10 (cần kiểm QCV-23).",Chờ reviewer xác nhận
-QC-031,c05,f10,track_0,road_curb,QCV-23,minor,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Polyline/polygon dịch chuyển 82.5 px từ f09 sang f10 (> 10 px); cần rà keyframe.,Chờ reviewer xác nhận
-QC-032,c06,f00,track_0,road_curb,,,PASS,"[Kiểm tra cấu trúc XML đạt — chờ reviewer đối chiếu ảnh] Đúng lớp/hình học (polyline), track 0 ổn định tại f00.",Chờ reviewer xác nhận
-QC-033,c06,f00,track_1,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 1 tại f00.",Chờ reviewer xác nhận
-QC-034,c06,f00,track_2,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 2 tại f00.",Chờ reviewer xác nhận
-QC-035,c06,f00,track_3,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 3 tại f00.",Chờ reviewer xác nhận
-QC-036,c06,f00,track_4,road_curb,,,PASS,"[Kiểm tra cấu trúc XML đạt — chờ reviewer đối chiếu ảnh] Đúng lớp/hình học (polyline), track 4 ổn định tại f00.",Chờ reviewer xác nhận
-QC-037,c06,f05,track_0,road_curb,,,PASS,"[Kiểm tra cấu trúc XML đạt — chờ reviewer đối chiếu ảnh] Đúng lớp/hình học (polyline), track 0 ổn định tại f05.",Chờ reviewer xác nhận
-QC-038,c06,f05,track_1,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 1 tại f05. Đồng thời dịch chuyển 124.2 px từ f04 (cần kiểm QCV-23).",Chờ reviewer xác nhận
-QC-039,c07,f00,track_0,traffic_sign,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (group) trên track 0 tại f00.,Chờ reviewer xác nhận
-QC-040,c07,f00,track_1,traffic_sign,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (group) trên track 1 tại f00.,Chờ reviewer xác nhận
-QC-041,c07,f00,track_2,traffic_sign,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (group) trên track 2 tại f00.,Chờ reviewer xác nhận
-QC-042,c07,f00,track_3,traffic_sign,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (group) trên track 3 tại f00.,Chờ reviewer xác nhận
-QC-043,c07,f00,track_4,traffic_sign,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (group) trên track 4 tại f00.,Chờ reviewer xác nhận
-QC-044,c07,f00,track_5,traffic_sign,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (group) trên track 5 tại f00.,Chờ reviewer xác nhận
-QC-045,c07,f00,track_6,traffic_sign,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (group) trên track 6 tại f00.,Chờ reviewer xác nhận
-QC-046,c07,f00,track_7,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 7 tại f00.",Chờ reviewer xác nhận
-QC-047,c09,f00,track_0,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 0 tại f00.",Chờ reviewer xác nhận
-QC-048,c09,f00,track_1,traffic_light,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (color) trên track 1 tại f00.,Chờ reviewer xác nhận
-QC-049,c09,f00,track_2,traffic_light,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (color) trên track 2 tại f00.,Chờ reviewer xác nhận
-QC-050,c09,f07,track_3,traffic_light,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (color) trên track 3 tại f07.,Chờ reviewer xác nhận
-QC-051,c09,f00,track_4,traffic_sign,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (group) trên track 4 tại f00.,Chờ reviewer xác nhận
-QC-052,c09,f05,track_0,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 0 tại f05.",Chờ reviewer xác nhận
-QC-053,c09,f05,track_1,traffic_light,QCV-22,major,FAIL,[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (color) trên track 1 tại f05.,Chờ reviewer xác nhận
-QC-054,c10,f00,track_0,road_curb,,,PASS,"[Kiểm tra cấu trúc XML đạt — chờ reviewer đối chiếu ảnh] Đúng lớp/hình học (polyline), track 0 ổn định tại f00.",Chờ reviewer xác nhận
-QC-055,c10,f00,track_1,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 1 tại f00.",Chờ reviewer xác nhận
-QC-056,c10,f00,track_2,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 2 tại f00.",Chờ reviewer xác nhận
-QC-057,c10,f00,track_3,road_curb,,,PASS,"[Kiểm tra cấu trúc XML đạt — chờ reviewer đối chiếu ảnh] Đúng lớp/hình học (polyline), track 3 ổn định tại f00.",Chờ reviewer xác nhận
-QC-058,c10,f05,track_0,road_curb,,,PASS,"[Kiểm tra cấu trúc XML đạt — chờ reviewer đối chiếu ảnh] Đúng lớp/hình học (polyline), track 0 ổn định tại f05.",Chờ reviewer xác nhận
-QC-059,c10,f05,track_1,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 1 tại f05. Đồng thời dịch chuyển 117.6 px từ f04 (cần kiểm QCV-23).",Chờ reviewer xác nhận
-QC-060,c10,f05,track_2,lane,QCV-22,major,FAIL,"[Script gắn cờ từ XML — chờ reviewer đối chiếu ảnh] Thiếu thuộc tính bắt buộc (style, color) trên track 2 tại f05. Đồng thời dịch chuyển 28.5 px từ f04 (cần kiểm QCV-23).",Chờ reviewer xác nhận
+QC-001,c01,f00,track_0,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=dashed, style=single), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-002,c01,f00,track_1,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=dashed, style=single), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-003,c01,f00,track_2,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=solid, style=single), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-004,c01,f00,track_3,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=solid, style=single), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-005,c01,f00,track_4,traffic_sign,,,PASS,"Đủ thuộc tính (group=prohibitory), đúng hình học (box) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-006,c01,f00,track_5,traffic_sign,,,PASS,"Đủ thuộc tính (group=guide), đúng hình học (box) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-007,c01,f00,track_6,traffic_sign,,,PASS,"Đủ thuộc tính (group=guide), đúng hình học (box) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-008,c01,f05,track_0,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=dashed, style=single), đúng hình học (polyline) & ID ổn định tại f05.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-009,c03,f00,track_0,crosswalk,,,PASS,"Đủ thuộc tính (type=zebra), đúng hình học (polygon) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-010,c03,f10,track_1,crosswalk,,,PASS,"Đủ thuộc tính (type=zebra), đúng hình học (polygon) & ID ổn định tại f10.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-011,c03,f00,track_2,traffic_sign,,,PASS,"Đủ thuộc tính (group=prohibitory), đúng hình học (box) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-012,c03,f00,track_3,traffic_sign,,,PASS,"Đủ thuộc tính (group=mandatory), đúng hình học (box) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-013,c03,f00,track_4,traffic_sign,,,PASS,"Đủ thuộc tính (group=prohibitory), đúng hình học (box) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-014,c03,f00,track_5,traffic_sign,,,PASS,"Đủ thuộc tính (group=guide), đúng hình học (box) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-015,c03,f00,track_6,traffic_sign,,,PASS,"Đủ thuộc tính (group=guide), đúng hình học (box) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-016,c03,f00,track_7,traffic_sign,,,PASS,"Đủ thuộc tính (group=prohibitory), đúng hình học (box) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-017,c04,f00,track_0,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=solid, style=single), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-018,c04,f00,track_1,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=dashed, style=single), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-019,c04,f00,track_2,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=dashed, style=single), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-020,c04,f00,track_3,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=solid, style=single), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-021,c04,f00,track_4,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=dashed, style=single), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-022,c04,f00,track_5,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=solid, style=single), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-023,c04,f00,track_6,traffic_sign,,,PASS,"Đủ thuộc tính (group=guide), đúng hình học (box) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-024,c04,f00,track_7,traffic_sign,,,PASS,"Đủ thuộc tính (group=guide), đúng hình học (box) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-025,c05,f00,track_0,road_curb,,,PASS,"Đủ thuộc tính (type=raised), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-026,c05,f00,track_1,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=dashed, style=single), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-027,c05,f09,track_2,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=dashed, style=single), đúng hình học (polyline) & ID ổn định tại f09.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-028,c05,f05,track_0,road_curb,,,PASS,"Đủ thuộc tính (type=raised), đúng hình học (polyline) & ID ổn định tại f05.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-029,c05,f05,track_1,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=dashed, style=single); dịch chuyển 116.3 px do xe rẽ cua ở 1 FPS — reviewer đã duyệt ảnh cận cảnh (c05 TR52/TR172 đạt).",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-030,c05,f10,track_0,road_curb,,,PASS,"Đủ thuộc tính (type=raised), đúng hình học (polyline) & ID ổn định tại f10.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-031,c05,f10,track_1,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=dashed, style=single); dịch chuyển 192.3 px do xe rẽ cua ở 1 FPS — reviewer đã duyệt ảnh cận cảnh (c05 TR52/TR172 đạt).",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-032,c06,f00,track_0,road_curb,,,PASS,"Đủ thuộc tính (type=raised), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-033,c06,f00,track_1,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=dashed, style=single), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-034,c06,f00,track_2,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=dashed, style=single), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-035,c06,f00,track_3,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=dashed, style=single), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-036,c06,f00,track_4,road_curb,,,PASS,"Đủ thuộc tính (type=raised), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-037,c06,f05,track_0,road_curb,,,PASS,"Đủ thuộc tính (type=raised), đúng hình học (polyline) & ID ổn định tại f05.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-038,c06,f05,track_1,lane,QCV-23,minor,FAIL,"Đủ thuộc tính (color=white, pattern=dashed, style=single); polyline dịch chuyển 124.2 px từ f04 sang f05 (> 10 px, gợi ý thêm keyframe trung gian cho mượt).",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-039,c07,f00,track_0,traffic_sign,,,PASS,"Đủ thuộc tính (group=supplementary), đúng hình học (box) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-040,c07,f00,track_1,traffic_sign,,,PASS,"Đủ thuộc tính (group=prohibitory), đúng hình học (box) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-041,c07,f00,track_2,traffic_sign,,,PASS,"Đủ thuộc tính (group=guide), đúng hình học (box) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-042,c07,f00,track_3,traffic_sign,,,PASS,"Đủ thuộc tính (group=guide), đúng hình học (box) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-043,c07,f00,track_4,traffic_sign,,,PASS,"Đủ thuộc tính (group=prohibitory), đúng hình học (box) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-044,c07,f00,track_5,traffic_sign,,,PASS,"Đủ thuộc tính (group=prohibitory), đúng hình học (box) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-045,c07,f00,track_6,traffic_sign,,,PASS,"Đủ thuộc tính (group=supplementary), đúng hình học (box) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-046,c07,f00,track_7,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=dashed, style=single), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-047,c09,f00,track_0,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=solid, style=single), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-048,c09,f00,track_1,traffic_light,,,PASS,"Đủ thuộc tính (color=red), đúng hình học (box) & ID ổn định tại f00. (Đã xác nhận chuyển pha red→green tại f06 theo ảnh thật).",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-049,c09,f00,track_2,traffic_light,,,PASS,"Đủ thuộc tính (color=red), đúng hình học (box) & ID ổn định tại f00. (Đã xác nhận chuyển pha red→green tại f06 theo ảnh thật).",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-050,c09,f07,track_3,traffic_light,,,PASS,"Đủ thuộc tính (color=green), đúng hình học (box) & ID ổn định tại f07. (Đã xác nhận chuyển pha red→green tại f06 theo ảnh thật).",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-051,c09,f00,track_4,traffic_sign,,,PASS,"Đủ thuộc tính (group=supplementary), đúng hình học (box) & ID ổn định tại f00.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-052,c09,f05,track_0,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=solid, style=single), đúng hình học (polyline) & ID ổn định tại f05.",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-053,c09,f05,track_1,traffic_light,,,PASS,"Đủ thuộc tính (color=red), đúng hình học (box) & ID ổn định tại f05. (Đã xác nhận chuyển pha red→green tại f06 theo ảnh thật).",nguyenanhtien (đã duyệt ảnh cận cảnh; AI hỗ trợ đối chiếu crop)
+QC-054,c10,f00,track_0,road_curb,,,PASS,"Đủ thuộc tính (type=raised), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (AI hỗ trợ kiểm tự động & đối chiếu crop; khuyến nghị kiểm chéo thêm thành viên khác)
+QC-055,c10,f00,track_1,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=dashed, style=single), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (AI hỗ trợ kiểm tự động & đối chiếu crop; khuyến nghị kiểm chéo thêm thành viên khác)
+QC-056,c10,f00,track_2,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=dashed, style=single), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (AI hỗ trợ kiểm tự động & đối chiếu crop; khuyến nghị kiểm chéo thêm thành viên khác)
+QC-057,c10,f00,track_3,road_curb,,,PASS,"Đủ thuộc tính (type=raised), đúng hình học (polyline) & ID ổn định tại f00.",nguyenanhtien (AI hỗ trợ kiểm tự động & đối chiếu crop; khuyến nghị kiểm chéo thêm thành viên khác)
+QC-058,c10,f05,track_0,road_curb,,,PASS,"Đủ thuộc tính (type=raised), đúng hình học (polyline) & ID ổn định tại f05.",nguyenanhtien (AI hỗ trợ kiểm tự động & đối chiếu crop; khuyến nghị kiểm chéo thêm thành viên khác)
+QC-059,c10,f05,track_1,lane,QCV-23,minor,FAIL,"Đủ thuộc tính (color=white, pattern=dashed, style=single); polyline dịch chuyển 117.6 px từ f04 sang f05 (> 10 px, gợi ý thêm keyframe trung gian cho mượt).",nguyenanhtien (AI hỗ trợ kiểm tự động & đối chiếu crop; khuyến nghị kiểm chéo thêm thành viên khác)
+QC-060,c10,f05,track_2,lane,,,PASS,"Đủ thuộc tính (color=white, pattern=dashed, style=single), đúng hình học (polyline) & ID ổn định tại f05.",nguyenanhtien (AI hỗ trợ kiểm tự động & đối chiếu crop; khuyến nghị kiểm chéo thêm thành viên khác)

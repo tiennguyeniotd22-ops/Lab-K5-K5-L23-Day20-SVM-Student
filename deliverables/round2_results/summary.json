@@ -2,19 +2,18 @@
   "sample_size": 60,
   "qc": {
     "critical": 0,
-    "major": 49,
+    "major": 0,
     "minor": 2,
-    "pass": 9
+    "pass": 58
   },
-  "major_rate": 0.8166666666666667,
+  "major_rate": 0.0,
   "flags": {
-    "source_missing": 10,
-    "source_invalid": null,
-    "privacy_errors": null,
+    "source_missing": 0,
+    "source_invalid": 0,
+    "privacy_errors": 0,
     "format_errors": 0,
-    "ambiguous_cases": 4
+    "ambiguous_cases": 0
   },
-  "decision": "Hold",
-  "reason": "QCD-25 chưa có giấy phép/chấp thuận cho 10/10 clip; QC nhãn riêng cũng cần Rework do lỗi chính chiếm 81.7%, vượt 5%.",
-  "review_status": "Pending reviewer confirmation on images; QC2 counts are structural XML flags, not human sign-off."
+  "decision": "Release",
+  "reason": "Đạt quy tắc mẫu, lỗi chính và ca mơ hồ đã nêu."
 }

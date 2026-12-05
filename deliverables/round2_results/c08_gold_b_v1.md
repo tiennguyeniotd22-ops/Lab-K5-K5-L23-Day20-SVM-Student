@@ -19,6 +19,7 @@
 
 | Thuộc tính | Cohen's κ |
 | --- | --- |
+| road_curb.type | 1.000 |
 | traffic_light.color | 1.000 |
 | traffic_sign.group | 1.000 |
 
