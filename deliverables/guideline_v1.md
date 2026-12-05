@@ -1,7 +1,7 @@
 # Guideline v1 — teamA (Áp dụng cho Round 2 & Chuẩn hóa thuộc tính cuối)
 
-**Ngày ban hành:** 2026-12-04 · **Cơ sở:** Cập nhật từ [`guideline_v0.md`](../templates/guideline_v0.md) sau IAA v0 (`c02`, `c08`), đối chiếu trực tiếp ảnh gốc, review pre-label Task 2 (`c03`) và duyệt trực quan của reviewer (`nguyenanhtien`).  
-**Trạng thái áp dụng:** Nhóm đã được xác nhận không cần chờ coach duyệt form riêng, được phép lấy nhiều clip từ cùng một video nguồn và đã đổi vai cho Round 2 (giao toàn bộ 10 task chính `01_teamA_c01` → `10_teamA_c10` cho `nguyenanhtien` review/chỉnh sửa; thu hồi 4 task phụ về `admin`). Toàn bộ thay đổi được lưu vết bằng mã `CR-teamA-01`…`CR-teamA-04` trong [`guideline_change_requests.csv`](guideline_change_requests.csv) và [`changelog.md`](changelog.md).
+**Ngày ban hành:** 2026-12-04 · **Cơ sở:** Cập nhật từ [`guideline_v0.md`](../templates/guideline_v0.md) sau IAA v0 (`c02`, `c08`), đối chiếu ảnh gốc, rà soát pre-label Task 2 (`c03`) và được người rà soát (`nguyenanhtien`) xác nhận trên ảnh.
+**Trạng thái áp dụng:** Coach xác nhận nhóm được dùng nhiều clip từ cùng một video nguồn và miễn bước duyệt form riêng cho Guideline v1. Ngoại lệ này không thay thế yêu cầu về quyền sử dụng nguồn. Ở Round 2, 10 task chính (`01_teamA_c01` → `10_teamA_c10`) được giao cho `nguyenanhtien` rà soát và chỉnh sửa; 4 task phụ được thu hồi về `admin`. Các thay đổi được ghi bằng mã `CR-teamA-01`…`CR-teamA-04` trong [`guideline_change_requests.csv`](guideline_change_requests.csv) và [`changelog.md`](changelog.md).
 
 ## 1. Năm lớp nhãn & bộ thuộc tính chuẩn hóa (CVAT Select)
 
@@ -28,5 +28,5 @@
 
 - Mỗi đối tượng giữ một `track_id` duy nhất (`QCV-21`), không gộp hai vật vào một ID.
 - Chỉ thay đổi thuộc tính đúng tại frame trạng thái thực tế thay đổi (`QCV-22`); các nhịp chớp đèn vàng (`c04`) và chuyển pha đỏ → xanh (`c09`) được xác nhận đúng thực tế video.
-- Kiểm tra dịch chuyển keyframe (`QCV-23`): các đoạn xe quay đầu/rẽ cua ở 1 FPS như `c05` (`TR52`, `TR172` — đã được reviewer xác nhận trực quan là vạch trắng đứt thật) được chấp nhận dịch chuyển tự nhiên theo camera, không tính lỗi nhảy loạn.
+- Kiểm tra dịch chuyển keyframe (`QCV-23`): ở các đoạn xe quay đầu hoặc rẽ cua được ghi ở 1 FPS, vị trí vạch có thể dịch chuyển theo góc camera. Người rà soát đã xác nhận `TR52` và `TR172` trên `c05` là vạch trắng đứt thật, không phải lỗi nhảy điểm.
 - Giữ nguyên vùng không gán (HUD/GPS, nắp capo, watermark, bảng hiệu cửa hàng, xe và người) và danh mục QC tại [`templates/qc_guidelines.md`](../templates/qc_guidelines.md).

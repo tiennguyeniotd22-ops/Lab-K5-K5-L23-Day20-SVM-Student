@@ -1,6 +1,6 @@
 # Nhật ký thay đổi guideline — teamA
 
-**Trạng thái áp dụng (2026-12-04):** Nhóm đã được xác nhận miễn duyệt coach riêng cho Guideline v1, được phép cắt nhiều clip từ cùng video nguồn, và đã thực hiện **đổi vai + thu hồi/sắp xếp lại 10 task chính (`01_teamA_c01` → `10_teamA_c10`) giao cho `nguyenanhtien` review và chỉnh sửa** (4 task overlap/pre-label thu hồi về `admin`, giữ nguyên 158/158 track).
+**Trạng thái (2026-12-04):** Coach xác nhận nhóm được cắt nhiều clip từ cùng một video nguồn và miễn bước duyệt form riêng cho Guideline v1. Ngoại lệ này không miễn yêu cầu về quyền sử dụng nguồn. Ở Round 2, nhóm giao 10 task chính (`01_teamA_c01` → `10_teamA_c10`) cho `nguyenanhtien` rà soát và chỉnh sửa; 4 task overlap/pre-label được thu hồi về `admin`, giữ nguyên 158/158 track.
 
 | Phiên bản | Mã thay đổi | Bằng chứng clip / frame | Quy tắc cũ (v0) → Quy tắc mới (v1) | Ảnh hưởng đến nhãn & kết quả xác minh | Xác nhận / ngày |
 |---|---|---|---|---|---|

@@ -25,14 +25,14 @@
 
 ## 3. Vùng không gán và các ca chưa rõ ban đầu
 
-**Vùng không gán:** chữ ngày giờ, tốc độ, toạ độ GPS in trên hình; nắp capo; vết bẩn hoặc phản chiếu trên kính; watermark/logo kênh; bảng hiệu cửa hàng; phương tiện và người tham gia giao thông.
+**Vùng không gán:** chữ ngày giờ, tốc độ, tọa độ GPS in trên hình; nắp capo; vết bẩn hoặc phản chiếu trên kính; watermark/logo kênh; bảng hiệu cửa hàng; phương tiện và người tham gia giao thông.
 
 **Các ca chưa rõ cần theo dõi và log vào [`edge_cases.csv`](edge_cases.csv):**
 - `c02`, `c05`: phân định ranh giới `road_curb` khi lề đường trùng với vạch sơn mờ hoặc khu vực đỗ xe máy.
 - `c02`, `c08` (overlap): vạch `lane` và `crosswalk` bị dòng xe máy che đứt đoạn — khi nào giữ ID, khi nào cắt `outside`?
-- `c01` (ban đêm): đèn tín hiệu hoặc vạch bị chói loá khiến màu sắc không rõ.
+- `c01` (ban đêm): đèn tín hiệu hoặc vạch bị chói lóa khiến màu sắc không rõ.
 - `c04`, `c07`: biển báo ở xa, kích thước nhỏ hoặc có biển phụ đi kèm — ngưỡng kích thước tối thiểu để gán và cách chọn `traffic_sign.group`.
 
 ## 4. Gán thử và tự kiểm tra trước khi chốt v0
 
-Mỗi thành viên gán thử tối thiểu 1 frame khác nhau (tổng `≥ 3` frame, ưu tiên có frame khó thuộc `c02` và `c08`), ghi toàn bộ điểm phân vân vào `edge_cases.csv`. Chỉ cập nhật sang `guideline_v1.md` và `changelog.md` sau khi gửi Google Form và nhận được quyết định `Approve` từ coach.
+Mỗi thành viên gán thử ít nhất 1 frame khác nhau (tổng `≥ 3` frame), ưu tiên các frame khó ở `c02` và `c08`. Ghi điểm còn phân vân vào `edge_cases.csv`. Chỉ cập nhật `guideline_v1.md` và `changelog.md` sau khi coach duyệt Google Form (`Approve`) hoặc xác nhận một ngoại lệ bằng văn bản. Ghi lại ngoại lệ trong changelog.

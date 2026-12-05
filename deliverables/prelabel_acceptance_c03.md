@@ -1,7 +1,7 @@
 # Báo cáo đánh giá pre-label
 
 **Pre-label:** `deliverables/cvat_export/teamA_c03_prelabel_tracks.xml`  
-**Bản sau review:** `deliverables/cvat_export/teamA_c03_prelabel_reviewed.xml`
+**Bản sau rà soát:** `deliverables/cvat_export/teamA_c03_prelabel_reviewed.xml`
 
 ## Kết quả theo track
 
@@ -11,7 +11,7 @@
 | edit | 19 | 27.5% |
 | delete | 19 | 27.5% |
 
-- Track pre-label được review: **69**.
+- Track pre-label được rà soát: **69**.
 - **Missed:** 10 track mới được người gán thêm vì model bỏ sót; tỷ lệ này tính trên số phần tử mới, không chia cho tổng pre-label.
 - Mode trước/sau: `interpolation` / `interpolation`. Công cụ ưu tiên cùng ID, sau đó ghép hình học bằng điểm trung bình trên frame chung. Ngưỡng ghép hiện tại: 0.15.
 

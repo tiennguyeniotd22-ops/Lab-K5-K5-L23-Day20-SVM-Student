@@ -1,6 +1,6 @@
 # Phân công thành viên và cấu hình CVAT — teamA
 
-**Cập nhật:** 2026-12-04 · **Nhóm:** teamA (4 thành viên)  
+**Cập nhật:** 2026-12-05 · **Nhóm:** teamA (4 thành viên)
 Tài liệu này ghi nhận phân công vai trò Round 1, danh sách task CVAT và quy chuẩn nhãn đang vận hành. Không lưu địa chỉ máy chủ, mật khẩu hoặc token CVAT trong repository công khai.
 
 ## 1. Phân công vai trò (Round 1)
@@ -8,11 +8,11 @@ Tài liệu này ghi nhận phân công vai trò Round 1, danh sách task CVAT v
 | Thành viên | Tài khoản CVAT | Vai trò | Nhiệm vụ chính |
 |---|---|---|---|
 | Nguyễn Anh Tiến | `nguyenanhtien` | Nhóm trưởng, Guideline Owner | Theo dõi tiến độ; quản lý Guideline v0/v1, form đề xuất thay đổi và `changelog.md`; làm việc với coach khi duyệt form; điều phối gói nộp; phụ trách clip riêng `c10`. |
-| Lương Hoàng Bảo Trân | `luonghoangbaotran` | Reviewer / QA | Review tối thiểu 10 track/shape pre-label (Task 2); rà soát `QCD-25…27`, quyền riêng tư, edge case và Phiếu QC 2 (Task 6); chốt `team-gold` cho 2 overlap clip; phụ trách clip riêng `c09`. |
+| Lương Hoàng Bảo Trân | `luonghoangbaotran` | Reviewer / QA | Rà soát tối thiểu 10 track/shape pre-label (Task 2); kiểm tra `QCD-25…27`, quyền riêng tư, edge case và Phiếu QC 2 (Task 6); chốt `team-gold` cho 2 clip overlap; phụ trách clip riêng `c09`. |
 | Vũ Tuyết Trinh | `vutuyettrinh` | Annotator kiêm Data Lead | Quản lý `sources.csv`, minh chứng xin phép nguồn, 10 clip × 20 frame và contact sheet; gán độc lập 2 overlap clip (`c02` Task 13, `c08` Task 14) và các clip riêng `c01`, `c03`, `c04`. |
 | Lê Trung Sang | `letrungsang` | Annotator | Gán độc lập 2 overlap clip (`c02` Task 17, `c08` Task 10) và các clip riêng `c05`, `c06`, `c07`; ghi nhận edge case (đặc biệt loại bảng hiệu cửa hàng và chữ chèn trên `c05`). |
 
-*Ở Round 2 (Task 6), nhóm đổi vai (Annotator ↔ Reviewer ↔ Guideline Owner) theo đúng quy trình bài lab.*
+**Round 2:** Theo phân công cập nhật, toàn bộ 10 task chính được giao cho `nguyenanhtien` rà soát và chỉnh sửa; 4 task overlap/pre-label được thu hồi về `admin`. Việc đổi vai giữ nguyên 158/158 track. Các vai trò trong bảng trên là phân công Round 1.
 
 ## 2. Danh sách clip và task CVAT
 
@@ -54,11 +54,13 @@ Cả 5 lớp nhãn đều theo hệ phân loại Road v2.0 (chi tiết quy tắc
 
 | Nhãn | Hình học | Thuộc tính |
 |---|---|---|
-| `lane` | Polyline | `style` (`đơn`, `đôi`) · `color` (`trắng`, `vàng`) |
-| `road_curb` | Polyline | — |
-| `crosswalk` | Polygon | — |
-| `traffic_light` | Rectangle (bbox) | `color` (`xanh`, `vàng`, `đỏ`) |
-| `traffic_sign` | Rectangle (bbox) | `group` (5 nhóm biển theo QCVN 41:2024) |
+| `lane` | Polyline | `style` (`single`, `double`); `color` (`white`, `yellow`); `pattern` (`solid`, `dashed`, `mixed`) |
+| `road_curb` | Polyline | `type` (`raised`, `flush`, `unknown`) |
+| `crosswalk` | Polygon | `type` (`zebra`, `parallel`, `other`) |
+| `traffic_light` | Rectangle (bbox) | `color` (`red`, `yellow`, `green`, `off`, `unknown`); cho phép thay đổi theo frame |
+| `traffic_sign` | Rectangle (bbox) | `group` (`prohibitory`, `warning`, `mandatory`, `guide`, `supplementary`) |
+
+Round 1 dùng schema ban đầu; bảng trên ghi schema tiếng Anh đã chuẩn hóa cho Round 2.
 
 Không gán xe máy, ô tô, người đi bộ, bảng hiệu cửa hàng, chữ/logo chèn hay thông tin cá nhân. Khi xe che phần tử đường, bật thuộc tính `occluded`.
 
@@ -66,5 +68,11 @@ Không gán xe máy, ô tô, người đi bộ, bảng hiệu cửa hàng, chữ
 
 1. **Độc lập ở Round 1:** Hai annotator hoàn thành cả 2 overlap clip (`c02`, `c08`) trên task riêng và xuất định dạng **CVAT for video 1.1** trước khi trao đổi ở Task 5.
 2. **Điền đủ thuộc tính:** Mọi track có trường thuộc tính bắt buộc phải được chọn giá trị hợp lệ (không để trống) để tính Cohen's κ và kiểm tra flicker.
-3. **Sửa quy tắc qua form:** Mọi thay đổi từ Guideline v0 sang v1 phải ghi vào `edge_cases.csv`, gửi Google Form và chờ coach duyệt trước khi cập nhật `changelog.md`.
-4. **Quyền nguồn và quyền riêng tư:** Toàn bộ 10 clip đã ghi nhận việc xin phép chủ kênh dưới phần bình luận (like và theo dõi kênh) trong [`sources.csv`](sources.csv); lưu ảnh chụp minh chứng trong thư mục Drive của nhóm và làm mờ biển số, mặt người, che toạ độ GPS trước khi đưa ảnh vào slide hoặc form chung.
+3. **Cập nhật guideline:** Theo quy trình chung, ghi thay đổi vào `edge_cases.csv`, gửi Google Form và chờ coach duyệt trước khi cập nhật `changelog.md`. Với teamA, coach đã miễn riêng bước duyệt form cho Guideline v1; ngoại lệ này được ghi trong [`deliverables/changelog.md`](deliverables/changelog.md) và không thay thế yêu cầu về quyền nguồn.
+4. **Quyền nguồn và quyền riêng tư:** [`sources.csv`](sources.csv) ghi lại URL và việc đã gửi bình luận xin phép chủ kênh, nhưng chưa có giấy phép hoặc phản hồi chấp thuận trong repository. Việc gửi bình luận, thích hoặc theo dõi kênh không tự chứng minh quyền sử dụng. Cần xác nhận minh chứng trên Drive nhóm trước khi chia sẻ hoặc nộp; làm mờ biển số, mặt người và che tọa độ GPS trên mọi ảnh đưa ra ngoài nhóm.
+
+## 5. Trạng thái bàn giao
+
+- **QC Round 2:** Release cho chất lượng nhãn; chi tiết và giới hạn của quyết định nằm trong [`deliverables/decision.md`](deliverables/decision.md).
+- **GitHub:** Commit Release [`894e96f`](https://github.com/tiennguyeniotd22-ops/Lab-K5-K5-L23-Day20-SVM-Student/commit/894e96fd788a82b7d10c2af5acf0daf1016065a3) đã có trên nhánh `main`.
+- **Còn cần xác nhận ngoài Git:** Minh chứng nguồn trên Drive nhóm và Exit Ticket/Retro.

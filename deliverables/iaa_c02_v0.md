@@ -1,5 +1,7 @@
 # Báo cáo đồng thuận IAA
 
+> Đây là số liệu baseline Round 1 (v0), giữ nguyên để so sánh lịch sử. Kết quả Round 2 mới nhất nằm trong [`iaa_report.md`](iaa_report.md).
+
 **File A (chuẩn so sánh):** `deliverables/cvat_export/teamA_c02_vutuyettrinh.xml`  
 **File B:** `deliverables/cvat_export/teamA_c02_letrungsang.xml`  
 **Khung đã so:** 20 · **Ngưỡng IoU/độ khớp:** 0.50  
@@ -25,7 +27,7 @@
 - ID switch giữa A và B: **0**.
 - Flicker trên file A: N/A (chưa điền giá trị thuộc tính trên file A).
 
-> Flicker chỉ được gắn cờ khi thuộc tính đổi rồi quay lại giá trị cũ ở chuỗi kế tiếp. Công cụ không xem video nên không thể xác nhận thay đổi đó là thật; reviewer cần đối chiếu hình ảnh.
+> Công cụ gắn cờ flicker khi thuộc tính đổi rồi quay lại giá trị cũ ở chuỗi kế tiếp. Công cụ không xem video nên không thể xác nhận đó là thay đổi thật; người rà soát cần đối chiếu hình ảnh.
 
 ## Diễn giải và hành động
 

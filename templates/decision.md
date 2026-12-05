@@ -1,12 +1,16 @@
-# Memo quyết định QA — teamA
+# Memo quyết định QA
 
-Nhóm: teamA · Guideline: v1 · Ngày: … · Dữ liệu: 10 clip / 200 frame (xin phép chủ kênh dùng nội bộ)
+Nhóm: … · Guideline: … · Ngày: … · Dữ liệu: … clip / … frame
+
+**Quyền nguồn:** Ghi giấy phép hoặc phản hồi chấp thuận đã kiểm tra, nơi lưu minh chứng và các mục còn chờ. Việc gửi yêu cầu xin phép không đồng nghĩa với việc đã được chấp thuận.
 
 Mẫu kiểm: … nhãn (≥ 60) · lỗi nặng: … · lỗi chính: …% · lỗi nhẹ: … · lỗi dữ liệu (`QCD-25…27`): …
 
 Đồng thuận (2 overlap clip `c02`, `c08`): F1 `0.679` / `0.200` → … · Cohen's κ N/A → … · ID switch `0` / `0` → …
 
-Quyết định: **Release / Hold / Rework** — lý do: …
+Quyết định QC nhãn: **Release / Hold / Rework** — lý do: …
+
+Trạng thái sẵn sàng nộp: … *(tách riêng quyền nguồn, quyền riêng tư, Drive và biểu mẫu cuối buổi khỏi kết quả QC nhãn).*
 
 Rủi ro còn lại: …
 

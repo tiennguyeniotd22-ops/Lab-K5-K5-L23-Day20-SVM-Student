@@ -32,7 +32,7 @@
 ## Diễn giải và hành động
 
 - Lớp có F1 thấp cần xem lại quy tắc hình học/phạm vi lớp và đối chiếu các frame bất đồng.
-- Kappa hiển thị `N/A (chưa điền giá trị)` nghĩa là cả hai bên đều để trống thuộc tính trên các cặp khớp; cần bổ sung thuộc tính theo guideline trước khi tính lại.
+- Nếu thuộc tính nào hiển thị `N/A`, không có đủ giá trị khớp để tính κ và cần kiểm tra lại XML. Trong các kết quả v1 được ghi ở đây, thuộc tính có thể tính đều đạt κ = 1.000.
 - ID switch và flicker cần được xác nhận trực tiếp trên clip; ghi ca khó vào `edge_cases.csv` trước khi gửi form đề xuất sửa guideline.
 
 ## Thông tin phương pháp

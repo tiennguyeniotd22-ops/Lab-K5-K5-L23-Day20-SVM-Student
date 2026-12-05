@@ -12,7 +12,7 @@
 |---|---:|---:|
 | Giữ nguyên (accept) | … | …% |
 | Sửa (edit) | … | …% |
-| Xoá (delete) | … | …% |
+| Xóa (delete) | … | …% |
 | Bỏ sót, người gán thêm (missed) | … | — |
 
 ## Ba chỗ model bỏ sót / hoạt động kém
@@ -21,7 +21,7 @@
 2. …
 3. …
 
-Ghi rõ ngưỡng tin cậy và cách chọn đơn vị đếm. `missed` được tính riêng, không chia cho tổng pre-label. Không coi output chưa review là nhãn chuẩn.
+Ghi rõ ngưỡng tin cậy và đơn vị đếm. Tính riêng `missed`, không chia cho tổng pre-label. Không xem kết quả chưa được con người rà soát là nhãn chuẩn.
 
 ## Quyết định dùng pre-label ở Round 1
 

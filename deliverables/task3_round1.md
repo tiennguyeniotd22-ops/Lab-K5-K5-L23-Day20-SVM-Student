@@ -28,6 +28,6 @@ Toàn bộ 10 clip (2 cặp overlap + 8 clip riêng) cùng 2 bản pre-label Tas
 
 ## 3. Phát hiện nổi bật đưa sang Task 5 & Task 6
 
-1. **Bỏ trống thuộc tính bắt buộc (`QCV-22`):** `56/69` track thuộc các lớp có thuộc tính (`lane`, `traffic_light`, `traffic_sign`) ở 8 clip riêng và 100% track ở 2 cặp overlap chưa điền giá trị thuộc tính → là nguyên nhân chính dẫn tới quyết định **Rework** ở Task 6 (`49/60 = 81.7%` lỗi chính trong mẫu QC 2).
+1. **Thiếu thuộc tính bắt buộc (`QCV-22`):** Ở Round 1, `56/69` track có thuộc tính trong 8 clip riêng và toàn bộ track ở 2 cặp overlap chưa có giá trị thuộc tính. Đây là nguyên nhân chính của trạng thái **Rework ở lần kiểm QC2 ban đầu** (`49/60 = 81.7%` lỗi chính). Sau khi cập nhật thuộc tính và hoàn tất Round 2, mẫu QC2 cuối đạt **Release**; xem [`decision.md`](decision.md).
 2. **Lệch phạm vi lớp ở `c08` và nối track `lane` ở `c02`:** Đã được ghi nhận thành `EC-01`…`EC-04` trong [`edge_cases.csv`](edge_cases.csv) và 4 đề xuất `CR-teamA-01`…`CR-teamA-04` trong [`guideline_change_requests.csv`](guideline_change_requests.csv).
 3. **Không có lỗi đứt/gộp ID (`QCV-21 = 0`) hay tái xuất hiện sau `outside` (`QCV-24 re-entry = 0`)** trên toàn bộ 8 clip riêng khi kiểm tra bằng `lab.check_tracks`.

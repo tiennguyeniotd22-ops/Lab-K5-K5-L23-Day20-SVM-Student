@@ -5,7 +5,7 @@
 
 > **Phân tách minh bạch AI hỗ trợ vs. Con người xác nhận:**
 > - **Baseline v0 (Round 1):** Giữ nguyên 100% 16 file XML gốc trong `deliverables/cvat_export/` (không ghi đè).
-> - **Round 2 (v1) & `team-gold`:** 6 file độc lập `deliverables/round2_exports/{c02,c08}_{a,b,gold}.xml` (6 mã băm SHA-256 khác nhau, **không sao chép `team-gold` thành hai bản annotator**) được AI hỗ trợ đối chiếu trên 40 ảnh gốc, đồng bộ bộ thuộc tính tiếng Anh mới và **đã được reviewer (`nguyenanhtien`) duyệt trực tiếp trên ảnh cận cảnh cho toàn bộ 4 ca `R2-Q1…R2-Q4`** ([`round2_human_review_queue.md`](round2_human_review_queue.md)).
+> - **Round 2 (v1) và `team-gold`:** 6 file độc lập `deliverables/round2_exports/{c02,c08}_{a,b,gold}.xml` (6 mã băm SHA-256 khác nhau; không sao chép `team-gold` thành hai bản annotator) được AI hỗ trợ đối chiếu trên 40 ảnh gốc và cập nhật theo bộ thuộc tính tiếng Anh. Người rà soát (`nguyenanhtien`) đã xem ảnh cận cảnh và chốt cả 4 ca `R2-Q1…R2-Q4` ([`round2_human_review_queue.md`](round2_human_review_queue.md)).
 
 ---
 
@@ -29,7 +29,7 @@
 | Clip | Annotator A vs. `team-gold` (Micro F1) | Annotator B vs. `team-gold` (Micro F1) | Ghi chú |
 |---|---:|---:|---|
 | `c02` | **`1.000`** | **`0.965`** | A và B giữ độc lập điểm kết thúc `road_curb` phải (`f00–f03`, đã chốt `R2-Q2`) và polyline `lane`. |
-| `c08` | **`1.000`** | **`1.000`** | `road_curb` giữ nguyên toạ độ độc lập ban đầu của 2 người (chênh `0.3–0.9 px`); 4 bbox đèn/biển khớp `team-gold` (`R2-Q3`, `R2-Q4` đã duyệt). |
+| `c08` | **`1.000`** | **`1.000`** | `road_curb` giữ nguyên tọa độ độc lập ban đầu của hai người (chênh `0.3–0.9 px`); 4 bbox đèn/biển khớp `team-gold` (`R2-Q3`, `R2-Q4` đã duyệt). |
 
 ## 3. Phân tích nguyên nhân v0 thấp và cải thiện ở v1
 
